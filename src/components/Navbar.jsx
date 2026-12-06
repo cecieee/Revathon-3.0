@@ -54,6 +54,7 @@ export default function Navbar({ onNavigate }) {
   const dropdownLiRef = useRef(null)
   const dropdownTriggerRef = useRef(null)
   const dropdownMenuRef = useRef(null)
+  const progressFillRef = useRef(null)
 
   const isWideRef = useRef(false)
   const lastCollapsedWidthRef = useRef(0)
@@ -340,10 +341,23 @@ export default function Navbar({ onNavigate }) {
   useEffect(() => {
     const header = headerRef.current
     const menu = menuRef.current
+    const progressFill = progressFillRef.current
     if (!header || !menu) return undefined
 
+    const supportsScrollTimeline =
+      CSS.supports('animation-timeline', 'scroll()') &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
     const onScroll = () => {
-      header.classList.toggle('is-scrolled', window.scrollY > 20)
+      const y = window.scrollY
+      header.classList.toggle('is-scrolled', y > 20)
+
+      if (!supportsScrollTimeline && progressFill) {
+        const scrollable =
+          document.documentElement.scrollHeight - window.innerHeight
+        const ratio = scrollable > 0 ? Math.min(1, Math.max(0, y / scrollable)) : 0
+        progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`
+      }
     }
 
     onScroll()
@@ -418,26 +432,6 @@ export default function Navbar({ onNavigate }) {
             className="rev-brand"
             onClick={(event) => handleLinkActivate(event, { id: 'home', href: '#home' })}
           >
-            <svg
-              className="rev-slash-mark"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M4 18L15 4"
-                stroke="#ffffff"
-                strokeWidth="2.2"
-                strokeLinecap="square"
-              />
-              <path
-                className="rev-slash-stroke"
-                d="M9 20L20 6"
-                stroke="#dc2626"
-                strokeWidth="2.2"
-                strokeLinecap="square"
-              />
-            </svg>
             <span className="rev-wordmark">
               <span>REV-A-THON</span>
               <span className="rev-wordmark-version">3.0</span>
@@ -541,8 +535,14 @@ export default function Navbar({ onNavigate }) {
             className="rev-cta"
             onClick={(event) => handleLinkActivate(event, NAV_CTA)}
           >
-            <span className="rev-cta-label">{NAV_CTA.label}</span>
+            <span className="rev-cta-label">
+              <KineticLabel text={NAV_CTA.label} />
+            </span>
           </a>
+        </div>
+
+        <div className="rev-progress-track" aria-hidden="true">
+          <div ref={progressFillRef} className="rev-progress-fill" />
         </div>
       </div>
     </header>
