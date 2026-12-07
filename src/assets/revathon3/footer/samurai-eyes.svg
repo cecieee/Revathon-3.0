@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+  <defs>
+    <linearGradient id="ignition" x2="0" y2="1">
+      <stop stop-color="#c47718"/>
+      <stop offset=".48" stop-color="#fffce3"/>
+      <stop offset=".68" stop-color="#ffdf6a"/>
+      <stop offset="1" stop-color="#c47718"/>
+    </linearGradient>
+    <path id="lens" d="M309 248 340 258 355 265 365 275 341 270 322 263 313 255Z"/>
+  </defs>
+  <g fill="url(#ignition)">
+    <use href="#lens"/>
+    <use href="#lens" transform="translate(772 0) scale(-1 1)"/>
+  </g>
+</svg>

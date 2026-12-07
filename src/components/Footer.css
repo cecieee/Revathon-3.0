@@ -1,0 +1,383 @@
+@font-face {
+  font-family: "Revathon Mechsuit";
+  src: url("../assets/revathon3/tickets/Mechsuit.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.revathon-footer {
+  --footer-ink: #f8f6f5;
+  --footer-muted: #c1b8bb;
+  --footer-crimson: #ba2d48;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 32%, #160b0e, #080809 58%);
+  color: var(--footer-ink);
+  text-align: left;
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+
+.revathon-footer__inner {
+  position: relative;
+  container-type: inline-size;
+  max-inline-size: 74rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 5vw, 4rem) 0;
+}
+
+.revathon-footer__slash {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  overflow: hidden;
+  background: linear-gradient(90deg, transparent, #9c2941 48%, #421823 76%, transparent);
+}
+
+.revathon-footer__slash::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 42%, #e593a3 50%, transparent 58%);
+  transform: translateX(-85%);
+  content: "";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .revathon-footer:hover .revathon-footer__slash::after,
+  .revathon-footer:focus-within .revathon-footer__slash::after {
+    animation: revathon-footer-slash 850ms ease-out;
+  }
+}
+
+@keyframes revathon-footer-slash {
+  to { transform: translateX(85%); }
+}
+
+.revathon-footer__columns {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+}
+
+.revathon-footer__columns[data-artwork="true"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.revathon-footer .revathon-footer__brand {
+  margin: 0;
+  font: 400 clamp(1.2rem, 2.65cqi, 1.9rem)/1.14 "Revathon Mechsuit", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.revathon-footer .revathon-footer__tagline,
+.revathon-footer__details p {
+  margin: 0.6rem 0 0;
+  color: var(--footer-muted);
+}
+
+.revathon-footer__samurai {
+  position: relative;
+  isolation: isolate;
+  inline-size: 100%;
+  max-inline-size: 13rem;
+  justify-self: center;
+  aspect-ratio: 1;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 68%, transparent 98%);
+}
+
+.revathon-footer__samurai img,
+.revathon-footer__head,
+.revathon-footer__eyes {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.revathon-footer__samurai img {
+  object-fit: contain;
+}
+
+.revathon-footer__silhouette {
+  filter: brightness(0.18) saturate(0.6);
+  opacity: 0.6;
+  mask-image:
+    linear-gradient(#000 0 0),
+    radial-gradient(ellipse 4% 2.4% at var(--footer-eye-left) var(--footer-eye-y), #000 70%, transparent),
+    radial-gradient(ellipse 4% 2.4% at var(--footer-eye-right) var(--footer-eye-y), #000 70%, transparent);
+  mask-composite: exclude;
+}
+
+.revathon-footer__torso {
+  translate: 0 calc(-1 * var(--footer-collar-overlap));
+  filter: brightness(0.24) saturate(0.7);
+  transition: filter 1.45s ease-in-out;
+}
+
+.revathon-footer__head {
+  transform-origin: var(--footer-neck);
+  transform: translateY(1%) scaleY(0.91);
+  transition: transform 1.45s cubic-bezier(0.45, 0, 0.24, 1);
+}
+
+.revathon-footer__head-down,
+.revathon-footer__head-up {
+  mask-image: linear-gradient(#000 53%, transparent 63%);
+}
+
+.revathon-footer__head-down {
+  filter: brightness(0.23) saturate(0.65);
+  transition: opacity 650ms ease-in-out;
+}
+
+.revathon-footer__head-up {
+  opacity: 0;
+  filter: brightness(0.5) saturate(0.85);
+  transition: opacity 1.15s cubic-bezier(0.4, 0, 0.25, 1);
+}
+
+.revathon-footer__samurai[data-awake="true"] .revathon-footer__torso {
+  filter: brightness(0.38) saturate(0.8);
+}
+
+.revathon-footer__samurai[data-awake="true"] .revathon-footer__head {
+  transform: none;
+  animation: revathon-footer-head-idle 5s ease-in-out 2s infinite;
+}
+
+.revathon-footer__samurai[data-awake="true"] .revathon-footer__head-up {
+  opacity: 1;
+  transition-delay: 180ms;
+}
+
+.revathon-footer__samurai[data-awake="true"] .revathon-footer__head-down {
+  opacity: 0;
+  transition-delay: 680ms;
+}
+
+.revathon-footer__eyes {
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.revathon-footer__eyes::before {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 6% 4% at var(--footer-eye-left) var(--footer-eye-y), #ffbb44a8, #e79b282f 55%, transparent 100%),
+    radial-gradient(ellipse 6% 4% at var(--footer-eye-right) var(--footer-eye-y), #ffbb44a8, #e79b282f 55%, transparent 100%);
+  content: "";
+}
+
+.revathon-footer__eyes:not([data-eye-matte="true"])::after {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 2% 0.85% at var(--footer-eye-left) var(--footer-eye-y), #fffce1 28%, #ffda60 63%, transparent),
+    radial-gradient(ellipse 2% 0.85% at var(--footer-eye-right) var(--footer-eye-y), #fffce1 28%, #ffda60 63%, transparent);
+  content: "";
+}
+
+.revathon-footer__eyes img {
+  filter: drop-shadow(0 0 4px #edaa46a6);
+}
+
+.revathon-footer__samurai[data-awake="true"] .revathon-footer__eyes {
+  opacity: 1;
+  transition: opacity 120ms ease 1.45s;
+  animation: revathon-footer-ignition 460ms ease-out 1.45s;
+}
+
+@keyframes revathon-footer-ignition {
+  0% { opacity: 0; }
+  18% { opacity: 0.72; }
+  33% { opacity: 0.16; }
+  55% { opacity: 0.91; }
+  67% { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+
+@keyframes revathon-footer-head-idle {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -1px; }
+}
+
+.revathon-footer .revathon-footer__details h2 {
+  margin: 0;
+  color: inherit;
+  font: 650 1rem/1.3 system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.revathon-footer__details {
+  text-align: right;
+}
+
+.revathon-footer__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-block-start: 0.8rem;
+  color: var(--footer-muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.revathon-footer__details svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  flex: none;
+}
+
+.revathon-footer__contacts,
+.revathon-footer__socials {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.revathon-footer__contacts {
+  display: grid;
+  gap: 0.35rem;
+  margin-block-start: 0.9rem;
+  font-size: 0.82rem;
+}
+
+.revathon-footer__contacts a {
+  color: var(--footer-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.revathon-footer__contact-name {
+  margin-inline-end: 0.55em;
+  color: #e3889a;
+  font-weight: 700;
+}
+
+.revathon-footer__email:hover,
+.revathon-footer__contacts a:hover {
+  color: var(--footer-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.revathon-footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  margin-block-start: 1rem;
+  padding-inline: 0.3rem;
+}
+
+.revathon-footer__socials a,
+.revathon-footer__socials span {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.4rem 0.85rem;
+  color: var(--footer-ink);
+  font: 650 0.75rem/1.3 ui-monospace, monospace;
+  text-decoration: none;
+}
+
+.revathon-footer__socials a::before,
+.revathon-footer__socials span::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid #683440;
+  background: #100b0d;
+  transform: skewX(-12deg);
+  content: "";
+}
+
+.revathon-footer__socials .revathon-footer__social-icon {
+  justify-content: center;
+  inline-size: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.revathon-footer__socials .revathon-footer__social-icon::before {
+  border-radius: inherit;
+  transform: none;
+}
+
+.revathon-footer__socials span {
+  color: var(--footer-muted);
+}
+
+.revathon-footer__socials a:hover::before {
+  border-color: var(--footer-crimson);
+  background: #291019;
+}
+
+.revathon-footer a:focus-visible {
+  outline: 2px solid #ef9aad;
+  outline-offset: 4px;
+}
+
+.revathon-footer__outline {
+  position: absolute;
+  inset: auto 1rem 2.7rem;
+  color: transparent;
+  -webkit-text-stroke: 1px #341e25;
+  font: 400 clamp(1.4rem, 9cqi, 7rem)/1.05 "Revathon Mechsuit", system-ui, sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.revathon-footer__copyright {
+  position: relative;
+  display: block;
+  margin-block-start: 0.9rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid #342128;
+  color: var(--footer-muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+@container (max-width: 42rem) {
+  .revathon-footer__columns,
+  .revathon-footer__columns[data-artwork="true"] {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .revathon-footer__details {
+    text-align: center;
+  }
+
+  .revathon-footer__socials {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revathon-footer__samurai[data-awake] .revathon-footer__head,
+  .revathon-footer__samurai[data-awake] .revathon-footer__head-up,
+  .revathon-footer__samurai[data-awake] .revathon-footer__head-down,
+  .revathon-footer__samurai[data-awake] .revathon-footer__torso,
+  .revathon-footer__samurai[data-awake] .revathon-footer__eyes {
+    animation: none;
+    transition: none;
+  }
+}
