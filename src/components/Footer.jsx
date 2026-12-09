@@ -64,6 +64,7 @@ export default function Footer({
   copyright,
 }) {
   const footerRef = useRef(null)
+  const editionWordmark = typeof brand === 'string' ? brand.match(/^(.+) (\d+\.\d+)$/) : null
   const [awake, setAwake] = useState(false)
   const hasArt = Boolean(artwork?.src || (artwork?.torsoSrc && artwork.headSrc && artwork.dormantHeadSrc))
 
@@ -131,7 +132,9 @@ export default function Footer({
           </div>
         </div>
 
-        <div className="revathon-footer__outline" aria-hidden="true">{brand}</div>
+        <div className="revathon-footer__outline" aria-hidden="true">
+          {editionWordmark ? <>{editionWordmark[1]}<br />{editionWordmark[2]}</> : brand}
+        </div>
         <small className="revathon-footer__copyright">{copyright ?? `© ${brand}`}</small>
       </div>
     </footer>

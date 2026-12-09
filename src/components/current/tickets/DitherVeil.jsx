@@ -83,6 +83,8 @@ uniform sampler2D tImage;
 uniform sampler2D tDiffused;
 uniform sampler2D tMask;
 uniform float uReveal;
+uniform float uStitchY;
+uniform vec3 uAuthColors[4];
 in vec2 vUv;
 out vec4 fragColor;
 
@@ -92,12 +94,27 @@ void main() {
   // Use the full-resolution silhouette even where the low-res cell is empty.
   float tone = ink.a > 0.0 ? ink.r : step(photo.a * 0.5, dot(photo.rgb, vec3(0.2126, 0.7152, 0.0722)));
   float reveal = max(texture(tMask, vUv).r, uReveal);
+  // Place four short diagonal stitches along the inner fabric edge.
+  vec2 stitch = vec2(vUv.x - 0.6, 1.0 - vUv.y - uStitchY);
+  stitch.y += stitch.x * 0.62;
+  float index = floor(stitch.x / 0.012 + 2.0);
+  float crosswise = abs((fract(stitch.x / 0.012 + 2.0) - 0.5) * 0.012 + stitch.y * 0.26);
+  float acrossAA = max(fwidth(crosswise), 0.001);
+  float along = abs(stitch.y);
+  float alongAA = max(fwidth(along), 0.001);
+  float thread = (1.0 - smoothstep(0.001, 0.001 + acrossAA, crosswise))
+    * (1.0 - smoothstep(0.008, 0.008 + alongAA, along));
+  if (index >= 0.0 && index < 4.0) {
+    float textureLight = dot(photo.rgb, vec3(0.2126, 0.7152, 0.0722));
+    vec3 dye = uAuthColors[int(index)] * min(photo.a, photo.a * 0.55 + textureLight * 0.65);
+    photo.rgb = mix(photo.rgb, dye, thread * 0.7);
+  }
   // Photo RGB is premultiplied on upload, so interpolated edges keep their color.
   fragColor = vec4(mix(vec3(tone * photo.a), photo.rgb, reveal), photo.a);
 }
 `
 
-export default function DitherVeil({ src, width, height, label }) {
+export default function DitherVeil({ src, width, height, label, stitchY = -1 }) {
   const buttonRef = useRef(null)
   const [ready, setReady] = useState(false)
   const [revealed, setRevealed] = useState(false)
@@ -125,9 +142,16 @@ export default function DitherVeil({ src, width, height, label }) {
       uFrom: { value: [0, 0] }, uTo: { value: [0, 0] },
       uRadius: { value: 1 }, uStrength: { value: 0 }, uFade: { value: 1 },
     }
+    const css = getComputedStyle(button)
+    const authColors = ['blue', 'green', 'yellow', 'red'].flatMap((color) => {
+      const hex = css.getPropertyValue(`--ticket-auth-${color}`).trim().slice(1)
+      return [0, 2, 4].map((offset) => (Number.parseInt(hex.slice(offset, offset + 2), 16) || 0) / 255)
+    })
     const view = {
       tImage: { value: photo }, tDiffused: { value: ink },
       tMask: { value: null }, uReveal: { value: 0 },
+      uStitchY: { value: stitchY },
+      uAuthColors: { value: authColors },
     }
     const options = { vertex, depthTest: false, depthWrite: false }
     const maskProgram = new Program(gl, { ...options, fragment: maskFragment, uniforms: mask })
@@ -335,7 +359,7 @@ export default function DitherVeil({ src, width, height, label }) {
       canvas.remove()
       gl.getExtension('WEBGL_lose_context')?.loseContext()
     }
-  }, [src])
+  }, [src, stitchY])
 
   return (
     <button ref={buttonRef} type="button" className="dither-veil" disabled={!ready}

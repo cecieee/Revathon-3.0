@@ -1,4 +1,5 @@
 export const revathon3FooterContact = {
+  copyright: '© 2026 IEEE Student Branch CEC. All rights reserved.',
   email: 'rassbccec@gmail.com',
   contacts: [
     { label: 'Ashna Sunil (Chairperson)', value: '+91 9188821690', href: 'tel:+919188821690' },

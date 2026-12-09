@@ -11,7 +11,9 @@
   isolation: isolate;
   overflow: hidden;
   padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 5vw, 4rem);
-  background: radial-gradient(ellipse at 50% 45%, #210b10 0%, #10080a 36%, #070708 72%);
+  background:
+    linear-gradient(#070708, transparent 15%, transparent 85%, #070708),
+    radial-gradient(ellipse at 50% 45%, #210b10 0%, #10080a 36%, #070708 72%);
   color: #f8f6f5;
   text-align: center;
   font: 1rem/1.5 system-ui, sans-serif;
@@ -44,75 +46,43 @@
 .revathon-tickets__tiers {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.5rem, 3vw, 2.5rem);
-  max-inline-size: 66rem;
+  gap: clamp(0.7rem, 3vw, 2.5rem);
+  max-inline-size: 63rem;
   margin: 0 auto;
   padding: 0;
   list-style: none;
 }
 
-.revathon-tickets__tier {
+.revathon-tickets__tiers li {
   min-inline-size: 0;
 }
 
-.revathon-tickets__stage {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 2 / 1;
-}
-
-.revathon-tickets__stage .dither-veil {
-  filter: drop-shadow(0 12px 12px #0008);
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .revathon-tickets__stage .dither-veil:hover:not([data-offscreen]) {
-    animation: revathon-ticket-hover 2.8s ease-in-out infinite;
+@media (max-width: 38rem) {
+  .revathon-tickets__tiers {
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: 19rem;
+    gap: 1.75rem;
   }
 }
 
-@keyframes revathon-ticket-hover {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -5px; }
-}
-
-.revathon-tickets .revathon-tickets__tier h3 {
-  margin: 0.5rem 0 0;
-  color: inherit;
-  font: 400 clamp(0.65rem, 1.6vw, 1.2rem)/1.35 "Revathon Mechsuit", system-ui, sans-serif;
-  overflow-wrap: anywhere;
-}
-
-.revathon-tickets .revathon-tickets__price {
-  margin: 0.2rem 0 0;
-  color: #f0c7cf;
-  font: 400 clamp(1rem, 2.5vw, 1.6rem)/1.35 "Revathon Mechsuit", system-ui, sans-serif;
-}
-
-.revathon-tickets__link {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 44px;
-  margin-block-start: 0.35rem;
-  color: #ffc4cf;
-  text-underline-offset: 0.22em;
-}
-
 .revathon-tickets__cta {
+  --ticket-cta-edge: #70404b;
+  --ticket-cta-surface: #0b0809;
   position: relative;
   isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
+  inline-size: min(100% - 1rem, clamp(15rem, 32vw, 22rem));
   max-inline-size: calc(100% - 0.75rem);
-  min-block-size: 44px;
+  min-block-size: 62px;
   margin-block-start: 1.75rem;
   padding: 0.6rem clamp(0.55rem, 2.6vw, 1.75rem);
   border: 0;
   background: transparent;
   color: #f8f6f5;
-  font: 700 clamp(0.7rem, 1.5vw, 1rem)/1.2 ui-monospace, monospace;
+  font: 700 clamp(1rem, 2vw, 1.3rem)/1.2 ui-monospace, monospace;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
@@ -122,11 +92,11 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  border: 1px solid #70404b;
+  border: 1px solid var(--ticket-cta-edge);
   background:
-    linear-gradient(#f8f6f5 0 0) top 5px right 5px / 4px 4px no-repeat,
-    linear-gradient(#f8f6f5 0 0) bottom 5px left 5px / 4px 4px no-repeat,
-    #0b0809;
+    linear-gradient(currentColor 0 0) top 5px right 5px / 4px 4px no-repeat,
+    linear-gradient(currentColor 0 0) bottom 5px left 5px / 4px 4px no-repeat,
+    var(--ticket-cta-surface);
   transform: skewX(-14deg);
   content: "";
 }
@@ -135,22 +105,15 @@
   opacity: 1;
 }
 
-.revathon-tickets__cta[href]:hover::before {
-  border-color: #d65b73;
-  background-color: #291019;
+@media (hover: hover) {
+  .revathon-tickets__cta:hover {
+    --ticket-cta-edge: #fff;
+    --ticket-cta-surface: #fff;
+    color: #0b0809;
+  }
 }
 
-.revathon-tickets__link:focus-visible,
 .revathon-tickets__cta:focus-visible {
   outline: 2px solid #ffc4cf;
   outline-offset: 4px;
-}
-
-.revathon-tickets__sr {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
