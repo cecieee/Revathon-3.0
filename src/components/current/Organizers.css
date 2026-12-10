@@ -94,6 +94,13 @@
 
 .revathon-organizers__logos--partners li {
   block-size: clamp(3.75rem, 8vw, 6rem);
+  background: none;
+  clip-path: none;
+}
+
+.revathon-organizers__logos--partners li::before,
+.revathon-organizers__logos--partners li::after {
+  content: none;
 }
 
 .revathon-organizers__logos img {

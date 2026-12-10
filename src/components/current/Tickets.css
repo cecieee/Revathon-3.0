@@ -32,14 +32,13 @@
 .revathon-tickets .revathon-tickets__heading {
   margin: 0 0 clamp(1.5rem, 4vw, 3rem);
   color: inherit;
-  font: 400 clamp(2.6rem, 9vw, 7rem)/0.95 "Revathon Mechsuit", "Arial Black", system-ui, sans-serif;
+  font: 400 clamp(1.35rem, 7.5vw, 6.5rem)/1.02 "Revathon Mechsuit", "Arial Black", system-ui, sans-serif;
   letter-spacing: 0.015em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .revathon-tickets__heading span {
-  display: block;
-  margin-block-start: 0.16em;
   color: #bf2945;
 }
 
@@ -47,20 +46,39 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.7rem, 3vw, 2.5rem);
-  max-inline-size: 63rem;
+  inline-size: 94%;
+  max-inline-size: 58rem;
   margin: 0 auto;
   padding: 0;
   list-style: none;
 }
 
 .revathon-tickets__tiers li {
+  container-type: inline-size;
   min-inline-size: 0;
+}
+
+.revathon-tickets .revathon-tickets__category {
+  margin: 0.85rem -2% 0;
+  color: inherit;
+  font: 400 min(5.75cqi, 1.3rem)/1.3 "Revathon Mechsuit", system-ui, sans-serif;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.revathon-tickets .revathon-tickets__access {
+  margin: 0.28rem 0 0;
+  color: #d5bfc5;
+  font: 600 min(6cqi, 0.95rem)/1.35 ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 @media (max-width: 38rem) {
   .revathon-tickets__tiers {
     grid-template-columns: minmax(0, 1fr);
-    max-inline-size: 19rem;
+    max-inline-size: 17.5rem;
     gap: 1.75rem;
   }
 }
