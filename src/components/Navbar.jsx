@@ -59,7 +59,9 @@ export default function Navbar({ onNavigate }) {
   const isWideRef = useRef(false)
   const lastCollapsedWidthRef = useRef(0)
   const isHoverPreviewRef = useRef(false)
+  const hoveredItemRef = useRef(null)
   const rafMeasureRef = useRef(0)
+  const syncIndicatorRef = useRef(() => {})
 
   const supportsPopover =
     typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype
@@ -88,6 +90,7 @@ export default function Navbar({ onNavigate }) {
             link.classList.toggle('target-current', isMatch)
             link.setAttribute('aria-current', isMatch ? 'location' : 'false')
           })
+          syncIndicatorRef.current()
         }
       }
       if (typeof onNavigate === 'function') {
@@ -172,12 +175,19 @@ export default function Navbar({ onNavigate }) {
       cancelAnimationFrame(rafMeasureRef.current)
       rafMeasureRef.current = requestAnimationFrame(() => {
         header.classList.remove('is-measuring')
+        syncIndicatorRef.current()
       })
     }
 
     syncLayout(true)
 
-    const observer = new ResizeObserver(() => syncLayout(false))
+    const observer = new ResizeObserver((entries) => {
+      const onlyNarrowMenu = entries.every(
+        (entry) => entry.target === menu && !isWideRef.current,
+      )
+      if (onlyNarrowMenu) return
+      syncLayout(false)
+    })
     observer.observe(header)
     observer.observe(menu)
 
@@ -231,12 +241,17 @@ export default function Navbar({ onNavigate }) {
       const isOpen = event.newState === 'open'
       dropdownTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
       if (isOpen) {
-        positionDropdownFallback()
+        requestAnimationFrame(positionDropdownFallback)
       } else {
         isHoverPreviewRef.current = false
         dropdown.style.top = ''
         dropdown.style.left = ''
       }
+    }
+
+    const onViewportChangeFallback = () => {
+      if (!isWideRef.current || !isPopoverVisible(dropdown)) return
+      positionDropdownFallback()
     }
 
     const onMenuBtnFallbackClick = () => {
@@ -271,12 +286,16 @@ export default function Navbar({ onNavigate }) {
     dropdown.addEventListener('toggle', onDropdownToggle)
     menuBtn.addEventListener('click', onMenuBtnFallbackClick)
     dropdownTrigger.addEventListener('click', onDropdownTriggerClick)
+    window.addEventListener('scroll', onViewportChangeFallback, { passive: true })
+    window.addEventListener('resize', onViewportChangeFallback, { passive: true })
 
     return () => {
       menu.removeEventListener('toggle', onMenuToggle)
       dropdown.removeEventListener('toggle', onDropdownToggle)
       menuBtn.removeEventListener('click', onMenuBtnFallbackClick)
       dropdownTrigger.removeEventListener('click', onDropdownTriggerClick)
+      window.removeEventListener('scroll', onViewportChangeFallback)
+      window.removeEventListener('resize', onViewportChangeFallback)
     }
   }, [supportsPopover])
 
@@ -348,6 +367,88 @@ export default function Navbar({ onNavigate }) {
       CSS.supports('animation-timeline', 'scroll()') &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+    const navLinks = Array.from(menu.querySelectorAll('a.rev-link[href^="#"]'))
+    const navItems = Array.from(menu.querySelectorAll(':scope > .rev-item:not(.rev-item-cta)'))
+
+    const syncIndicator = () => {
+      if (!isWideRef.current) {
+        menu.style.setProperty('--rev-ind-opacity', '0')
+        return
+      }
+
+      const activeItem =
+        hoveredItemRef.current ||
+        menu
+          .querySelector(
+            '.rev-link:is(.target-current, [aria-current="location"], [aria-current="page"])',
+          )
+          ?.closest('.rev-item')
+
+      const targetEl = activeItem?.querySelector(':scope > .rev-link, :scope > .rev-dropdown-trigger')
+      if (!targetEl) {
+        menu.style.setProperty('--rev-ind-opacity', '0')
+        return
+      }
+
+      const menuRect = menu.getBoundingClientRect()
+      const targetRect = targetEl.getBoundingClientRect()
+      const cs = getComputedStyle(targetEl)
+      const padLeft = parseFloat(cs.paddingLeft) || 0
+      const padRight = parseFloat(cs.paddingRight) || 0
+
+      const x = targetRect.left - menuRect.left + padLeft
+      const width = Math.max(0, targetRect.width - padLeft - padRight)
+
+      menu.style.setProperty('--rev-ind-x', `${x.toFixed(2)}px`)
+      menu.style.setProperty('--rev-ind-w', `${width.toFixed(2)}px`)
+      menu.style.setProperty('--rev-ind-opacity', width > 0 ? '1' : '0')
+    }
+
+    syncIndicatorRef.current = syncIndicator
+
+    const setActiveLink = (activeLink) => {
+      navLinks.forEach((link) => {
+        const isActive = link === activeLink
+        link.classList.toggle('target-current', isActive)
+        link.setAttribute('aria-current', isActive ? 'location' : 'false')
+      })
+      syncIndicator()
+    }
+
+    const updateScrollSpy = () => {
+      const targets = navLinks
+        .map((link) => {
+          const id = link.getAttribute('href')?.slice(1)
+          const el = id ? document.getElementById(id) : null
+          return el ? { link, el } : null
+        })
+        .filter(Boolean)
+
+      if (targets.length === 0) {
+        if (navLinks[0]) setActiveLink(navLinks[0])
+        return
+      }
+
+      // Sort by visual top so nested wrappers (e.g. #home wrapping the page)
+      // yield to more specific inner sections once scrolled into view, and reclaim active state on scroll up.
+      targets.sort((a, b) => a.el.getBoundingClientRect().top - b.el.getBoundingClientRect().top)
+      const headerHeight = header.getBoundingClientRect().height
+      const threshold = headerHeight + Math.min(180, window.innerHeight * 0.24)
+      const atBottom =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
+
+      let active = targets[0].link
+      for (const { link, el } of targets) {
+        const rect = el.getBoundingClientRect()
+        if (rect.top <= threshold || (atBottom && rect.top < window.innerHeight)) {
+          active = link
+        }
+      }
+
+      setActiveLink(active)
+    }
+
+    let scrollRaf = 0
     const onScroll = () => {
       const y = window.scrollY
       header.classList.toggle('is-scrolled', y > 20)
@@ -358,68 +459,44 @@ export default function Navbar({ onNavigate }) {
         const ratio = scrollable > 0 ? Math.min(1, Math.max(0, y / scrollable)) : 0
         progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`
       }
-    }
 
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-
-    const supportsScrollTargetGroup = CSS.supports('scroll-target-group: auto')
-    const navLinks = Array.from(menu.querySelectorAll('a.rev-link[href^="#"]'))
-    let cleanupScrollspy = () => {}
-
-    if (supportsScrollTargetGroup) {
-      const syncAriaCurrent = () => {
-        const current = menu.querySelector('a.rev-link:target-current')
-        const fallbackFirst =
-          !current && window.scrollY < 80 ? navLinks[0] : null
-        navLinks.forEach((link) => {
-          const isFallback = link === fallbackFirst
-          link.classList.toggle('target-current', isFallback)
-          link.setAttribute(
-            'aria-current',
-            link === current || isFallback ? 'location' : 'false',
-          )
+      if (!scrollRaf) {
+        scrollRaf = requestAnimationFrame(() => {
+          scrollRaf = 0
+          updateScrollSpy()
         })
       }
-      syncAriaCurrent()
-      document.addEventListener('scrollend', syncAriaCurrent)
-      cleanupScrollspy = () =>
-        document.removeEventListener('scrollend', syncAriaCurrent)
-    } else {
-      const sectionIds = navLinks
-        .map((link) => link.getAttribute('href')?.slice(1))
-        .filter(Boolean)
-      const sections = sectionIds
-        .map((id) => document.getElementById(id))
-        .filter(Boolean)
-
-      if (sections.length > 0) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return
-              const activeId = entry.target.getAttribute('id')
-              navLinks.forEach((link) => {
-                const isActive = link.getAttribute('href') === `#${activeId}`
-                link.classList.toggle('target-current', isActive)
-                link.setAttribute('aria-current', isActive ? 'location' : 'false')
-              })
-            })
-          },
-          { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
-        )
-
-        sections.forEach((section) => observer.observe(section))
-        cleanupScrollspy = () => observer.disconnect()
-      } else if (navLinks[0]) {
-        navLinks[0].classList.add('target-current')
-        navLinks[0].setAttribute('aria-current', 'location')
-      }
     }
 
+    const onItemPointerEnter = (event) => {
+      if (!isWideRef.current) return
+      hoveredItemRef.current = event.currentTarget
+      syncIndicator()
+    }
+
+    const onItemPointerLeave = () => {
+      hoveredItemRef.current = null
+      syncIndicator()
+    }
+
+    navItems.forEach((item) => {
+      item.addEventListener('pointerenter', onItemPointerEnter)
+      item.addEventListener('pointerleave', onItemPointerLeave)
+    })
+
+    updateScrollSpy()
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', updateScrollSpy, { passive: true })
+
     return () => {
+      cancelAnimationFrame(scrollRaf)
       window.removeEventListener('scroll', onScroll)
-      cleanupScrollspy()
+      window.removeEventListener('resize', updateScrollSpy)
+      navItems.forEach((item) => {
+        item.removeEventListener('pointerenter', onItemPointerEnter)
+        item.removeEventListener('pointerleave', onItemPointerLeave)
+      })
     }
   }, [])
 
@@ -527,12 +604,23 @@ export default function Navbar({ onNavigate }) {
                   </li>
                 )
               })}
+              <li className="rev-item rev-item-cta">
+                <a
+                  href={NAV_CTA.href}
+                  className="rev-cta rev-cta-mobile"
+                  onClick={(event) => handleLinkActivate(event, NAV_CTA)}
+                >
+                  <span className="rev-cta-label">
+                    <KineticLabel text={NAV_CTA.label} />
+                  </span>
+                </a>
+              </li>
             </ul>
           </nav>
 
           <a
             href={NAV_CTA.href}
-            className="rev-cta"
+            className="rev-cta rev-cta-desktop"
             onClick={(event) => handleLinkActivate(event, NAV_CTA)}
           >
             <span className="rev-cta-label">
