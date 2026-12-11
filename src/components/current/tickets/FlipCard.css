@@ -1,0 +1,78 @@
+﻿/* Adapted from React Bits FlipCard. See REACT-BITS-LICENSE.txt. */
+.flip-card {
+  --fc-glare: 0.08;
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flip-card:focus-visible {
+  outline: 2px solid #ffc4cf;
+  outline-offset: 5px;
+}
+
+.flip-card__shadow {
+  position: absolute;
+  inset: 12% 5% -4%;
+  border-radius: 50%;
+  background: #0004;
+  filter: blur(17px);
+  pointer-events: none;
+}
+
+.flip-card__rotor {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.flip-card__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card__face img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+
+.flip-card__face--back {
+  transform: rotateY(180deg);
+}
+
+.flip-card__glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle farthest-side at var(--fc-gx, 50%) var(--fc-gy, 50%),
+    rgb(255 255 255 / var(--fc-glare)),
+    transparent 78%
+  );
+  mask: var(--fc-art) center / contain no-repeat;
+  opacity: var(--fc-sheen, 0);
+}
+
+.flip-card[data-reduced-face] .flip-card__face {
+  visibility: hidden;
+  transform: none;
+  backface-visibility: visible;
+}
+
+.flip-card[data-reduced-face="front"] .flip-card__face--front,
+.flip-card[data-reduced-face="back"] .flip-card__face--back {
+  visibility: visible;
+}
