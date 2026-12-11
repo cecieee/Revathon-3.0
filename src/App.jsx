@@ -1,4 +1,5 @@
 import Navbar from './components/Navbar'
+import Countdown from './components/current/Countdown'
 import Tickets from './components/current/Tickets'
 import Organizers from './components/current/Organizers'
 import Guidelines from './pages/Guidelines'
@@ -12,6 +13,8 @@ function App() {
     <>
       <Navbar />
       <div id="home" className="rev-content">
+        {/* Hero section mounts above Countdown */}
+        <Countdown />
         <div id="register">
           <Tickets />
         </div>
