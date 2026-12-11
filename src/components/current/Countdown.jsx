@@ -1,4 +1,11 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from 'motion/react'
 import { revathon3Countdown } from '../../data/revathon3Countdown.js'
 import './Countdown.css'
 
@@ -9,6 +16,10 @@ const MS_PER_DAY = 24 * MS_PER_HOUR
 
 const SCRAMBLE_STEP_MS = 38
 const UNIT_KEYS = ['days', 'hours', 'minutes', 'seconds']
+
+const TILT_SPRING = { stiffness: 180, damping: 20, mass: 0.7 }
+const LIFT_SPRING = { stiffness: 220, damping: 24 }
+const MAX_TILT_DEG = 14
 
 function computeTimeRemaining(targetTimestamp, now = Date.now()) {
   const diff = Math.max(0, targetTimestamp - now)
@@ -35,20 +46,6 @@ function randomDigitChar() {
   return String(Math.floor(Math.random() * 10))
 }
 
-function formatTargetSummary(isoString, isTentative) {
-  const parsed = new Date(isoString)
-  if (Number.isNaN(parsed.getTime())) return 'Date To Be Confirmed'
-
-  const formatted = new Intl.DateTimeFormat('en-IN', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'Asia/Kolkata',
-  }).format(parsed)
-
-  return isTentative ? `Est. ${formatted} · Date TBC` : `${formatted} · 09:00 IST`
-}
-
 function UnitCard({
   code,
   label,
@@ -59,6 +56,49 @@ function UnitCard({
   onHoverStart,
   onActivate,
 }) {
+  const reduce = useReducedMotion()
+  const tiltX = useSpring(0, TILT_SPRING)
+  const tiltY = useSpring(0, TILT_SPRING)
+  const lift = useSpring(1, LIFT_SPRING)
+  const sheen = useSpring(0, LIFT_SPRING)
+  const gx = useMotionValue(50)
+  const gy = useMotionValue(50)
+
+  const transform = useMotionTemplate`perspective(900px) scale(${lift}) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`
+  const gxPct = useMotionTemplate`${gx}%`
+  const gyPct = useMotionTemplate`${gy}%`
+
+  const updateTiltFromPointer = (event) => {
+    if (reduce || event.pointerType !== 'mouse') return
+    const rect = event.currentTarget.getBoundingClientRect()
+    if (!rect.width || !rect.height) return
+    const x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width))
+    const y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height))
+    tiltX.set((0.5 - y) * MAX_TILT_DEG)
+    tiltY.set((x - 0.5) * MAX_TILT_DEG)
+    gx.set(x * 100)
+    gy.set(y * 100)
+  }
+
+  const handlePointerEnter = (event) => {
+    onHoverStart?.(event)
+    if (reduce || event.pointerType !== 'mouse') return
+    lift.set(1.025)
+    sheen.set(1)
+    updateTiltFromPointer(event)
+  }
+
+  const handlePointerMove = (event) => {
+    updateTiltFromPointer(event)
+  }
+
+  const resetTilt = () => {
+    tiltX.set(0)
+    tiltY.set(0)
+    lift.set(1)
+    sheen.set(0)
+  }
+
   const digits = valueText.split('')
 
   return (
@@ -69,10 +109,26 @@ function UnitCard({
       data-flickering={isFlickering ? 'true' : 'false'}
       data-locked={isLocked ? 'true' : 'false'}
       aria-label={`${label}: ${valueText}. Activate to resync readout`}
-      onPointerEnter={onHoverStart}
+      onPointerEnter={handlePointerEnter}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetTilt}
+      onPointerCancel={resetTilt}
       onClick={onActivate}
     >
-      <span className="revathon-countdown__frame">
+      <motion.span
+        className="revathon-countdown__frame"
+        style={
+          reduce
+            ? undefined
+            : {
+                transform,
+                '--cd-gx': gxPct,
+                '--cd-gy': gyPct,
+                '--cd-sheen': sheen,
+              }
+        }
+      >
+        <span className="revathon-countdown__glare" aria-hidden="true" />
         <span className="revathon-countdown__led" aria-hidden="true" />
         <span className="revathon-countdown__index" aria-hidden="true">
           {code}
@@ -94,7 +150,7 @@ function UnitCard({
         </span>
 
         <span className="revathon-countdown__label">{label}</span>
-      </span>
+      </motion.span>
     </button>
   )
 }
@@ -111,13 +167,10 @@ function Separator() {
 export default function Countdown({
   id = 'countdown',
   targetDate = revathon3Countdown.targetDate,
-  isTentative = revathon3Countdown.isTentative,
   eyebrow = revathon3Countdown.eyebrow,
   headingLead = revathon3Countdown.headingLead,
   headingAccent = revathon3Countdown.headingAccent,
-  statusPending = revathon3Countdown.statusPending,
   statusLive = revathon3Countdown.statusLive,
-  location = revathon3Countdown.location,
 }) {
   const parsedTimestamp = Date.parse(targetDate)
   const targetTimestamp = Number.isNaN(parsedTimestamp) ? 0 : parsedTimestamp
@@ -340,8 +393,6 @@ export default function Countdown({
     ? statusLive
     : `${timeLeft.days} days, ${timeLeft.hours} hours, ${timeLeft.minutes} minutes, ${timeLeft.seconds} seconds remaining`
 
-  const dateSummary = formatTargetSummary(targetDate, isTentative)
-
   const handleClockPointerEnter = useCallback(
     (event) => {
       if (event.pointerType !== 'mouse') return
@@ -414,25 +465,6 @@ export default function Countdown({
             )
           })}
         </div>
-
-        <footer className="revathon-countdown__meta">
-          <p className="revathon-countdown__status" data-live={timeLeft.isComplete}>
-            <span className="revathon-countdown__status-dot" aria-hidden="true" />
-            <span>{timeLeft.isComplete ? statusLive : isTentative ? statusPending : dateSummary}</span>
-          </p>
-
-          <p className="revathon-countdown__detail">
-            {!timeLeft.isComplete && isTentative && (
-              <>
-                <time dateTime={targetDate}>{dateSummary}</time>
-                <span className="revathon-countdown__divider" aria-hidden="true">
-                  /
-                </span>
-              </>
-            )}
-            <span>{location}</span>
-          </p>
-        </footer>
       </div>
     </section>
   )

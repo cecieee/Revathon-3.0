@@ -14,7 +14,6 @@
   --cd-crimson: #bf2945;
   --cd-ink: #f8f6f5;
   --cd-muted: #c1b8bb;
-  --cd-line: rgba(255, 255, 255, 0.09);
 
   position: relative;
   isolation: isolate;
@@ -197,8 +196,8 @@
 }
 
 .revathon-countdown__frame {
-  --cd-edge: #2b2931;
-  --cd-surface: #0c0b0e;
+  --cd-edge: #2c2429;
+  --cd-surface: #0b0a0d;
   --cd-led: var(--cd-diag-red);
 
   position: relative;
@@ -219,7 +218,8 @@
     0 100%,
     0 10px
   );
-  transition: background-color 150ms ease-out;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .revathon-countdown__unit[data-accent="red"] .revathon-countdown__frame {
@@ -238,23 +238,36 @@
   --cd-led: var(--cd-diag-yellow);
 }
 
+.revathon-countdown__glare {
+  position: absolute;
+  inset: 1px;
+  z-index: 0;
+  background: radial-gradient(
+    circle farthest-side at var(--cd-gx, 50%) var(--cd-gy, 50%),
+    rgb(255 255 255 / 0.06),
+    transparent 76%
+  );
+  clip-path: inherit;
+  opacity: var(--cd-sheen, 0);
+  pointer-events: none;
+}
+
 .revathon-countdown__frame::before {
   position: absolute;
   z-index: -1;
   inset: 1px;
   background: var(--cd-surface);
   clip-path: inherit;
-  transition: background-color 150ms ease-out;
   content: "";
 }
 
 .revathon-countdown__frame::after {
   position: absolute;
   inset: 5px;
-  border-block-start: 1px solid rgba(255, 255, 255, 0.08);
+  border-block-start: 1px solid rgba(255, 255, 255, 0.06);
   background:
-    linear-gradient(rgba(255, 255, 255, 0.24) 0 0) top right / 10px 1px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.24) 0 0) bottom left / 10px 1px no-repeat;
+    linear-gradient(rgba(160, 150, 165, 0.3) 0 0) top right / 10px 1px no-repeat,
+    linear-gradient(rgba(160, 150, 165, 0.3) 0 0) bottom left / 10px 1px no-repeat;
   pointer-events: none;
   content: "";
 }
@@ -326,30 +339,14 @@
     animation: revathon-digit-tick 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .revathon-countdown__unit[data-flickering="true"] .revathon-countdown__frame {
-    --cd-edge: #6f6c78;
-    --cd-surface: #121116;
-  }
-
-  .revathon-countdown__unit[data-flickering="true"] .revathon-countdown__frame::after {
-    border-block-start-color: rgba(255, 255, 255, 0.22);
-    background:
-      linear-gradient(rgba(255, 255, 255, 0.65) 0 0) top right / 10px 1px no-repeat,
-      linear-gradient(rgba(255, 255, 255, 0.65) 0 0) bottom left / 10px 1px no-repeat;
-  }
-
   .revathon-countdown__unit[data-flickering="true"] .revathon-countdown__led {
     opacity: 1;
     box-shadow: 0 0 8px var(--cd-led);
   }
 
   .revathon-countdown__unit[data-flickering="true"] .revathon-countdown__value {
-    color: #ffffff;
+    color: var(--cd-ink);
     animation: revathon-telemetry-flicker 110ms steps(2, end) infinite;
-  }
-
-  .revathon-countdown__unit[data-locked="true"] .revathon-countdown__frame {
-    --cd-edge: #9b97a6;
   }
 
   .revathon-countdown__unit[data-locked="true"] .revathon-countdown__value {
@@ -405,100 +402,10 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .revathon-countdown__unit:hover .revathon-countdown__frame {
-    --cd-edge: #595663;
-    --cd-surface: #111015;
-  }
-
-  .revathon-countdown__unit:hover .revathon-countdown__frame::after {
-    border-block-start-color: rgba(255, 255, 255, 0.16);
-    background:
-      linear-gradient(rgba(255, 255, 255, 0.48) 0 0) top right / 10px 1px no-repeat,
-      linear-gradient(rgba(255, 255, 255, 0.48) 0 0) bottom left / 10px 1px no-repeat;
-  }
-
   .revathon-countdown__unit:hover .revathon-countdown__led {
     opacity: 1;
     box-shadow: 0 0 8px var(--cd-led);
   }
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .revathon-countdown__frame {
-    transition: translate 160ms ease-out, background-color 150ms ease-out;
-  }
-
-  .revathon-countdown__unit:hover .revathon-countdown__frame {
-    translate: 0 -2px;
-  }
-}
-
-.revathon-countdown__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem 1.5rem;
-  margin-block-start: clamp(1rem, 2.8vw, 1.85rem);
-  padding-block-start: 0.85rem;
-  border-block-start: 1px solid var(--cd-line);
-  color: var(--cd-muted);
-  font-family: var(--font-mono);
-  font-size: clamp(0.6875rem, 0.62rem + 0.25vw, 0.8125rem);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-@media (min-width: 44rem) {
-  .revathon-countdown__meta {
-    justify-content: space-between;
-  }
-}
-
-.revathon-countdown__status,
-.revathon-countdown__detail {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem 0.55rem;
-  margin: 0;
-}
-
-@media (max-width: 43.99rem) {
-  .revathon-countdown__meta {
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .revathon-countdown__detail {
-    flex-direction: column;
-    gap: 0.2rem;
-  }
-
-  .revathon-countdown__divider {
-    display: none;
-  }
-}
-
-.revathon-countdown__status-dot {
-  inline-size: 6px;
-  block-size: 6px;
-  border-radius: 1px;
-  background: var(--cd-crimson);
-}
-
-.revathon-countdown__status[data-live="true"] {
-  color: var(--cd-ink);
-}
-
-.revathon-countdown__status[data-live="true"] .revathon-countdown__status-dot {
-  background: var(--cd-diag-green);
-  box-shadow: 0 0 8px var(--cd-diag-green);
-}
-
-.revathon-countdown__divider {
-  color: rgba(244, 244, 245, 0.28);
 }
 
 @media (forced-colors: active) {
