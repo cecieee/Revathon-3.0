@@ -60,6 +60,8 @@ export default function Navbar({ onNavigate }) {
   const lastCollapsedWidthRef = useRef(0)
   const isHoverPreviewRef = useRef(false)
   const hoveredItemRef = useRef(null)
+  const hoverCloseTimerRef = useRef(0)
+  const dropdownFallbackCloseTimerRef = useRef(0)
   const rafMeasureRef = useRef(0)
   const syncIndicatorRef = useRef(() => {})
 
@@ -67,9 +69,16 @@ export default function Navbar({ onNavigate }) {
     typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype
 
   const closeMenus = useCallback(() => {
+    clearTimeout(hoverCloseTimerRef.current)
+    clearTimeout(dropdownFallbackCloseTimerRef.current)
     isHoverPreviewRef.current = false
+    const dropdown = dropdownMenuRef.current
+    if (dropdown) {
+      dropdown.removeAttribute('data-closing')
+      dropdown.style.maxBlockSize = ''
+    }
     hidePopoverSafe(
-      dropdownMenuRef.current,
+      dropdown,
       dropdownTriggerRef.current,
       supportsPopover,
     )
@@ -141,6 +150,9 @@ export default function Navbar({ onNavigate }) {
       if (fits) {
         isWideRef.current = true
         lastCollapsedWidthRef.current = 0
+        dropdown.removeAttribute('data-closing')
+        dropdown.style.maxBlockSize = ''
+        dropdown.inert = false
         menuBtn.setAttribute('aria-expanded', 'false')
         dropdownTrigger.setAttribute(
           'aria-expanded',
@@ -154,6 +166,7 @@ export default function Navbar({ onNavigate }) {
         menu.setAttribute('popover', 'auto')
         dropdown.removeAttribute('popover')
         dropdown.hidden = true
+        dropdown.inert = true
         dropdownTrigger.setAttribute('aria-expanded', 'false')
 
         if (wasMenuOpen) {
@@ -277,9 +290,41 @@ export default function Navbar({ onNavigate }) {
       }
 
       event.preventDefault()
-      const nextHidden = !dropdown.hidden
-      dropdown.hidden = nextHidden
-      dropdownTrigger.setAttribute('aria-expanded', nextHidden ? 'false' : 'true')
+      const supportsInterpolate = CSS.supports('interpolate-size', 'allow-keywords')
+      const isClosing = !dropdown.hidden && !dropdown.hasAttribute('data-closing')
+
+      if (supportsInterpolate) {
+        dropdown.hidden = isClosing
+        dropdown.inert = isClosing
+        dropdownTrigger.setAttribute('aria-expanded', isClosing ? 'false' : 'true')
+        return
+      }
+
+      clearTimeout(dropdownFallbackCloseTimerRef.current)
+      if (isClosing) {
+        dropdown.style.maxBlockSize = `${dropdown.scrollHeight}px`
+        dropdown.getBoundingClientRect()
+        dropdown.setAttribute('data-closing', '')
+        dropdown.inert = true
+        dropdown.style.maxBlockSize = '0px'
+        dropdownTrigger.setAttribute('aria-expanded', 'false')
+        dropdownFallbackCloseTimerRef.current = window.setTimeout(() => {
+          dropdown.removeAttribute('data-closing')
+          dropdown.hidden = true
+          dropdown.style.maxBlockSize = ''
+        }, 320)
+      } else {
+        dropdown.removeAttribute('data-closing')
+        dropdown.hidden = false
+        dropdown.inert = false
+        dropdown.style.maxBlockSize = '0px'
+        dropdown.getBoundingClientRect()
+        dropdown.style.maxBlockSize = `${dropdown.scrollHeight}px`
+        dropdownTrigger.setAttribute('aria-expanded', 'true')
+        dropdownFallbackCloseTimerRef.current = window.setTimeout(() => {
+          dropdown.style.maxBlockSize = ''
+        }, 300)
+      }
     }
 
     menu.addEventListener('toggle', onMenuToggle)
@@ -309,9 +354,10 @@ export default function Navbar({ onNavigate }) {
       typeof window !== 'undefined' &&
       window.matchMedia('(hover: hover)').matches
 
-    const onPointerEnter = (event) => {
+    const openHoverPreview = (event) => {
       if (!isWideRef.current || !canHover() || event.pointerType === 'touch') return
       if (!dropdown.hasAttribute('popover')) return
+      clearTimeout(hoverCloseTimerRef.current)
 
       if (!isPopoverVisible(dropdown)) {
         isHoverPreviewRef.current = true
@@ -332,27 +378,43 @@ export default function Navbar({ onNavigate }) {
       }
     }
 
-    const onPointerLeave = () => {
+    const scheduleHoverClose = () => {
       if (!isWideRef.current || !isHoverPreviewRef.current) return
-      isHoverPreviewRef.current = false
-      hidePopoverSafe(dropdown, trigger, supportsPopover)
+      clearTimeout(hoverCloseTimerRef.current)
+      hoverCloseTimerRef.current = window.setTimeout(() => {
+        if (!isWideRef.current || !isHoverPreviewRef.current) return
+        if (li.matches(':hover') || dropdown.matches(':hover')) return
+        isHoverPreviewRef.current = false
+        hidePopoverSafe(dropdown, trigger, supportsPopover)
+      }, 120)
+    }
+
+    const onDropdownEnter = () => {
+      if (!isWideRef.current) return
+      clearTimeout(hoverCloseTimerRef.current)
     }
 
     const onFocusOut = (event) => {
       if (!isWideRef.current) return
       if (event.relatedTarget && !li.contains(event.relatedTarget)) {
+        clearTimeout(hoverCloseTimerRef.current)
         isHoverPreviewRef.current = false
         hidePopoverSafe(dropdown, trigger, supportsPopover)
       }
     }
 
-    li.addEventListener('pointerenter', onPointerEnter)
-    li.addEventListener('pointerleave', onPointerLeave)
+    li.addEventListener('pointerenter', openHoverPreview)
+    li.addEventListener('pointerleave', scheduleHoverClose)
+    dropdown.addEventListener('pointerenter', onDropdownEnter)
+    dropdown.addEventListener('pointerleave', scheduleHoverClose)
     li.addEventListener('focusout', onFocusOut)
 
     return () => {
-      li.removeEventListener('pointerenter', onPointerEnter)
-      li.removeEventListener('pointerleave', onPointerLeave)
+      clearTimeout(hoverCloseTimerRef.current)
+      li.removeEventListener('pointerenter', openHoverPreview)
+      li.removeEventListener('pointerleave', scheduleHoverClose)
+      dropdown.removeEventListener('pointerenter', onDropdownEnter)
+      dropdown.removeEventListener('pointerleave', scheduleHoverClose)
       li.removeEventListener('focusout', onFocusOut)
     }
   }, [supportsPopover])
@@ -533,13 +595,31 @@ export default function Navbar({ onNavigate }) {
             </button>
 
             <ul ref={menuRef} id="rev-site-menu" className="rev-site-menu">
+              <li className="rev-drawer-head">
+                <span className="rev-drawer-kicker">MENU // 3.0</span>
+                <button
+                  type="button"
+                  className="rev-drawer-close"
+                  aria-label="Close menu"
+                  onClick={closeMenus}
+                >
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="square"
+                    />
+                  </svg>
+                </button>
+              </li>
               {NAV_ITEMS.map((item) => {
                 if (item.children) {
                   return (
                     <li
                       key={item.id}
                       ref={dropdownLiRef}
-                      className="rev-item rev-nav-dropdown"
+                      className="rev-item rev-item-nav rev-nav-dropdown"
                     >
                       <button
                         ref={dropdownTriggerRef}
@@ -593,7 +673,7 @@ export default function Navbar({ onNavigate }) {
                 }
 
                 return (
-                  <li key={item.id} className="rev-item">
+                  <li key={item.id} className="rev-item rev-item-nav">
                     <a
                       href={item.href}
                       className="rev-link"
@@ -610,10 +690,12 @@ export default function Navbar({ onNavigate }) {
                   className="rev-cta rev-cta-mobile"
                   onClick={(event) => handleLinkActivate(event, NAV_CTA)}
                 >
-                  <span className="rev-cta-label">
-                    <KineticLabel text={NAV_CTA.label} />
+                  <span className="rev-cta-label">{NAV_CTA.label}</span>
+                  <span className="rev-cta-arrow" aria-hidden="true">
+                    →
                   </span>
                 </a>
+                <p className="rev-drawer-tag">REVERSE · RETHINK · REBUILD</p>
               </li>
             </ul>
           </nav>
