@@ -1,0 +1,28 @@
+.r2-cta {
+  padding: 6rem 8vw 7rem;
+  text-align: center;
+  color: #c9c6c5;
+  background: #070708 radial-gradient(#ffffff1f 1px, transparent 1.5px) 0 0 / 40px 40px;
+}
+
+.r2-cta h2 {
+  margin: 0 0 1rem;
+  font: 400 clamp(2rem, 5vw, 4.5rem) / 1.15 'Mechsuit', sans-serif;
+  color: #f8f6f5;
+}
+.r2-cta h2 span { display: block; font-size: .6em; color: #ff4d63; }
+.r2-cta h2 b { font-weight: 400; color: #ff4d63; }
+
+.r2-cta p { margin: 0 0 2.5rem; }
+
+.r2-cta a {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  border: 1px solid #ff4d63;
+  font: 400 1rem 'Mechsuit', sans-serif;
+  color: #f8f6f5;
+  text-decoration: none;
+  transition: background .25s, color .25s;
+}
+.r2-cta a:hover,
+.r2-cta a:focus-visible { background: #0d56a4; border-color: #0d56a4; color: #070708; }

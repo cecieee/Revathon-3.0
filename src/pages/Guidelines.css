@@ -146,3 +146,45 @@ body:has(.gd) { background: #070708; }
 }
 @keyframes gd-twinkle { from { opacity: .25; } to { opacity: .9; } }
 @media (prefers-reduced-motion: reduce) { .gd::after { animation: none; } }
+
+/* ===== LAG + RESPONSIVE TYPE FIX (paste at the END of Guidelines.css) ===== */
+
+/* fluid type: scales smoothly with screen width */
+.gd .gd-title { font-size: clamp(2rem, .75rem + 7.5vw, 5rem); }
+.gd summary {
+  font-size: clamp(.75rem, .55rem + 1vw, 1.35rem);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.gd ul { font-size: clamp(.95rem, .85rem + .35vw, 1.2rem); }
+
+/* red slit: animate transform/opacity instead of clip-path (no repaint every frame) */
+.gd summary::before {
+  clip-path: polygon(0 0, 50% 28%, 100% 0, 95% 82%, 50% 100%, 5% 82%);
+  transform: scale(0, .1);
+  transition: transform .25s ease-out, opacity .2s ease-out;
+}
+.gd summary:hover::before,
+.gd summary:focus-visible::before,
+.gd details[open] summary::before { transform: none; }
+
+.gd-bits i { will-change: translate; }
+
+/* faster open/close that starts immediately on click */
+@media (prefers-reduced-motion: no-preference) {
+  .gd details::details-content {
+    transition: height .3s ease-out, opacity .25s ease-out, translate .3s ease-out,
+      content-visibility .3s allow-discrete;
+  }
+  .gd summary::after { transition: rotate .3s ease-out, transform .3s ease-out, border-color .2s; }
+}
+@media (prefers-reduced-motion: reduce) { .gd summary::before { transition: none; } }
+
+/* ===== PHONE: no stuck red (paste at the END of Guidelines.css) ===== */
+@media (hover: none) {
+  /* a closed topic should not stay red after a tap */
+  .gd details:not([open]) summary:hover::before { opacity: 0; transform: scale(0, .1); }
+  .gd details:not([open]) summary:hover::after { border-color: currentColor; filter: none; }
+  /* red shows while the finger is pressing */
+  .gd details:not([open]) summary:active::before { opacity: 1; transform: none; }
+}

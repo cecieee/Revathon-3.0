@@ -72,13 +72,14 @@ html:has(.gl) { overflow-x: clip; }
 /* every photo: a clean rounded card. on hover, light red corner brackets appear */
 .gl-card {
   position: absolute; top: 50%; left: 50%; margin: 0; padding: 0; border: 0; cursor: pointer;
-  width: max-content;
+  --ratio: 3 / 2; /* landscape frame: try 16 / 9 for wider, 4 / 3 for taller */
+  width: min(44vw, 620px, calc(62svh * 1.5));
   background: none; border-radius: 14px;
   will-change: transform, opacity;
 }
 .gl-card img {
-  display: block; width: auto; height: auto; max-width: min(44vw, 620px); max-height: 62svh;
-  /* the card shrinks to the photo itself, so portrait photos get no black bars */
+  display: block; width: 100%; height: auto; aspect-ratio: var(--ratio);
+  object-fit: cover; /* every photo fills the same landscape frame (portrait shots get cropped) */
   border-radius: 14px; border: 1px solid rgba(224, 21, 47, .22);
   box-shadow: 0 20px 50px rgba(0, 0, 0, .55);
   transition: border-color .4s var(--ease), box-shadow .4s var(--ease);
@@ -114,6 +115,6 @@ html:has(.gl) { overflow-x: clip; }
 
 @media (max-width: 600px) {
   .gl-blade button { padding: .7rem 1.1rem; font-size: .8rem; }
-  .gl-card img { max-width: 78vw; }
+  .gl-card { width: min(78vw, calc(62svh * 1.5)); }
 }
 @media (prefers-reduced-motion: reduce) { .gl *, .gl *::after, .gl-view img { animation: none !important; transition: none !important; } }

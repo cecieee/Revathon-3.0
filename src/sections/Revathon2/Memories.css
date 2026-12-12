@@ -1,0 +1,51 @@
+.r2-memories {
+  text-align: center;
+  background: #070708;
+  color: #f8f6f5;
+}
+
+/* stays on screen while you scroll through all the photos */
+.r2-memories-view {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.r2-memories h2 {
+  margin: 0 0 3rem;
+  padding: 0 6vw;
+  font: 400 clamp(1.6rem, 3.6vw, 3.2rem) / 1.2 'Mechsuit', sans-serif;
+  color: #f8f6f5;
+}
+.r2-memories h2 span { color: #a40d0d; }
+
+.r2-ring {
+  --card: min(clamp(220px, 34vw, 560px), 80vh);
+  position: relative;
+  height: calc(var(--card) * .75);
+  perspective: 1400px;
+}
+
+.r2-ring-card {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--card) / 2);
+  width: var(--card);
+  height: 100%;
+  border-radius: 14px;
+  background: #15151a center / cover no-repeat;
+}
+
+.r2-ring-card {
+  box-sizing: border-box;
+  border: 2px solid #ffffff33;
+  transition: border-color .4s, box-shadow .4s;
+}
+.r2-ring-card.lit {
+  border-color: #a40d0d;
+  box-shadow: 0 0 12px #a40d0d, 0 0 36px #a40d0d99;
+}

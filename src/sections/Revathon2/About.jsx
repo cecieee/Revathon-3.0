@@ -1,0 +1,35 @@
+import './About.css'
+
+export default function About() {
+  return (
+    <section className="r2-about">
+      <div className="r2-about-text">
+        <h2>
+          <span>About</span>
+          Rev-a-thon 2.0
+        </h2>
+        <p>
+          <strong>REV-A-THON 2.0</strong> is a reverse-engineering based technical
+          hackathon organized by the IEEE Robotics &amp; Automation Society Student
+          Branch Chapter, College of Engineering Chengannur.
+        </p>
+        <p>
+          Unlike traditional hackathons, this reverse hackathon begins by breaking
+          systems apart, encouraging participants to <b>Reverse</b>, <b>Rethink</b>{' '}
+          and <b>Rebuild</b>.
+        </p>
+        <p>
+          It promotes collaboration, critical thinking and hands-on learning across
+          robotics, electronics and embedded systems, turning analysis into
+          innovation.
+        </p>
+      </div>
+
+      <img
+        className="r2-about-art"
+        src="/assets/revathon2/about-parts.png"
+        alt="Exploded view of a machine's parts"
+      />
+    </section>
+  )
+}
