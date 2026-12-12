@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { revathon3About } from '../../data/revathon3About.js'
 import './About.css'
 
@@ -56,91 +56,6 @@ function SchematicWireframe({ spec }) {
   )
 }
 
-function PhaseDiagram({ activeIndex, phases }) {
-  return (
-    <div className="revathon-about__diagram" aria-hidden="true">
-      <div className="revathon-about__diagram-label">Cycle // System Loop</div>
-      <ol className="revathon-about__nodes">
-        {phases.map((phase, idx) => {
-          const isCurrent = idx === activeIndex
-          const isCompleted = idx < activeIndex
-          return (
-            <li
-              key={phase.id}
-              className="revathon-about__node"
-              data-state={isCurrent ? 'active' : isCompleted ? 'passed' : 'idle'}
-              data-accent={phase.accent}
-            >
-              <span className="revathon-about__node-dot" />
-              <span className="revathon-about__node-code">{phase.code}</span>
-              <span className="revathon-about__node-name">{phase.label}</span>
-            </li>
-          )
-        })}
-      </ol>
-    </div>
-  )
-}
-
-function PhasePanel({ phase, activeIndex, phases, isSelected, onBeforeMatch }) {
-  const panelRef = useRef(null)
-
-  // Handle `hidden="until-found"` in browsers that support it without fighting React's boolean `hidden`.
-  useEffect(() => {
-    const el = panelRef.current
-    if (!el) return
-
-    if (isSelected) {
-      el.removeAttribute('hidden')
-    } else {
-      el.setAttribute('hidden', 'until-found')
-    }
-
-    const handleBeforeMatch = () => {
-      onBeforeMatch(phase.id)
-    }
-    el.addEventListener('beforematch', handleBeforeMatch)
-    return () => el.removeEventListener('beforematch', handleBeforeMatch)
-  }, [isSelected, onBeforeMatch, phase.id])
-
-  return (
-    <div
-      ref={panelRef}
-      id={`about-panel-${phase.id}`}
-      role="tabpanel"
-      aria-labelledby={`about-tab-${phase.id}`}
-      tabIndex={isSelected ? 0 : undefined}
-      hidden={!isSelected}
-      className="revathon-about__tabpanel"
-    >
-      {/* Inner wrapper holds padding/border/surface so hidden="until-found" never paints an empty strip */}
-      <div className="revathon-about__stage" data-accent={phase.accent}>
-        <div className="revathon-about__stage-copy">
-          <p className="revathon-about__stage-kicker">
-            <span className="revathon-about__stage-led" aria-hidden="true" />
-            <span>
-              Phase {phase.code} // {phase.label}
-            </span>
-          </p>
-          <h3 className="revathon-about__stage-title">{phase.headline}</h3>
-          <p className="revathon-about__stage-desc">{phase.description}</p>
-
-          <ul className="revathon-about__checkpoints">
-            {phase.checkpoints.map((item) => (
-              <li key={item}>
-                <span className="revathon-about__tick" aria-hidden="true" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <PhaseDiagram activeIndex={activeIndex} phases={phases} />
-      </div>
-    </div>
-  )
-}
-
 export default function About({
   id = 'about',
   eyebrow = revathon3About.eyebrow,
@@ -151,55 +66,71 @@ export default function About({
   media = revathon3About.media,
   phases = revathon3About.phases,
 }) {
-  const [activePhaseId, setActivePhaseId] = useState(phases[0]?.id ?? 'reverse')
-  const tabRefs = useRef([])
+  const stagesRef = useRef(null)
+  const stageRefs = useRef([])
+  const [activeIndex, setActiveIndex] = useState(0)
 
-  const selectPhaseByIndex = useCallback(
-    (nextIndex, moveFocus = false) => {
-      const clamped = (nextIndex + phases.length) % phases.length
-      const nextPhase = phases[clamped]
-      if (!nextPhase) return
-      setActivePhaseId(nextPhase.id)
-      const tabEl = tabRefs.current[clamped]
-      if (moveFocus && tabEl) {
-        tabEl.focus()
-      }
-      tabEl?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-    },
-    [phases],
-  )
+  useEffect(() => {
+    const stageEls = stageRefs.current.filter(Boolean)
+    if (!stageEls.length || !window.IntersectionObserver) return
 
-  const handleTabKeyDown = useCallback(
-    (index, event) => {
-      switch (event.key) {
-        case 'ArrowRight':
-        case 'ArrowDown':
-          event.preventDefault()
-          selectPhaseByIndex(index + 1, true)
-          break
-        case 'ArrowLeft':
-        case 'ArrowUp':
-          event.preventDefault()
-          selectPhaseByIndex(index - 1, true)
-          break
-        case 'Home':
-          event.preventDefault()
-          selectPhaseByIndex(0, true)
-          break
-        case 'End':
-          event.preventDefault()
-          selectPhaseByIndex(phases.length - 1, true)
-          break
-        default:
-          break
-      }
-    },
-    [phases.length, selectPhaseByIndex],
-  )
+    // Track which phase card sits in the focal band of the viewport.
+    const activeObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
 
-  const handleBeforeMatch = useCallback((phaseId) => {
-    setActivePhaseId(phaseId)
-  }, [])
+        if (visible.length > 0) {
+          const idx = Number(visible[0].target.dataset.phaseIndex)
+          if (!Number.isNaN(idx)) setActiveIndex(idx)
+        }
+      },
+      {
+        rootMargin: '-28% 0px -44% 0px',
+        threshold: [0.1, 0.35, 0.65],
+      },
+    )
+
+    stageEls.forEach((el) => activeObserver.observe(el))
+
+    // Fallback entry reveal only when native CSS view-timeline + animation-range are unsupported.
+    let fallbackObserver
+    const supportsScrollDriven =
+      typeof CSS !== 'undefined' &&
+      CSS.supports('(animation-timeline: view()) and (animation-range: entry)')
+    const prefersMotion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+
+    if (!supportsScrollDriven && prefersMotion && stagesRef.current) {
+      stagesRef.current.classList.add('is-scroll-fallback')
+      fallbackObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed')
+              fallbackObserver.unobserve(entry.target)
+            }
+          })
+        },
+        { threshold: 0.18 },
+      )
+      stageEls.forEach((el) => fallbackObserver.observe(el))
+    }
+
+    return () => {
+      activeObserver.disconnect()
+      fallbackObserver?.disconnect()
+    }
+  }, [phases.length])
+
+  const progressRatio =
+    phases.length > 1 ? (activeIndex + 1) / phases.length : 1
+
+  const scrollToPhase = (index) => {
+    const target = stageRefs.current[index]
+    if (!target) return
+    target.scrollIntoView({ block: 'center' })
+  }
 
   return (
     <section
@@ -259,52 +190,109 @@ export default function About({
           </figure>
         </div>
 
-        {/* Bottom Interactive 3-Phase Breakdown */}
-        <div className="revathon-about__methodology">
-          <div
-            className="revathon-about__tablist"
-            role="tablist"
-            aria-label="Reverse engineering methodology"
-          >
+        {/* Bottom Scroll-Driven Methodology: Sticky Index Rail + Progressive Stages */}
+        <div
+          className="revathon-about__cycle"
+          style={{ '--ab-progress': progressRatio }}
+        >
+          <aside className="revathon-about__rail" aria-label="Methodology progress">
+            <div className="revathon-about__rail-head">
+              <span className="revathon-about__rail-kicker">Core Cycle</span>
+              <h3 className="revathon-about__rail-title">
+                Reverse. <span>Rethink.</span> Rebuild.
+              </h3>
+              <p className="revathon-about__rail-note">
+                Scroll through the three stages teams work through during the hackathon.
+              </p>
+            </div>
+
+            <nav className="revathon-about__rail-nav" aria-label="Methodology stages">
+              <div className="revathon-about__rail-track" aria-hidden="true">
+                <span className="revathon-about__rail-fill" />
+              </div>
+
+              <ol className="revathon-about__rail-list">
+                {phases.map((phase, index) => {
+                  const state =
+                    index === activeIndex
+                      ? 'active'
+                      : index < activeIndex
+                        ? 'passed'
+                        : 'idle'
+
+                  return (
+                    <li key={phase.id}>
+                      <button
+                        type="button"
+                        className="revathon-about__rail-item"
+                        data-state={state}
+                        data-accent={phase.accent}
+                        aria-current={index === activeIndex ? 'step' : undefined}
+                        onClick={() => scrollToPhase(index)}
+                      >
+                        <span className="revathon-about__rail-dot" aria-hidden="true" />
+                        <span className="revathon-about__rail-code">{phase.code}</span>
+                        <span className="revathon-about__rail-label">{phase.label}</span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ol>
+            </nav>
+          </aside>
+
+          <ol ref={stagesRef} className="revathon-about__stages">
             {phases.map((phase, index) => {
-              const isSelected = phase.id === activePhaseId
+              const state =
+                index === activeIndex
+                  ? 'active'
+                  : index < activeIndex
+                    ? 'passed'
+                    : 'idle'
+
               return (
-                <button
+                <li
                   key={phase.id}
+                  id={`about-phase-${phase.id}`}
                   ref={(el) => {
-                    tabRefs.current[index] = el
+                    stageRefs.current[index] = el
                   }}
-                  id={`about-tab-${phase.id}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  tabIndex={isSelected ? 0 : -1}
-                  className="revathon-about__tab"
+                  data-phase-index={index}
+                  data-state={state}
                   data-accent={phase.accent}
-                  onClick={() => selectPhaseByIndex(index, false)}
-                  onKeyDown={(e) => handleTabKeyDown(index, e)}
+                  className="revathon-about__stage-wrap"
                 >
-                  <span className="revathon-about__tab-code" aria-hidden="true">
-                    {phase.code}
-                  </span>
-                  <span className="revathon-about__tab-label">{phase.label}</span>
-                </button>
+                  <span className="revathon-about__trace-node" aria-hidden="true" />
+
+                  <article className="revathon-about__stage">
+                    <header className="revathon-about__stage-head">
+                      <p className="revathon-about__stage-kicker">
+                        <span className="revathon-about__stage-led" aria-hidden="true" />
+                        <span>
+                          Phase {phase.code} // {phase.label}
+                        </span>
+                      </p>
+                      <span className="revathon-about__stage-num" aria-hidden="true">
+                        {phase.code}
+                      </span>
+                    </header>
+
+                    <h4 className="revathon-about__stage-title">{phase.headline}</h4>
+                    <p className="revathon-about__stage-desc">{phase.description}</p>
+
+                    <ul className="revathon-about__checkpoints">
+                      {phase.checkpoints.map((item) => (
+                        <li key={item}>
+                          <span className="revathon-about__tick" aria-hidden="true" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </li>
               )
             })}
-          </div>
-
-          <div className="revathon-about__panels">
-            {phases.map((phase, index) => (
-              <PhasePanel
-                key={phase.id}
-                phase={phase}
-                activeIndex={index}
-                phases={phases}
-                isSelected={phase.id === activePhaseId}
-                onBeforeMatch={handleBeforeMatch}
-              />
-            ))}
-          </div>
+          </ol>
         </div>
       </div>
     </section>
