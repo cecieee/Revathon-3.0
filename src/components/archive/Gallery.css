@@ -1,0 +1,119 @@
+@font-face {
+  font-family: "Revathon Mechsuit";
+  src: url("../../assets/revathon3/tickets/Mechsuit.otf") format("opentype");
+  font-display: swap;
+}
+
+/* the gallery stretches to the full window width, so it hides the sideways overflow that causes.
+   (clip, not hidden: clip keeps position: sticky working for the depth stage) */
+html:has(.gl) { overflow-x: clip; }
+
+.gl {
+  --display: "Revathon Mechsuit", "Arial Black", system-ui, sans-serif;
+  --ease: cubic-bezier(.65, 0, .35, 1);
+  position: relative; isolation: isolate; box-sizing: border-box;
+  /* full width of the window, even when a parent column is narrower and centered */
+  width: 100vw; margin-inline: calc(50% - 50vw);
+  padding: 4rem 0 4rem;
+  overflow-x: clip;
+  background: #070708; color: #f8f6f5; text-align: center;
+}
+.gl-head { padding-inline: clamp(1rem, 4vw, 4rem); padding-bottom: 1.5rem; }
+.gl-title { margin: 0; font: 400 clamp(2.2rem, 10vw, 4.5rem)/1 var(--display); text-transform: uppercase; color: #bf2945; }
+
+/* ---------- edition switch: a rounded pill with two options ---------- */
+.gl-blades {
+  display: flex; width: fit-content; max-width: 100%; margin: 2.25rem auto 0; padding: 5px; gap: 4px;
+  border-radius: 999px; background: rgba(42, 20, 26, .55); border: 1px solid rgba(224, 21, 47, .28);
+}
+.gl-blade { display: inline-block; }
+.gl-blade button {
+  position: relative; overflow: hidden; border: 0; cursor: pointer; border-radius: 999px;
+  padding: .8rem 1.6rem; background: transparent; color: rgba(248, 246, 245, .65);
+  font: 400 .95rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+  transition: background-color .4s var(--ease), color .4s var(--ease), box-shadow .4s var(--ease);
+}
+.gl-blade button:hover { color: #fff; background: rgba(224, 21, 47, .2); }
+.gl-blade button[aria-pressed="true"] {
+  color: #fff; background: linear-gradient(180deg, #d4243f, #a40d0d); box-shadow: 0 0 18px rgba(224, 21, 47, .5);
+}
+.gl-blade button:focus-visible { outline: 2px solid #ffc4cf; outline-offset: 2px; }
+/* a soft glint that slides across the active option */
+.gl-blade button::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%);
+  transform: translateX(-130%);
+}
+.gl-blade button[aria-pressed="true"]::after { animation: gl-glint 4.5s var(--ease) infinite; }
+@keyframes gl-glint { 0% { transform: translateX(-130%); } 30%, 100% { transform: translateX(130%); } }
+
+/* ---------- depth gallery: a tall scroll area, with a sticky "camera window" inside ---------- */
+.gl-track {
+  position: relative;
+  /* more photos = longer scroll */
+  height: calc(var(--n) * 75svh);
+}
+.gl-stage {
+  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  perspective: 1500px;
+  /* the camera drifts a little toward the cursor (--mx / --my, -1 to 1) */
+  perspective-origin: calc(50% + var(--mx, 0) * 12%) calc(50% + var(--my, 0) * 10%);
+  transition: perspective-origin .6s cubic-bezier(.2, .7, .2, 1);
+}
+/* soft red glow far in the distance */
+.gl-stage::before {
+  content: ""; position: absolute; inset: 20% 10%; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(224, 21, 47, .22), transparent 70%);
+  filter: blur(40px);
+  animation: gl-breathe 6s ease-in-out infinite;
+}
+@keyframes gl-breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+/* every photo: a clean rounded card. on hover, light red corner brackets appear */
+.gl-card {
+  position: absolute; top: 50%; left: 50%; margin: 0; padding: 0; border: 0; cursor: pointer;
+  width: max-content;
+  background: none; border-radius: 14px;
+  will-change: transform, opacity;
+}
+.gl-card img {
+  display: block; width: auto; height: auto; max-width: min(44vw, 620px); max-height: 62svh;
+  /* the card shrinks to the photo itself, so portrait photos get no black bars */
+  border-radius: 14px; border: 1px solid rgba(224, 21, 47, .22);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .55);
+  transition: border-color .4s var(--ease), box-shadow .4s var(--ease);
+}
+/* the four corner brackets (8 tiny lines drawn with gradients) */
+.gl-card::after {
+  --c: #ff4d63; --len: 22px; --w: 2px;
+  content: ""; position: absolute; inset: -6px; pointer-events: none; border-radius: 18px;
+  opacity: 0; transform: scale(.97);
+  transition: opacity .4s var(--ease), transform .4s var(--ease);
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / var(--len) var(--w),
+    linear-gradient(var(--c), var(--c)) 0 0 / var(--w) var(--len),
+    linear-gradient(var(--c), var(--c)) 100% 0 / var(--len) var(--w),
+    linear-gradient(var(--c), var(--c)) 100% 0 / var(--w) var(--len),
+    linear-gradient(var(--c), var(--c)) 0 100% / var(--len) var(--w),
+    linear-gradient(var(--c), var(--c)) 0 100% / var(--w) var(--len),
+    linear-gradient(var(--c), var(--c)) 100% 100% / var(--len) var(--w),
+    linear-gradient(var(--c), var(--c)) 100% 100% / var(--w) var(--len);
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 6px rgba(255, 77, 99, .8));
+}
+.gl-card:hover img, .gl-card:focus-visible img { border-color: rgba(255, 77, 99, .55); box-shadow: 0 20px 50px rgba(0, 0, 0, .55), 0 0 24px rgba(224, 21, 47, .25); }
+.gl-card:hover::after, .gl-card:focus-visible::after { opacity: 1; transform: scale(1); }
+.gl-card:focus-visible { outline: none; }
+
+/* ---------- full photo dialog ---------- */
+.gl-view { border: 0; padding: 0; background: transparent; max-width: 92vw; text-align: center; }
+.gl-view::backdrop { background: rgba(7, 7, 8, .92); }
+.gl-view img { display: block; max-width: 92vw; max-height: 80vh; margin: 0 auto 1rem; animation: gl-in .6s var(--ease); }
+.gl-view button { padding: .6rem 1.4rem; border: 0; background: #2a141a; color: #f8f6f5; cursor: pointer; }
+@keyframes gl-in { from { opacity: 0; translate: 0 12px; } }
+
+@media (max-width: 600px) {
+  .gl-blade button { padding: .7rem 1.1rem; font-size: .8rem; }
+  .gl-card img { max-width: 78vw; }
+}
+@media (prefers-reduced-motion: reduce) { .gl *, .gl *::after, .gl-view img { animation: none !important; transition: none !important; } }

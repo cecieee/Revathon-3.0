@@ -1,126 +1,148 @@
-/* Guidelines page. Everything is scoped under .gd so it can't leak into other pages. */
+/* Guidelines page. Scoped under .gd. */
+@font-face {
+  font-family: "Revathon Mechsuit";
+  src: url("../assets/revathon3/tickets/Mechsuit.otf") format("opentype");
+  font-display: swap;
+}
+
 .gd {
-  --gd-bg: #000;
-  --gd-ink: #e8ecef;
-  --gd-mute: #8d96a0;
-  --gd-line: #1c2427;
-  --gd-cyan: #3dd6c6;
-  --gd-orange: #f2603f;
-  /* hidden-detail colours: tiny accents only, never backgrounds or text */
-  --gd-red: #ff4d5e;
-  --gd-blue: #4d8dff;
-  --gd-green: #4ade80;
-  --gd-yellow: #facc15;
-  /* swap for the team's display font once we know the name */
-  --gd-display: var(--font-display, 'Segoe UI', system-ui, sans-serif);
+  --ink: #f8f6f5;
+  --muted: #b9afb2;
+  --crimson: #bf2945;
+  --line: rgba(255, 255, 255, .09);
+  --display: "Revathon Mechsuit", "Arial Black", system-ui, sans-serif;
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100svh; padding: clamp(3.5rem, 8vw, 6rem) 1.25rem 6rem;
+  background: radial-gradient(60% 40% at 50% 32%, #2a0b12, #070708 100%);
+  color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; text-align: center;
+}
+body:has(.gd) { background: #070708; }
+.gd * { box-sizing: border-box; }
 
-  box-sizing: border-box;
-  min-height: 100svh;
-  padding: 72px 24px 96px;
-  background: var(--gd-bg);
-  color: var(--gd-ink);
-  text-align: left;
-  font: 16px/1.6 system-ui, 'Segoe UI', Roboto, sans-serif;
-}
-body:has(.gd) { background: #000; }
-.gd *, .gd *::before, .gd *::after { box-sizing: border-box; }
-
-.gd-head, .gd-body { max-width: 1040px; margin: 0 auto; }
-
-.gd-title {
-  margin: 0;
-  font: 800 clamp(2.6rem, 8vw, 5rem)/1 var(--gd-display);
-  letter-spacing: 0.04em;
-  color: var(--gd-ink);
-}
-.gd-sub { margin: 16px 0 0; max-width: 46ch; color: var(--gd-mute); }
-
-/* four-light strip (hidden detail) */
-.gd-leds {
-  display: inline-flex; align-items: center; gap: 8px;
-  margin-top: 28px; padding: 6px 2px;
-  background: none; border: 0; cursor: pointer; color: var(--gd-mute);
-}
-.gd-led {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--led); opacity: 0.22;
-  transition: opacity .3s, box-shadow .3s;
-}
-.gd-led--red    { --led: var(--gd-red); }
-.gd-led--blue   { --led: var(--gd-blue); }
-.gd-led--green  { --led: var(--gd-green); }
-.gd-led--yellow { --led: var(--gd-yellow); }
-.gd-leds .gd-led:nth-child(2) { transition-delay: .12s; }
-.gd-leds .gd-led:nth-child(3) { transition-delay: .24s; }
-.gd-leds .gd-led:nth-child(4) { transition-delay: .36s; }
-.gd-leds.is-lit .gd-led { opacity: 1; box-shadow: 0 0 10px var(--led); }
-.gd-leds-note {
-  margin-left: 6px; font-size: .8rem; color: var(--gd-mute);
-  opacity: 0; transform: translateX(-4px); transition: opacity .4s .5s, transform .4s .5s;
-}
-.gd-leds.is-lit .gd-leds-note { opacity: 1; transform: none; }
-
-/* layout */
-.gd-body {
-  display: grid; grid-template-columns: 220px 1fr; gap: 48px;
-  margin-top: 56px; align-items: start;
-}
-.gd-index { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 4px; }
-.gd-link {
-  display: flex; align-items: center; gap: 10px; padding: 8px 0;
-  color: var(--gd-mute); text-decoration: none; font-size: .95rem;
-}
-.gd-link:hover { color: var(--gd-ink); }
-.gd-link:hover .gd-dot { opacity: 1; }
-
-/* the dot: dim until its section is seen */
-.gd-dot {
-  flex: none; width: 7px; height: 7px; border-radius: 50%;
-  background: var(--led); opacity: 0.2; transition: opacity .4s, box-shadow .4s;
-}
-.gd-section.is-seen .gd-dot { opacity: 1; box-shadow: 0 0 8px var(--led); }
-
-/* sections */
-.gd-sections { display: flex; flex-direction: column; gap: 20px; }
-.gd-section {
-  position: relative; padding: 4px 24px 8px;
-  border-left: 1px solid var(--gd-line);
-  scroll-margin-top: 24px;
-}
-/* HUD corner brackets, borrowed from the earlier editions */
-.gd-section::before, .gd-section::after {
-  content: ''; position: absolute; width: 14px; height: 14px;
-  border: 0 solid var(--gd-cyan); opacity: .5; transition: border-color .25s, opacity .25s;
-}
-.gd-section::before { top: 0; left: -1px; border-top-width: 1px; border-left-width: 1px; }
-.gd-section::after  { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
-/* hidden detail: the bracket takes the section's colour on hover */
-.gd-section:hover::before, .gd-section:hover::after { border-color: var(--led); opacity: 1; }
-
-.gd-section summary {
-  display: flex; align-items: center; gap: 12px; padding: 16px 0;
-  cursor: pointer; list-style: none;
-}
-.gd-section summary::-webkit-details-marker { display: none; }
-.gd-section-title { flex: 1; font: 700 1.25rem/1.3 var(--gd-display); letter-spacing: .02em; color: var(--gd-ink); }
-.gd-status { font-size: .8rem; color: var(--gd-mute); }
-.gd-status.pending { color: var(--gd-orange); }
-.gd-status.ok { color: var(--gd-cyan); }
-
-.gd-section ul { margin: 0; padding: 0 0 16px 0; list-style: none; max-width: 68ch; }
-.gd-section li { padding: 10px 0; border-top: 1px solid var(--gd-line); color: #c3cad1; }
-
-.gd a:focus-visible, .gd summary:focus-visible, .gd-leds:focus-visible {
-  outline: 2px solid var(--gd-cyan); outline-offset: 3px;
+.gd-title { margin: 0; font: 400 clamp(2.2rem, 7vw, 4.5rem)/1 var(--display); text-transform: uppercase; color: var(--ink); }
+.gd-title span { display: block; margin-top: .15em; color: var(--crimson); }
+/* night sky */
+.gd::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .9;
+  background:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent) 0 0 / 190px 170px,
+    radial-gradient(1px 1px at 90px 120px, #fff9, transparent) 0 0 / 260px 230px,
+    radial-gradient(1.5px 1.5px at 160px 60px, #fff7, transparent) 0 0 / 370px 310px;
 }
 
-@media (max-width: 800px) {
-  .gd { padding: 48px 16px 72px; }
-  .gd-body { grid-template-columns: 1fr; gap: 28px; margin-top: 40px; }
-  .gd-index { position: static; flex-direction: row; flex-wrap: wrap; gap: 4px 18px; }
-  .gd-section { padding-inline: 16px; }
+.gd-stage { position: relative; max-width: 46rem; margin: 3.5rem auto 0; }
+
+/* one sheet of glass instead of five boxes */
+.gd-glass {
+  position: relative; padding: .5rem clamp(1.25rem, 4vw, 2.5rem); text-align: left;
+  background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02) 40%, rgba(191,41,69,.07));
+  -webkit-backdrop-filter: blur(18px) saturate(130%); backdrop-filter: blur(18px) saturate(130%);
+  border: 1px solid var(--line); border-top-color: rgba(255,255,255,.28); border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.55);
+}
+.gd details + details { border-top: 1px solid var(--line); }
+.gd summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.5rem 0; cursor: pointer; list-style: none;
+  font: 400 clamp(.9rem, 2.4vw, 1.1rem)/1.4 var(--display);
+  letter-spacing: .05em; text-transform: uppercase; color: var(--muted); transition: color .25s;
+}
+.gd summary::-webkit-details-marker { display: none; }
+.gd summary::after {
+  content: ""; flex: none; width: 7px; height: 7px;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg); transition: transform .25s;
+}
+.gd summary:hover, .gd details[open] summary { color: var(--ink); }
+.gd details[open] summary::after { transform: rotate(225deg); border-color: var(--crimson); }
+.gd summary:focus-visible { outline: 2px solid #ffc4cf; outline-offset: 2px; }
+.gd ul { margin: 0; padding: 0 0 1.5rem; list-style: none; color: #d9d2d4; max-width: 62ch; }
+.gd li + li { margin-top: .9rem; }
+
+/* "samurai eyes": a slit of red light opens in the middle, then slants upward */
+.gd summary { position: relative; isolation: isolate; padding-inline: 1.5rem; }
+.gd summary::before {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background: linear-gradient(90deg, #e0152f, #6d0713 35%, #4a050d 50%, #6d0713 65%, #e0152f);
+  clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%);
+  opacity: 0; transition: clip-path .8s cubic-bezier(.65, 0, .35, 1), opacity .8s ease;
+}
+.gd summary:hover::before, .gd summary:focus-visible::before, .gd details[open] summary::before {
+  opacity: 1; clip-path: polygon(0 0, 50% 28%, 100% 0, 95% 82%, 50% 100%, 5% 82%);
+}
+.gd details[open] summary::after { border-color: #fff; }
+.gd summary:focus-visible { outline-offset: -6px; }
+
+/* shattered mansion pieces */
+.gd-bits { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.gd-bits i {
+  position: absolute; aspect-ratio: 1; background-image: var(--img); background-size: 700px;
+  clip-path: polygon(8% 0, 100% 38%, 32% 100%); opacity: .75; filter: brightness(1.7);
+  animation: gd-float 7s ease-in-out infinite alternate;
+}
+.gd-bits i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, #ffd7e166, transparent 55%); }
+@keyframes gd-float { to { translate: 0 14px; } }
+@media (max-width: 800px) { .gd-bits { display: none; } }
+
+/* every topic is its own eye-shaped bar, replacing the single glass box */
+.gd .gd-glass { background: none; border: 0; box-shadow: none; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.gd details + details { border-top: 0; margin-top: .25rem; }
+.gd summary {
+  padding: 2rem clamp(2rem, 7vw, 3.5rem) 1.5rem; color: var(--ink);
+  background: linear-gradient(90deg, #4a2029, #1c1013 35%, #150c0e 50%, #1c1013 65%, #4a2029);
+  clip-path: polygon(0 0, 50% 28%, 100% 0, 95% 82%, 50% 100%, 5% 82%);
+}
+.gd ul { padding: 1rem 3rem 1.5rem; }
+
+/* smooth morph when a topic opens and closes */
+.gd { interpolate-size: allow-keywords; }
+.gd details::details-content {
+  height: 0; overflow: hidden; opacity: 0; translate: 0 -8px;
+  transition: height .7s cubic-bezier(.65, 0, .35, 1), opacity .5s ease, translate .7s cubic-bezier(.65, 0, .35, 1),
+    content-visibility .7s allow-discrete;
+}
+.gd details[open]::details-content { height: auto; opacity: 1; translate: 0 0; }
+.gd summary::after { transition: rotate .7s cubic-bezier(.65, 0, .35, 1), transform .7s cubic-bezier(.65, 0, .35, 1), border-color .4s; }
+@media (prefers-reduced-motion: reduce) { .gd details::details-content { transition: none; } }
+
+/* removes the starter template's side borders around the page */
+#root:has(.gd) { width: 100%; max-width: none; border: 0; }
+
+@media (prefers-reduced-motion: reduce) { .gd *, .gd *::after { animation: none !important; transition: none !important; } }
+
+/* ===== RESPONSIVE ===== */
+.gd summary { gap: .75rem; }
+.gd li, .gd summary { overflow-wrap: break-word; }
+@media (max-width: 600px) {
+  .gd { padding: 3rem .75rem 4rem; }
+  .gd-title { font-size: min(11vw, 3.5rem); }
+  .gd-stage { margin-top: 2rem; }
+  .gd summary { padding: 1.6rem 1.5rem 1.15rem; font-size: clamp(.72rem, 3.5vw, .95rem); letter-spacing: .02em; }
+  .gd ul { padding: .85rem 1.25rem 1.25rem; font-size: .95rem; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gd *, .gd *::before, .gd *::after { transition: none !important; }
+/* ===== HIDDEN COLOUR DETAILS (delete this block to remove them) ===== */
+.gd details:nth-child(1) { --led: #A40D0D; }
+.gd details:nth-child(2) { --led: #0D56A4; }
+.gd details:nth-child(3) { --led: #53A40D; }
+.gd details:nth-child(4) { --led: #D6F700; }
+.gd details:nth-child(5) { --led: #0D56A4; }
+/* the small arrow takes a colour only on hover or when open */
+.gd details summary:hover::after, .gd details summary:focus-visible::after, .gd details[open] summary::after {
+  border-color: var(--led);
+  filter: drop-shadow(0 0 3px var(--led));
 }
+/* red arrow on a red bar would vanish, so give it a light edge */
+.gd details:nth-child(1) summary:hover::after, .gd details:nth-child(1)[open] summary::after { filter: drop-shadow(0 0 2px #fff); }
+/* four tiny coloured stars among the white ones */
+.gd::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle at 9% 18%, #A40D0D 0 2px, transparent 3px),
+    radial-gradient(circle at 91% 29%, #0D56A4 0 2px, transparent 3px),
+    radial-gradient(circle at 13% 72%, #53A40D 0 2px, transparent 3px),
+    radial-gradient(circle at 86% 83%, #D6F700 0 1.5px, transparent 2.5px);
+  animation: gd-twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes gd-twinkle { from { opacity: .25; } to { opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .gd::after { animation: none; } }
