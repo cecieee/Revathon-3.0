@@ -1,0 +1,1123 @@
+@font-face {
+  font-family: "Revathon Mechsuit";
+  src: url("../../assets/revathon3/tickets/Mechsuit.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.revathon-about {
+  --ab-diag-red: #a40d0d;
+  --ab-diag-blue: #0d56a4;
+  --ab-diag-green: #53a40d;
+  --ab-diag-yellow: #d6f700;
+  --ab-crimson: #bf2945;
+  --ab-ink: #f8f6f5;
+  --ab-body: #d3cfd2;
+  --ab-muted: #a69ea3;
+  --ab-edge: #2b2730;
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding-block: clamp(1.25rem, 2.75vw, 2.25rem) clamp(2.25rem, 5.5vw, 5rem);
+  padding-inline: clamp(0.95rem, 4.5vw, 3.5rem);
+  color: var(--ab-ink);
+  background:
+    linear-gradient(#070708, transparent 16%, transparent 84%, #070708),
+    radial-gradient(ellipse at 50% 42%, #19090e 0%, #0b0709 42%, #070708 75%);
+  text-align: left;
+}
+
+.revathon-about::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+  opacity: 0.14;
+  pointer-events: none;
+  content: "";
+}
+
+.revathon-about__slash {
+  max-inline-size: 74rem;
+  block-size: 1px;
+  margin-inline: auto;
+  margin-block-end: clamp(1.75rem, 4.2vw, 3.25rem);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(156, 41, 65, 0.72) 48%,
+    rgba(66, 24, 35, 0.5) 76%,
+    transparent
+  );
+}
+
+.revathon-about__inner {
+  container-type: inline-size;
+  display: grid;
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  max-inline-size: 66rem;
+  margin-inline: auto;
+}
+
+.revathon-about__intro {
+  position: relative;
+  z-index: 16;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.35rem, 3.5vw, 2.5rem);
+  align-items: center;
+}
+
+@media (min-width: 52rem) {
+  .revathon-about__intro {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+}
+
+@supports (container-type: inline-size) {
+  @container (min-width: 48rem) {
+    .revathon-about__intro {
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: clamp(2rem, 4cqi, 3.5rem);
+    }
+  }
+}
+
+.revathon-about__copy {
+  display: grid;
+  gap: clamp(0.7rem, 1.8vw, 1.15rem);
+  min-inline-size: 0;
+}
+
+.revathon-about__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  color: var(--ab-muted);
+  font-family: var(--font-mono);
+  font-size: clamp(0.6875rem, 0.62rem + 0.25vw, 0.8125rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.revathon-about__dot {
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: var(--ab-crimson);
+}
+
+.revathon-about__heading {
+  margin: 0;
+  color: var(--ab-ink);
+  font: 400 clamp(1.15rem, 0.9rem + 2.05vw, 2.35rem) / 1.3 "Revathon Mechsuit", system-ui, sans-serif;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+.revathon-about__heading span {
+  color: var(--ab-crimson);
+  white-space: nowrap;
+}
+
+.revathon-about__summary {
+  margin: 0;
+  max-inline-size: 52ch;
+  color: var(--ab-body);
+  font-family: var(--font-ui);
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.08rem);
+  line-height: 1.62;
+}
+
+.revathon-about__domains {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.45rem;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.revathon-about__domain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.6rem;
+  border: 1px solid var(--ab-edge);
+  background: #0b0a0e;
+  color: var(--ab-ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.revathon-about__domain-led {
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: var(--ab-diag-red);
+}
+
+.revathon-about__domain[data-accent="red"] .revathon-about__domain-led {
+  background: var(--ab-diag-red);
+}
+
+.revathon-about__domain[data-accent="blue"] .revathon-about__domain-led {
+  background: var(--ab-diag-blue);
+}
+
+.revathon-about__domain[data-accent="green"] .revathon-about__domain-led {
+  background: var(--ab-diag-green);
+}
+
+.revathon-about__domain[data-accent="yellow"] .revathon-about__domain-led {
+  background: var(--ab-diag-yellow);
+}
+
+/* ==========================================================================
+   Cyber-Samurai Eclipse Chamber (Main About Viewport)
+   ========================================================================== */
+
+.revathon-about__media {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.revathon-about__media-stage {
+  inline-size: 100%;
+  max-inline-size: 24rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 52rem) {
+  .revathon-about__media-stage {
+    max-inline-size: none;
+  }
+}
+
+.revathon-about__media-frame {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 4 / 3.6;
+  inline-size: 100%;
+  padding: 1px;
+  box-sizing: border-box;
+  background: var(--ab-edge);
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media (min-width: 52rem) {
+  .revathon-about__media-frame {
+    aspect-ratio: 4 / 3.55;
+  }
+}
+
+.revathon-about__viewport {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  background: linear-gradient(172deg, #100b10 0%, #070609 64%, #050507 100%);
+  clip-path: inherit;
+}
+
+.revathon-about__backdrop {
+  position: absolute;
+  inset: -6%;
+  pointer-events: none;
+}
+
+.revathon-about__stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 14% 22%, rgba(244, 244, 245, 0.45) 50%, transparent),
+    radial-gradient(1px 1px at 78% 16%, rgba(244, 244, 245, 0.38) 50%, transparent),
+    radial-gradient(1.2px 1.2px at 32% 38%, rgba(244, 244, 245, 0.3) 50%, transparent),
+    radial-gradient(1px 1px at 86% 44%, rgba(244, 244, 245, 0.42) 50%, transparent),
+    radial-gradient(1px 1px at 22% 68%, rgba(191, 41, 69, 0.55) 50%, transparent),
+    radial-gradient(1.2px 1.2px at 66% 74%, rgba(191, 41, 69, 0.45) 50%, transparent),
+    radial-gradient(1px 1px at 44% 14%, rgba(244, 244, 245, 0.35) 50%, transparent);
+  opacity: 0.72;
+}
+
+.revathon-about__eclipse {
+  position: absolute;
+  inset-block-start: 10%;
+  inset-inline-start: 50%;
+  inline-size: 56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle,
+    rgba(191, 41, 69, 0.28) 0%,
+    rgba(156, 41, 65, 0.14) 52%,
+    rgba(191, 41, 69, 0.38) 65%,
+    transparent 70%
+  );
+  box-shadow: inset 0 0 32px rgba(191, 41, 69, 0.22);
+}
+
+.revathon-about__horizon {
+  position: absolute;
+  inset-inline: 8%;
+  inset-block-end: 4%;
+  block-size: 22%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    rgba(191, 41, 69, 0.22) 0%,
+    rgba(0, 0, 0, 0.65) 56%,
+    transparent 78%
+  );
+}
+
+.revathon-about__scanline {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 24%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(191, 41, 69, 0.1) 78%,
+    rgba(244, 244, 245, 0.16) 99%,
+    transparent
+  );
+  opacity: 0.3;
+  pointer-events: none;
+  transform: translateY(-100%);
+}
+
+.revathon-about__mascot-layer {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: end center;
+  inline-size: 100%;
+  block-size: 100%;
+  padding-block-start: 6%;
+  pointer-events: none;
+}
+
+.revathon-about__mascot-float {
+  display: grid;
+  place-items: end center;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.revathon-about__mascot-img {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 86%;
+  block-size: 94%;
+  max-block-size: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.9));
+  mask-image: linear-gradient(#000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(#000 84%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .revathon-about__eclipse {
+    animation: revathon-eclipse-breathe 5.2s ease-in-out infinite;
+  }
+
+  .revathon-about__stars {
+    animation: revathon-stars-drift 9s ease-in-out infinite;
+  }
+
+  .revathon-about__scanline {
+    animation: revathon-scan-sweep 5.8s ease-in-out infinite;
+  }
+
+  .revathon-about__mascot-float {
+    animation: revathon-mascot-hover 4.4s ease-in-out infinite;
+  }
+}
+
+@keyframes revathon-eclipse-breathe {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: translateX(-50%) scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.04);
+  }
+}
+
+@keyframes revathon-stars-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes revathon-scan-sweep {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  20% {
+    opacity: 0.3;
+  }
+  80% {
+    opacity: 0.24;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(420%);
+  }
+}
+
+@keyframes revathon-mascot-hover {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.revathon-about__media-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  max-inline-size: 24rem;
+  inline-size: 100%;
+  margin-inline: auto;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 52rem) {
+  .revathon-about__media-hud {
+    max-inline-size: none;
+  }
+}
+
+.revathon-about__media-tag {
+  color: var(--ab-ink);
+}
+
+.revathon-about__media-spec {
+  color: var(--ab-muted);
+}
+
+/* ==========================================================================
+   Samurai Hardware Rig (Reverse -> Rethink -> Rebuild Physical Breakdown)
+   ========================================================================== */
+
+.revathon-about__rig {
+  --rig-collar: 9%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  inline-size: 100%;
+  aspect-ratio: 1;
+}
+
+.revathon-about__rig--lg {
+  max-inline-size: 14.5rem;
+  margin-inline: auto;
+}
+
+.revathon-about__rig-glow {
+  position: absolute;
+  inset: 10%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(191, 41, 69, 0.36), transparent 72%);
+  transition: background 320ms ease-out, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revathon-about__rig-torso,
+.revathon-about__rig-head,
+.revathon-about__rig-head img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.revathon-about__rig-torso {
+  translate: 0 calc(-1 * var(--rig-collar));
+  filter: brightness(0.96) contrast(1.04) saturate(1.06);
+  transition:
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 360ms ease-out;
+}
+
+.revathon-about__rig-head {
+  transform-origin: 50% 55%;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revathon-about__rig-head > img:first-child {
+  mask-image: linear-gradient(#000 54%, transparent 65%);
+  -webkit-mask-image: linear-gradient(#000 54%, transparent 65%);
+  filter: brightness(1.02) contrast(1.04) saturate(1.05);
+  transition: filter 360ms ease-out;
+}
+
+.revathon-about__rig-eyes {
+  opacity: 0.6;
+  filter: drop-shadow(0 0 6px rgba(214, 247, 0, 0.72));
+  transition: opacity 360ms ease-out, filter 360ms ease-out;
+}
+
+.revathon-about__rig-axis {
+  position: absolute;
+  inset-block: 10%;
+  inset-inline-start: 50%;
+  inline-size: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent
+  );
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 320ms ease-out;
+}
+
+/* 01 REVERSE: Head & Torso physically separate for inspection */
+.revathon-about__rig[data-mode="explode"] .revathon-about__rig-head {
+  transform: translateY(-10%);
+}
+
+.revathon-about__rig[data-mode="explode"] .revathon-about__rig-torso {
+  transform: translateY(7%);
+}
+
+.revathon-about__rig[data-mode="explode"] .revathon-about__rig-axis {
+  opacity: 0.75;
+}
+
+.revathon-about__rig[data-mode="explode"] .revathon-about__rig-eyes {
+  opacity: 0.3;
+}
+
+/* 02 RETHINK: Diagnostic tilt + blue calibration halo */
+.revathon-about__rig[data-mode="realign"] .revathon-about__rig-glow {
+  background: radial-gradient(circle, rgba(29, 111, 209, 0.44), transparent 72%);
+}
+
+.revathon-about__rig[data-mode="realign"] .revathon-about__rig-head {
+  transform: translateY(-5%) rotate(-4deg);
+}
+
+.revathon-about__rig[data-mode="realign"] .revathon-about__rig-torso {
+  transform: translateY(3%);
+  filter: brightness(0.84) contrast(1.04) saturate(0.85);
+}
+
+.revathon-about__rig[data-mode="realign"] .revathon-about__rig-axis {
+  opacity: 0.95;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(56, 152, 255, 0.78) 50%,
+    transparent
+  );
+}
+
+.revathon-about__rig[data-mode="realign"] .revathon-about__rig-eyes {
+  opacity: 0.85;
+}
+
+/* 03 REBUILD: Head snaps locked onto torso, armor & eyes ignite */
+.revathon-about__rig[data-mode="lock"] .revathon-about__rig-glow {
+  background: radial-gradient(
+    circle,
+    rgba(83, 164, 13, 0.36),
+    rgba(191, 41, 69, 0.28) 46%,
+    transparent 74%
+  );
+  transform: scale(1.1);
+}
+
+.revathon-about__rig[data-mode="lock"] .revathon-about__rig-head {
+  transform: translateY(0) rotate(0deg);
+}
+
+.revathon-about__rig[data-mode="lock"] .revathon-about__rig-head > img:first-child {
+  filter: brightness(1.12) contrast(1.08) saturate(1.12);
+}
+
+.revathon-about__rig[data-mode="lock"] .revathon-about__rig-torso {
+  transform: translateY(0);
+  filter: brightness(1.08) contrast(1.08) saturate(1.12);
+}
+
+.revathon-about__rig[data-mode="lock"] .revathon-about__rig-eyes {
+  opacity: 1;
+  filter: drop-shadow(0 0 10px rgba(214, 247, 0, 0.95));
+}
+
+/* ==========================================================================
+   Methodology Layout (Mobile Sticky Samurai Stage -> Desktop Sticky Sidebar)
+   ========================================================================== */
+
+.revathon-about__cycle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* On mobile, pin ONE compact Samurai Deconstruction chamber flush below Navbar */
+.revathon-about__rail {
+  position: sticky;
+  inset-block-start: 4.55rem;
+  z-index: 15;
+  display: grid;
+  gap: 0.45rem;
+  min-inline-size: 0;
+}
+
+.revathon-about__rail::before {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline: -0.95rem;
+  block-size: 5rem;
+  background: linear-gradient(to bottom, rgba(7, 7, 8, 0.92), #070708 65%);
+  pointer-events: none;
+  content: "";
+}
+
+.revathon-about__rail::after {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: -0.95rem;
+  block-size: 1.5rem;
+  background: linear-gradient(to bottom, #070708, transparent);
+  pointer-events: none;
+  content: "";
+}
+
+.revathon-about__rail-head {
+  display: none;
+}
+
+.revathon-about__rail-kicker {
+  color: var(--ab-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.revathon-about__rail-title {
+  margin: 0;
+  color: var(--ab-ink);
+  font: 400 clamp(1.05rem, 4.2vw, 1.5rem) / 1.3 "Revathon Mechsuit", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.revathon-about__rail-title span {
+  color: var(--ab-crimson);
+}
+
+.revathon-about__cad-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.22) 0 0) top right / 10px 1px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.22) 0 0) bottom left / 10px 1px no-repeat,
+    linear-gradient(145deg, #161119 0%, #0a090e 72%);
+  box-shadow: 0 14px 26px -6px rgba(0, 0, 0, 0.96);
+}
+
+.revathon-about__cad-info {
+  display: grid;
+  gap: 0.4rem;
+  min-inline-size: 0;
+}
+
+.revathon-about__cad-mobile-kicker {
+  color: var(--ab-muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.revathon-about__cad-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--ab-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.revathon-about__cad-readout span:last-child {
+  color: var(--ab-ink);
+  font-weight: 700;
+}
+
+.revathon-about__cad-bars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-block-start: 0.15rem;
+}
+
+.revathon-about__cad-bars span {
+  block-size: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background-color 240ms ease-out;
+}
+
+.revathon-about__cad-bars span[data-active="true"][data-accent="red"] {
+  background: var(--ab-diag-red);
+}
+
+.revathon-about__cad-bars span[data-active="true"][data-accent="blue"] {
+  background: var(--ab-diag-blue);
+}
+
+.revathon-about__cad-bars span[data-active="true"][data-accent="green"] {
+  background: var(--ab-diag-green);
+}
+
+@media (min-width: 52rem) {
+  .revathon-about__cycle {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2.25rem, 4.5vw, 4rem);
+  }
+
+  .revathon-about__rail {
+    position: sticky;
+    inset-block-start: 6.25rem;
+    z-index: 1;
+    gap: 1.25rem;
+  }
+
+  .revathon-about__rail::before,
+  .revathon-about__rail::after {
+    display: none;
+  }
+
+  .revathon-about__rail-head {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .revathon-about__cad-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+    padding: 0.9rem 1rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(155deg, #110f14 0%, #08070a 75%);
+    box-shadow: none;
+  }
+
+  .revathon-about__cad-mobile-kicker,
+  .revathon-about__cad-bars {
+    display: none;
+  }
+
+  .revathon-about__cad-readout {
+    padding-block-start: 0.65rem;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 0.68rem;
+  }
+
+  .revathon-about__cad-readout span:last-child {
+    font-weight: 500;
+  }
+}
+
+/* ==========================================================================
+   Scroll-Driven Stage Cards + Trace Spine
+   ========================================================================== */
+
+.revathon-about__stages {
+  position: relative;
+  display: grid;
+  gap: 10svh;
+  margin: 0;
+  padding: 0 0 10svh 1.25rem;
+  list-style: none;
+}
+
+@media (min-width: 52rem) {
+  .revathon-about__stages {
+    gap: clamp(2.5rem, 5vw, 4.25rem);
+    padding-block-end: 0;
+  }
+}
+
+.revathon-about__spine {
+  position: absolute;
+  inset-block: 0.75rem;
+  inset-inline-start: 0.28rem;
+  inline-size: 1.5px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.revathon-about__spine-fill {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  background: linear-gradient(to bottom, #dc2626, var(--ab-crimson));
+  transform-origin: top center;
+  transform: scaleY(var(--ab-spine, var(--ab-progress, 0.12)));
+  transition: transform 90ms linear;
+}
+
+.revathon-about__stage-wrap {
+  position: relative;
+  min-inline-size: 0;
+  scroll-margin-top: 14rem;
+}
+
+@media (max-width: 51.99rem) and (prefers-reduced-motion: no-preference) {
+  .revathon-about__stage-wrap {
+    opacity: 0.32;
+    transform: translateY(10px) scale(0.985);
+    transition:
+      opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .revathon-about__stage-wrap[data-state="active"] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.revathon-about__trace-node {
+  position: absolute;
+  inset-block-start: 1.45rem;
+  inset-inline-start: -1.25rem;
+  inline-size: 9px;
+  block-size: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: #08070a;
+  transform: translateX(calc(0.28rem - 4px));
+  transition: border-color 220ms ease-out, background-color 220ms ease-out, box-shadow 220ms ease-out;
+}
+
+.revathon-about__stage-wrap[data-state="passed"] .revathon-about__trace-node {
+  border-color: rgba(244, 244, 245, 0.55);
+  background: rgba(244, 244, 245, 0.35);
+}
+
+.revathon-about__stage-wrap[data-state="active"][data-accent="red"] .revathon-about__trace-node {
+  border-color: var(--ab-diag-red);
+  background: var(--ab-diag-red);
+  box-shadow: 0 0 10px var(--ab-diag-red);
+}
+
+.revathon-about__stage-wrap[data-state="active"][data-accent="blue"] .revathon-about__trace-node {
+  border-color: var(--ab-diag-blue);
+  background: var(--ab-diag-blue);
+  box-shadow: 0 0 10px var(--ab-diag-blue);
+}
+
+.revathon-about__stage-wrap[data-state="active"][data-accent="green"] .revathon-about__trace-node {
+  border-color: var(--ab-diag-green);
+  background: var(--ab-diag-green);
+  box-shadow: 0 0 10px var(--ab-diag-green);
+}
+
+.revathon-about__stage {
+  --ab-stage-edge: #2b2730;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: 0.65rem;
+  padding: clamp(1rem, 3vw, 1.85rem);
+  background: var(--ab-stage-edge);
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+  transition: background-color 240ms ease-out;
+}
+
+.revathon-about__stage-wrap[data-state="active"][data-accent="red"] .revathon-about__stage {
+  --ab-stage-edge: #6f2836;
+}
+
+.revathon-about__stage-wrap[data-state="active"][data-accent="blue"] .revathon-about__stage {
+  --ab-stage-edge: #22548f;
+}
+
+.revathon-about__stage-wrap[data-state="active"][data-accent="green"] .revathon-about__stage {
+  --ab-stage-edge: #3d7314;
+}
+
+.revathon-about__stage::before {
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  background: linear-gradient(155deg, #151219 0%, #09080c 72%);
+  clip-path: inherit;
+  content: "";
+}
+
+.revathon-about__stage-wrap[data-state="active"][data-accent="red"] .revathon-about__stage::before {
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(191, 41, 69, 0.16), transparent 58%),
+    linear-gradient(155deg, #161119 0%, #09080c 72%);
+}
+
+.revathon-about__stage-wrap[data-state="active"][data-accent="blue"] .revathon-about__stage::before {
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(29, 111, 209, 0.16), transparent 58%),
+    linear-gradient(155deg, #11151d 0%, #09080c 72%);
+}
+
+.revathon-about__stage-wrap[data-state="active"][data-accent="green"] .revathon-about__stage::before {
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(83, 164, 13, 0.16), transparent 58%),
+    linear-gradient(155deg, #111713 0%, #09080c 72%);
+}
+
+.revathon-about__watermark {
+  position: absolute;
+  inset-block-end: -0.18em;
+  inset-inline-end: 0.14em;
+  z-index: -1;
+  color: rgba(255, 255, 255, 0.035);
+  font: 400 clamp(3.5rem, 12vw, 5.5rem) / 0.85 "Revathon Mechsuit", system-ui, sans-serif;
+  pointer-events: none;
+  user-select: none;
+  transition: color 240ms ease-out;
+}
+
+.revathon-about__stage-wrap[data-state="active"] .revathon-about__watermark {
+  color: rgba(255, 255, 255, 0.07);
+}
+
+.revathon-about__stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.revathon-about__stage-titlegroup {
+  display: grid;
+  gap: 0.3rem;
+  min-inline-size: 0;
+}
+
+.revathon-about__stage-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--ab-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.revathon-about__stage-led {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--ab-diag-red);
+}
+
+.revathon-about__stage-wrap[data-accent="red"] .revathon-about__stage-led {
+  background: var(--ab-diag-red);
+}
+
+.revathon-about__stage-wrap[data-accent="blue"] .revathon-about__stage-led {
+  background: var(--ab-diag-blue);
+}
+
+.revathon-about__stage-wrap[data-accent="green"] .revathon-about__stage-led {
+  background: var(--ab-diag-green);
+}
+
+.revathon-about__stage-wrap[data-state="active"][data-accent="red"] .revathon-about__stage-led {
+  box-shadow: 0 0 8px var(--ab-diag-red);
+}
+
+.revathon-about__stage-wrap[data-state="active"][data-accent="blue"] .revathon-about__stage-led {
+  box-shadow: 0 0 8px var(--ab-diag-blue);
+}
+
+.revathon-about__stage-wrap[data-state="active"][data-accent="green"] .revathon-about__stage-led {
+  box-shadow: 0 0 8px var(--ab-diag-green);
+}
+
+.revathon-about__stage-title {
+  margin: 0;
+  color: var(--ab-ink);
+  font: 400 clamp(1.15rem, 3.8vw, 1.65rem) / 1.15 "Revathon Mechsuit", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.revathon-about__stage-desc {
+  margin: 0;
+  max-inline-size: 52ch;
+  color: var(--ab-body);
+  font-family: var(--font-ui);
+  font-size: clamp(0.9rem, 0.86rem + 0.2vw, 1.02rem);
+  line-height: 1.55;
+}
+
+.revathon-about__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.15rem 0 0;
+  padding: 0.65rem 0 0;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.07);
+  list-style: none;
+}
+
+.revathon-about__tags li {
+  color: var(--ab-muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.revathon-about__tags li + li::before {
+  content: "·";
+  margin-inline-end: 0.4rem;
+  color: var(--ab-crimson);
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 52rem) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes revathon-stage-reveal {
+      from {
+        opacity: 0.08;
+        transform: translateY(40px) scale(0.965);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .revathon-about__stage-wrap {
+      animation: revathon-stage-reveal auto linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 38%;
+    }
+  }
+}
+
+@media (min-width: 52rem) {
+  .revathon-about__stages.is-scroll-fallback .revathon-about__stage-wrap {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .revathon-about__stages.is-scroll-fallback .revathon-about__stage-wrap.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revathon-about__stage-wrap {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .revathon-about__spine-fill {
+    animation: none !important;
+    transform: scaleY(var(--ab-progress, 1)) !important;
+  }
+
+  .revathon-about__rig-head,
+  .revathon-about__rig-torso,
+  .revathon-about__rig-eyes,
+  .revathon-about__rig-glow {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .revathon-about__media-frame,
+  .revathon-about__stage,
+  .revathon-about__domain,
+  .revathon-about__cad-stage {
+    border: 1px solid CanvasText;
+    clip-path: none;
+    background: Canvas;
+  }
+
+  .revathon-about__stage::before {
+    display: none;
+  }
+}

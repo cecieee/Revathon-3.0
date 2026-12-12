@@ -1,0 +1,304 @@
+@font-face {
+  font-family: "Revathon Mechsuit";
+  src: url("../../assets/revathon3/tickets/Mechsuit.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.revathon-organizers {
+  --org-diag-red: #a40d0d;
+  --org-diag-blue: #0d56a4;
+  --org-diag-green: #53a40d;
+  --org-crimson: #bf2945;
+  --org-ink: #f8f6f5;
+  --org-muted: #c1b8bb;
+  --org-edge: #2c2429;
+  --org-surface: #0b0a0d;
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+  padding-inline: clamp(0.95rem, 4.5vw, 3.5rem);
+  color: var(--org-ink);
+  background:
+    linear-gradient(#070708, transparent 18%, transparent 82%, #070708),
+    radial-gradient(ellipse at 50% 45%, #19090e 0%, #0b0709 42%, #070708 75%);
+  text-align: center;
+}
+
+.revathon-organizers::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+  opacity: 0.14;
+  pointer-events: none;
+  content: "";
+}
+
+.revathon-organizers__slash {
+  max-inline-size: 74rem;
+  block-size: 1px;
+  margin-inline: auto;
+  margin-block-end: clamp(1.5rem, 3.8vw, 2.75rem);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(156, 41, 65, 0.72) 48%,
+    rgba(66, 24, 35, 0.5) 76%,
+    transparent
+  );
+}
+
+.revathon-organizers__inner {
+  max-inline-size: 62rem;
+  margin-inline: auto;
+}
+
+.revathon-organizers__header {
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.4rem, 1.2vw, 0.6rem);
+  margin-block-end: clamp(1.25rem, 3vw, 2.1rem);
+}
+
+.revathon-organizers__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--org-muted);
+  font-family: var(--font-mono);
+  font-size: clamp(0.6875rem, 0.62rem + 0.25vw, 0.8125rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.revathon-organizers__pulse {
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: var(--org-crimson);
+  box-shadow: 0 0 8px rgba(191, 41, 69, 0.7);
+}
+
+.revathon-organizers__heading {
+  margin: 0;
+  color: var(--org-ink);
+  font: 400 clamp(1.1rem, 0.9rem + 1.85vw, 2.35rem) / 1.2 "Revathon Mechsuit", system-ui, sans-serif;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+.revathon-organizers__heading--sub {
+  font-size: clamp(1rem, 0.85rem + 1.45vw, 1.9rem);
+}
+
+.revathon-organizers__heading span {
+  color: var(--org-crimson);
+}
+
+.revathon-organizers__partners {
+  margin-block-start: clamp(2.5rem, 5.5vw, 4.25rem);
+  padding-block-start: clamp(2rem, 4.5vw, 3.25rem);
+  border-block-start: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.revathon-organizers__logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vw, 1.35rem);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.revathon-organizers__logos--organizers li {
+  flex: 1 1 13.5rem;
+  max-inline-size: 18.5rem;
+  min-inline-size: 0;
+}
+
+.revathon-organizers__logos--partners li {
+  flex: 1 1 14rem;
+  max-inline-size: 20rem;
+  min-inline-size: 0;
+}
+
+.revathon-organizers__logos--partners li[data-logo="quadratech"] {
+  flex: 1.45 1 18rem;
+  max-inline-size: 27rem;
+}
+
+.revathon-organizers__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 2px;
+}
+
+.revathon-organizers__link:focus-visible {
+  outline: 2px solid var(--org-ink);
+  outline-offset: 4px;
+}
+
+.revathon-organizers__frame {
+  --org-led: var(--org-diag-red);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: clamp(4.75rem, 9vw, 6.25rem);
+  padding-block: clamp(1.35rem, 2.2vw, 1.65rem) clamp(0.75rem, 1.4vw, 1rem);
+  padding-inline: clamp(1rem, 2.2vw, 1.75rem);
+  box-sizing: border-box;
+  background: var(--org-edge);
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+  transition: background-color 180ms ease-out, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revathon-organizers__logos--partners .revathon-organizers__frame {
+  block-size: clamp(5.25rem, 10vw, 6.85rem);
+}
+
+.revathon-organizers__frame[data-accent="red"] {
+  --org-led: var(--org-diag-red);
+}
+
+.revathon-organizers__frame[data-accent="blue"] {
+  --org-led: var(--org-diag-blue);
+}
+
+.revathon-organizers__frame[data-accent="green"] {
+  --org-led: var(--org-diag-green);
+}
+
+.revathon-organizers__frame::before {
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(191, 41, 69, 0.08), transparent 65%),
+    var(--org-surface);
+  clip-path: inherit;
+  content: "";
+}
+
+.revathon-organizers__frame::after {
+  position: absolute;
+  inset: 5px;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    linear-gradient(rgba(160, 150, 165, 0.3) 0 0) top right / 10px 1px no-repeat,
+    linear-gradient(rgba(160, 150, 165, 0.3) 0 0) bottom left / 10px 1px no-repeat;
+  pointer-events: none;
+  content: "";
+}
+
+.revathon-organizers__led {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-start: 13px;
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: 50%;
+  background: var(--org-led);
+  opacity: 0.78;
+  transition: opacity 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+.revathon-organizers__code {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 12px;
+  color: rgba(244, 244, 245, 0.36);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.revathon-organizers__logo-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.revathon-organizers__logo-box img {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  inline-size: auto;
+  block-size: auto;
+  object-fit: contain;
+}
+
+.revathon-organizers__logos [data-logo="ieee-sb-cec"] .revathon-organizers__logo-box img {
+  max-block-size: 92%;
+}
+
+.revathon-organizers__logos [data-logo="quadratech"] .revathon-organizers__logo-box img {
+  transform: translateY(-4%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .revathon-organizers__logos li:hover .revathon-organizers__frame {
+    background: rgba(191, 41, 69, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .revathon-organizers__logos li:hover .revathon-organizers__led {
+    opacity: 1;
+    box-shadow: 0 0 8px var(--org-led);
+  }
+
+  .revathon-organizers__logos li:hover .revathon-organizers__code {
+    color: rgba(244, 244, 245, 0.68);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .revathon-organizers__pulse {
+    animation: revathon-org-pulse 2.4s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revathon-organizers__frame,
+  .revathon-organizers__led {
+    transition: none;
+  }
+
+  .revathon-organizers__logos li:hover .revathon-organizers__frame {
+    transform: none;
+  }
+}
+
+@keyframes revathon-org-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.32;
+  }
+}
