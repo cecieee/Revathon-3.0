@@ -1,0 +1,424 @@
+@font-face {
+  font-family: "Revathon Mechsuit";
+  src: url("../../assets/revathon3/tickets/Mechsuit.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.revathon-countdown {
+  --cd-diag-red: #a40d0d;
+  --cd-diag-blue: #0d56a4;
+  --cd-diag-green: #53a40d;
+  --cd-diag-yellow: #d6f700;
+  --cd-crimson: #bf2945;
+  --cd-ink: #f8f6f5;
+  --cd-muted: #c1b8bb;
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding: clamp(1.75rem, 5vw, 4.5rem) clamp(0.875rem, 4vw, 3.5rem);
+  color: var(--cd-ink);
+  background:
+    linear-gradient(#070708, transparent 18%, transparent 82%, #070708),
+    radial-gradient(ellipse at 50% 46%, #1d0a0f 0%, #0e0709 40%, #070708 74%);
+  text-align: center;
+}
+
+.revathon-countdown::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+  opacity: 0.14;
+  pointer-events: none;
+  content: "";
+}
+
+.revathon-countdown__slash {
+  position: relative;
+  max-inline-size: 74rem;
+  block-size: 1px;
+  margin-inline: auto;
+  margin-block-end: clamp(1.25rem, 3.5vw, 2.5rem);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(156, 41, 65, 0.72) 48%,
+    rgba(66, 24, 35, 0.5) 76%,
+    transparent
+  );
+}
+
+.revathon-countdown__inner {
+  max-inline-size: 62rem;
+  margin-inline: auto;
+}
+
+.revathon-countdown__header {
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.4rem, 1.2vw, 0.6rem);
+  margin-block-end: clamp(1.25rem, 3.2vw, 2.35rem);
+}
+
+.revathon-countdown__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--cd-muted);
+  font-family: var(--font-mono);
+  font-size: clamp(0.625rem, 0.54rem + 0.35vw, 0.8125rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.revathon-countdown__pulse {
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: var(--cd-crimson);
+  box-shadow: 0 0 8px rgba(191, 41, 69, 0.7);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .revathon-countdown__pulse {
+    animation: revathon-pulse 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes revathon-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.32;
+  }
+}
+
+.revathon-countdown__heading {
+  margin: 0;
+  color: inherit;
+  font: 400 clamp(0.95rem, 4.7vw, 2.35rem) / 1.15 "Revathon Mechsuit", system-ui, sans-serif;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.revathon-countdown__heading span {
+  color: var(--cd-crimson);
+}
+
+/* Mobile-first unified 2x2 tactical chronometer cluster */
+.revathon-countdown__clock {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  max-inline-size: 22.5rem;
+  margin-inline: auto;
+}
+
+/* Center calibration reticle connecting the 2x2 mobile modules */
+.revathon-countdown__reticle {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  z-index: 2;
+  inline-size: 14px;
+  block-size: 14px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(244, 244, 245, 0.38) 0 0) center / 100% 1px no-repeat,
+    linear-gradient(rgba(244, 244, 245, 0.38) 0 0) center / 1px 100% no-repeat;
+}
+
+.revathon-countdown__sep {
+  display: none;
+}
+
+@media (min-width: 44rem) {
+  .revathon-countdown__clock {
+    grid-template-columns:
+      minmax(0, 1fr) auto
+      minmax(0, 1fr) auto
+      minmax(0, 1fr) auto
+      minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(0.45rem, 1.4vw, 1rem);
+    max-inline-size: none;
+  }
+
+  .revathon-countdown__reticle {
+    display: none;
+  }
+
+  .revathon-countdown__sep {
+    display: grid;
+    gap: 0.55rem;
+    place-items: center;
+    padding-inline: clamp(0.05rem, 0.4vw, 0.3rem);
+  }
+
+  .revathon-countdown__sep span {
+    inline-size: 4px;
+    block-size: 4px;
+    border-radius: 1px;
+    background: rgba(191, 41, 69, 0.75);
+  }
+}
+
+.revathon-countdown__unit {
+  container-type: inline-size;
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.revathon-countdown__unit:focus-visible {
+  outline: 2px solid #f4f4f5;
+  outline-offset: 4px;
+}
+
+.revathon-countdown__frame {
+  --cd-edge: #2c2429;
+  --cd-surface: #0b0a0d;
+  --cd-led: var(--cd-diag-red);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  gap: clamp(0.28rem, 2.5cqi, 0.6rem);
+  padding:
+    clamp(0.95rem, 9.5cqi, 1.85rem)
+    clamp(0.5rem, 4.5cqi, 1.2rem)
+    clamp(0.8rem, 7.5cqi, 1.45rem);
+  background: var(--cd-edge);
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.revathon-countdown__unit[data-accent="red"] .revathon-countdown__frame {
+  --cd-led: var(--cd-diag-red);
+}
+
+.revathon-countdown__unit[data-accent="blue"] .revathon-countdown__frame {
+  --cd-led: var(--cd-diag-blue);
+}
+
+.revathon-countdown__unit[data-accent="green"] .revathon-countdown__frame {
+  --cd-led: var(--cd-diag-green);
+}
+
+.revathon-countdown__unit[data-accent="yellow"] .revathon-countdown__frame {
+  --cd-led: var(--cd-diag-yellow);
+}
+
+.revathon-countdown__glare {
+  position: absolute;
+  inset: 1px;
+  z-index: 0;
+  background: radial-gradient(
+    circle farthest-side at var(--cd-gx, 50%) var(--cd-gy, 50%),
+    rgb(255 255 255 / 0.06),
+    transparent 76%
+  );
+  clip-path: inherit;
+  opacity: var(--cd-sheen, 0);
+  pointer-events: none;
+}
+
+.revathon-countdown__frame::before {
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  background: var(--cd-surface);
+  clip-path: inherit;
+  content: "";
+}
+
+.revathon-countdown__frame::after {
+  position: absolute;
+  inset: 5px;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    linear-gradient(rgba(160, 150, 165, 0.3) 0 0) top right / 10px 1px no-repeat,
+    linear-gradient(rgba(160, 150, 165, 0.3) 0 0) bottom left / 10px 1px no-repeat;
+  pointer-events: none;
+  content: "";
+}
+
+.revathon-countdown__led {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-start: 13px;
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: 50%;
+  background: var(--cd-led);
+  opacity: 0.72;
+  transition: opacity 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.revathon-countdown__index {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 12px;
+  color: rgba(244, 244, 245, 0.28);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+.revathon-countdown__value {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.04em;
+  min-inline-size: 2.2ch;
+  color: var(--cd-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 29cqi, 4.35rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.revathon-countdown__value::after {
+  position: absolute;
+  inset-inline: -8%;
+  inset-block-start: 50%;
+  block-size: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(5, 5, 7, 0.72) 18%,
+    rgba(5, 5, 7, 0.72) 82%,
+    transparent
+  );
+  pointer-events: none;
+  content: "";
+}
+
+.revathon-countdown__digit {
+  display: inline-block;
+  min-inline-size: 1ch;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .revathon-countdown__digit:not(.is-scrambling) {
+    animation: revathon-digit-tick 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .revathon-countdown__unit[data-flickering="true"] .revathon-countdown__led {
+    opacity: 1;
+    box-shadow: 0 0 8px var(--cd-led);
+  }
+
+  .revathon-countdown__unit[data-flickering="true"] .revathon-countdown__value {
+    color: var(--cd-ink);
+    animation: revathon-telemetry-flicker 110ms steps(2, end) infinite;
+  }
+
+  .revathon-countdown__unit[data-locked="true"] .revathon-countdown__value {
+    animation: revathon-lock-snap 170ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes revathon-digit-tick {
+  from {
+    opacity: 0.35;
+    transform: translateY(-14%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes revathon-telemetry-flicker {
+  0% {
+    opacity: 1;
+    transform: translateX(-0.5px);
+  }
+  50% {
+    opacity: 0.66;
+    transform: translateX(0.5px);
+  }
+  100% {
+    opacity: 0.94;
+    transform: translateX(0);
+  }
+}
+
+@keyframes revathon-lock-snap {
+  0% {
+    opacity: 0.72;
+    transform: translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.revathon-countdown__label {
+  color: var(--cd-muted);
+  font-family: var(--font-mono);
+  font-size: clamp(0.625rem, 5.4cqi, 0.875rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .revathon-countdown__unit:hover .revathon-countdown__led {
+    opacity: 1;
+    box-shadow: 0 0 8px var(--cd-led);
+  }
+}
+
+@media (forced-colors: active) {
+  .revathon-countdown__frame {
+    border: 1px solid CanvasText;
+    clip-path: none;
+    background: Canvas;
+  }
+
+  .revathon-countdown__frame::before,
+  .revathon-countdown__frame::after,
+  .revathon-countdown__value::after,
+  .revathon-countdown__reticle {
+    display: none;
+  }
+}
