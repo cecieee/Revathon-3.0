@@ -162,12 +162,6 @@ export default function About({
   const progressRatio =
     phases.length > 1 ? (activeIndex + 1) / phases.length : 1
 
-  const scrollToPhase = (index) => {
-    const target = stageRefs.current[index]
-    if (!target) return
-    target.scrollIntoView({ block: 'center' })
-  }
-
   return (
     <section
       id={id}
@@ -250,40 +244,6 @@ export default function About({
                 <span>{activePhase?.label}</span>
               </div>
             </div>
-
-            <nav className="revathon-about__rail-nav" aria-label="Methodology stages">
-              <div className="revathon-about__rail-track" aria-hidden="true">
-                <span className="revathon-about__rail-fill" />
-              </div>
-
-              <ol className="revathon-about__rail-list">
-                {phases.map((phase, index) => {
-                  const state =
-                    index === activeIndex
-                      ? 'active'
-                      : index < activeIndex
-                        ? 'passed'
-                        : 'idle'
-
-                  return (
-                    <li key={phase.id}>
-                      <button
-                        type="button"
-                        className="revathon-about__rail-item"
-                        data-state={state}
-                        data-accent={phase.accent}
-                        aria-current={index === activeIndex ? 'step' : undefined}
-                        onClick={() => scrollToPhase(index)}
-                      >
-                        <span className="revathon-about__rail-dot" aria-hidden="true" />
-                        <span className="revathon-about__rail-code">{phase.code}</span>
-                        <span className="revathon-about__rail-label">{phase.label}</span>
-                      </button>
-                    </li>
-                  )
-                })}
-              </ol>
-            </nav>
           </aside>
 
           <ol ref={stagesRef} className="revathon-about__stages">
