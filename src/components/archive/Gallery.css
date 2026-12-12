@@ -21,31 +21,11 @@ html:has(.gl) { overflow-x: clip; }
 .gl-head { padding-inline: clamp(1rem, 4vw, 4rem); padding-bottom: 1.5rem; }
 .gl-title { margin: 0; font: 400 clamp(2.2rem, 10vw, 4.5rem)/1 var(--display); text-transform: uppercase; color: #bf2945; }
 
-/* ---------- edition switch: a rounded pill with two options ---------- */
+/* ---------- edition switch: two buttons, no border around them ---------- */
 .gl-blades {
-  display: flex; width: fit-content; max-width: 100%; margin: 2.25rem auto 0; padding: 5px; gap: 4px;
-  border-radius: 999px; background: rgba(42, 20, 26, .55); border: 1px solid rgba(224, 21, 47, .28);
+  display: flex; flex-wrap: wrap; justify-content: center;
+  width: fit-content; max-width: 100%; margin: 2.25rem auto 0; gap: .75rem;
 }
-.gl-blade { display: inline-block; }
-.gl-blade button {
-  position: relative; overflow: hidden; border: 0; cursor: pointer; border-radius: 999px;
-  padding: .8rem 1.6rem; background: transparent; color: rgba(248, 246, 245, .65);
-  font: 400 .95rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
-  transition: background-color .4s var(--ease), color .4s var(--ease), box-shadow .4s var(--ease);
-}
-.gl-blade button:hover { color: #fff; background: rgba(224, 21, 47, .2); }
-.gl-blade button[aria-pressed="true"] {
-  color: #fff; background: linear-gradient(180deg, #d4243f, #a40d0d); box-shadow: 0 0 18px rgba(224, 21, 47, .5);
-}
-.gl-blade button:focus-visible { outline: 2px solid #ffc4cf; outline-offset: 2px; }
-/* a soft glint that slides across the active option */
-.gl-blade button::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%);
-  transform: translateX(-130%);
-}
-.gl-blade button[aria-pressed="true"]::after { animation: gl-glint 4.5s var(--ease) infinite; }
-@keyframes gl-glint { 0% { transform: translateX(-130%); } 30%, 100% { transform: translateX(130%); } }
 
 /* ---------- depth gallery: a tall scroll area, with a sticky "camera window" inside ---------- */
 .gl-track {
@@ -110,11 +90,21 @@ html:has(.gl) { overflow-x: clip; }
 .gl-view { border: 0; padding: 0; background: transparent; max-width: 92vw; text-align: center; }
 .gl-view::backdrop { background: rgba(7, 7, 8, .92); }
 .gl-view img { display: block; max-width: 92vw; max-height: 80vh; margin: 0 auto 1rem; animation: gl-in .6s var(--ease); }
-.gl-view button { padding: .6rem 1.4rem; border: 0; background: #2a141a; color: #f8f6f5; cursor: pointer; }
 @keyframes gl-in { from { opacity: 0; translate: 0 12px; } }
 
 @media (max-width: 600px) {
-  .gl-blade button { padding: .7rem 1.1rem; font-size: .8rem; }
   .gl-card { width: min(78vw, calc(62svh * 1.5)); }
 }
 @media (prefers-reduced-motion: reduce) { .gl *, .gl *::after, .gl-view img { animation: none !important; transition: none !important; } }
+/* ---------- even spacing: title, buttons, photos ---------- */
+.gl { --space: 2.25rem; --card-h: min(29.33vw, 413px, 62svh); }
+
+.gl-head { position: relative; z-index: 1; padding-bottom: 0; }
+.gl-blades { margin-top: var(--space); }
+
+/* move the photo area up until the first photo is one space below the buttons */
+.gl-track { margin-top: calc(var(--space) - 53svh + var(--card-h) / 2); }
+
+@media (max-width: 600px) {
+  .gl { --space: 1.5rem; --card-h: min(52vw, 62svh); }
+}

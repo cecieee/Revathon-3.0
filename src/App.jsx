@@ -1,8 +1,8 @@
-import Guidelines from './pages/Guidelines'
+/*import Guidelines from './pages/Guidelines'
 
 export default function App() {
   return <Guidelines />
-}/*
+}*/
 
 // Temporary: shows only the gallery while you finalise the design.
 import Gallery from './components/archive/Gallery'

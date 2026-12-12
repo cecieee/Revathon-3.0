@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './Gallery.css'
+import './Cta.css'
 
 // Put photos in assets/revathon1/gallery/ and assets/revathon2/gallery/. They appear automatically.
 const files = import.meta.glob('../../assets/revathon{1,2}/gallery/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', {
@@ -116,14 +117,12 @@ export default function Gallery() {
 
         {/* each edition tab is drawn as a blade that glints */}
         <div className="gl-blades">
-          {[2, 1].map((n) => (
-            <span key={n} className={`gl-blade${edition === n ? ' is-on' : ''}`}>
-              <button type="button" aria-pressed={edition === n} onClick={() => setEdition(n)}>
-                Rev-a-thon {n}.0
-              </button>
-            </span>
-          ))}
-        </div>
+  {[2, 1].map((n) => (
+    <button key={n} type="button" className="cta" aria-pressed={edition === n} onClick={() => setEdition(n)}>
+      Rev-a-thon {n}.0
+    </button>
+  ))}
+</div>
       </div>
 
       {/* key = restart the flight from photo 1 when the edition changes */}
@@ -131,7 +130,7 @@ export default function Gallery() {
 
       <dialog className="gl-view" ref={dialog} onClick={() => dialog.current.close()}>
         <img src={photos[view]} alt="" />
-        <button type="button">Close</button>
+        <button type="button" className="cta">Close</button>
       </dialog>
     </section>
   )
