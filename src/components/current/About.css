@@ -491,10 +491,6 @@
   margin-inline: auto;
 }
 
-.revathon-about__rig--sm {
-  inline-size: 4.1rem;
-}
-
 .revathon-about__rig-glow {
   position: absolute;
   inset: 14%;
@@ -627,25 +623,38 @@
 }
 
 /* ==========================================================================
-   Methodology Layout (Mobile Inline Flow -> Desktop Sticky Samurai Rig)
+   Methodology Layout (Mobile Sticky Samurai Stage -> Desktop Sticky Sidebar)
    ========================================================================== */
 
 .revathon-about__cycle {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
+  gap: 1.5rem;
   align-items: start;
 }
 
+/* On mobile, pin ONE compact Samurai Deconstruction chamber below Navbar */
 .revathon-about__rail {
+  position: sticky;
+  inset-block-start: 4.85rem;
+  z-index: 15;
   display: grid;
   gap: 0.45rem;
   min-inline-size: 0;
 }
 
+.revathon-about__rail::after {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  block-size: 1.25rem;
+  background: linear-gradient(to bottom, #070708, transparent);
+  pointer-events: none;
+  content: "";
+}
+
 .revathon-about__rail-head {
-  display: grid;
-  gap: 0.35rem;
+  display: none;
 }
 
 .revathon-about__rail-kicker {
@@ -669,7 +678,73 @@
 }
 
 .revathon-about__cad-stage {
-  display: none;
+  display: grid;
+  grid-template-columns: 5.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #09080c;
+  box-shadow: 0 14px 26px -6px rgba(0, 0, 0, 0.96);
+}
+
+.revathon-about__cad-info {
+  display: grid;
+  gap: 0.4rem;
+  min-inline-size: 0;
+}
+
+.revathon-about__cad-mobile-kicker {
+  color: var(--ab-muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.revathon-about__cad-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--ab-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.revathon-about__cad-readout span:last-child {
+  color: var(--ab-ink);
+  font-weight: 700;
+}
+
+.revathon-about__cad-bars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-block-start: 0.15rem;
+}
+
+.revathon-about__cad-bars span {
+  block-size: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background-color 240ms ease-out;
+}
+
+.revathon-about__cad-bars span[data-active="true"][data-accent="red"] {
+  background: var(--ab-diag-red);
+}
+
+.revathon-about__cad-bars span[data-active="true"][data-accent="blue"] {
+  background: var(--ab-diag-blue);
+}
+
+.revathon-about__cad-bars span[data-active="true"][data-accent="green"] {
+  background: var(--ab-diag-green);
 }
 
 @media (min-width: 52rem) {
@@ -681,32 +756,41 @@
   .revathon-about__rail {
     position: sticky;
     inset-block-start: 6.25rem;
+    z-index: 1;
     gap: 1.25rem;
   }
 
-  .revathon-about__cad-stage {
+  .revathon-about__rail::after {
+    display: none;
+  }
+
+  .revathon-about__rail-head {
     display: grid;
+    gap: 0.35rem;
+  }
+
+  .revathon-about__cad-stage {
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.55rem;
     padding: 0.9rem 1rem 0.9rem;
     border: 1px solid rgba(255, 255, 255, 0.08);
     background: linear-gradient(155deg, #110f14 0%, #08070a 75%);
+    box-shadow: none;
+  }
+
+  .revathon-about__cad-mobile-kicker,
+  .revathon-about__cad-bars {
+    display: none;
   }
 
   .revathon-about__cad-readout {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.75rem;
     padding-block-start: 0.65rem;
     border-block-start: 1px solid rgba(255, 255, 255, 0.07);
-    color: var(--ab-muted);
-    font-family: var(--font-mono);
     font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
   }
 
   .revathon-about__cad-readout span:last-child {
-    color: var(--ab-ink);
+    font-weight: 500;
   }
 }
 
@@ -717,15 +801,16 @@
 .revathon-about__stages {
   position: relative;
   display: grid;
-  gap: 1rem;
+  gap: 20svh;
   margin: 0;
-  padding: 0 0 0 1.25rem;
+  padding: 0 0 14svh 1.25rem;
   list-style: none;
 }
 
 @media (min-width: 52rem) {
   .revathon-about__stages {
     gap: clamp(2.5rem, 5vw, 4.25rem);
+    padding-block-end: 0;
   }
 }
 
@@ -752,7 +837,22 @@
 .revathon-about__stage-wrap {
   position: relative;
   min-inline-size: 0;
-  scroll-margin-top: 6.5rem;
+  scroll-margin-top: 14rem;
+}
+
+@media (max-width: 51.99rem) and (prefers-reduced-motion: no-preference) {
+  .revathon-about__stage-wrap {
+    opacity: 0.16;
+    transform: translateY(18px) scale(0.97);
+    transition:
+      opacity 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .revathon-about__stage-wrap[data-state="active"] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .revathon-about__trace-node {
@@ -899,19 +999,6 @@
   text-transform: uppercase;
 }
 
-.revathon-about__stage-mini-cad {
-  flex: none;
-  padding: 0.18rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(7, 7, 9, 0.85);
-}
-
-@media (min-width: 52rem) {
-  .revathon-about__stage-mini-cad {
-    display: none;
-  }
-}
-
 .revathon-about__stage-desc {
   margin: 0;
   max-inline-size: 52ch;
@@ -945,12 +1032,7 @@
   color: var(--ab-crimson);
 }
 
-.revathon-about__stage-wrap:not([data-state="active"]) .revathon-about__stage-mini-cad .revathon-about__rig-head,
-.revathon-about__stage-wrap:not([data-state="active"]) .revathon-about__stage-mini-cad .revathon-about__rig-torso {
-  transform: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 52rem) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     @keyframes revathon-stage-reveal {
       from {
@@ -969,7 +1051,9 @@
       animation-range: entry 5% cover 38%;
     }
   }
+}
 
+@media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
     .revathon-about__cycle {
       timeline-scope: --rev-cycle-tl;
@@ -997,17 +1081,19 @@
   }
 }
 
-.revathon-about__stages.is-scroll-fallback .revathon-about__stage-wrap {
-  opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
-}
+@media (min-width: 52rem) {
+  .revathon-about__stages.is-scroll-fallback .revathon-about__stage-wrap {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
-.revathon-about__stages.is-scroll-fallback .revathon-about__stage-wrap.is-revealed {
-  opacity: 1;
-  transform: translateY(0);
+  .revathon-about__stages.is-scroll-fallback .revathon-about__stage-wrap.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1035,7 +1121,6 @@
   .revathon-about__stage,
   .revathon-about__domain,
   .revathon-about__cad-stage,
-  .revathon-about__stage-mini-cad,
   .revathon-about__motion-toggle {
     border: 1px solid CanvasText;
     clip-path: none;

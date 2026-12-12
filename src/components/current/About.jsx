@@ -282,9 +282,23 @@ export default function About({
                 accent={activePhase?.accent ?? 'red'}
                 size="lg"
               />
-              <div className="revathon-about__cad-readout">
-                <span>Phase // {activePhase?.code}</span>
-                <span>{activePhase?.label}</span>
+              <div className="revathon-about__cad-info">
+                <span className="revathon-about__cad-mobile-kicker">
+                  Core Cycle
+                </span>
+                <div className="revathon-about__cad-readout">
+                  <span>Phase // {activePhase?.code}</span>
+                  <span>{activePhase?.label}</span>
+                </div>
+                <div className="revathon-about__cad-bars">
+                  {phases.map((p, idx) => (
+                    <span
+                      key={p.id}
+                      data-active={idx === activeIndex ? 'true' : 'false'}
+                      data-accent={p.accent}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </aside>
@@ -328,14 +342,6 @@ export default function About({
                           <span>Phase {phase.code}</span>
                         </p>
                         <h4 className="revathon-about__stage-title">{phase.label}</h4>
-                      </div>
-
-                      <div className="revathon-about__stage-mini-cad">
-                        <SamuraiDeconstruct
-                          mode={phase.mode}
-                          accent={phase.accent}
-                          size="sm"
-                        />
                       </div>
                     </div>
 
