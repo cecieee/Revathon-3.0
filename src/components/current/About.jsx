@@ -56,6 +56,43 @@ function SchematicWireframe({ spec }) {
   )
 }
 
+function CycleSchematic({ mode, accent, size = 'lg' }) {
+  return (
+    <svg
+      className={`revathon-about__schematic revathon-about__schematic--${size}`}
+      data-mode={mode}
+      data-accent={accent}
+      viewBox="0 0 160 160"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* Subtle crosshairs */}
+      <line x1="80" y1="14" x2="80" y2="146" stroke="rgba(255,255,255,0.08)" strokeDasharray="2 4" />
+      <line x1="14" y1="80" x2="146" y2="80" stroke="rgba(255,255,255,0.08)" strokeDasharray="2 4" />
+
+      {/* Outer 4 corner brackets that explode, rotate, or lock */}
+      <g className="cad-shell">
+        <path className="cad-q cad-q--tl" d="M38 56 V38 H56" stroke="rgba(244,244,245,0.58)" strokeWidth="1.6" />
+        <path className="cad-q cad-q--tr" d="M104 38 H122 V56" stroke="rgba(244,244,245,0.58)" strokeWidth="1.6" />
+        <path className="cad-q cad-q--br" d="M122 104 V122 H104" stroke="rgba(244,244,245,0.58)" strokeWidth="1.6" />
+        <path className="cad-q cad-q--bl" d="M56 122 H38 V104" stroke="rgba(244,244,245,0.58)" strokeWidth="1.6" />
+      </g>
+
+      {/* Split internal hex halves */}
+      <g className="cad-half cad-half--top">
+        <polyline points="52,76 64,52 96,52 108,76" stroke="rgba(244,244,245,0.32)" strokeWidth="1.3" />
+      </g>
+      <g className="cad-half cad-half--bot">
+        <polyline points="52,84 64,108 96,108 108,84" stroke="rgba(244,244,245,0.32)" strokeWidth="1.3" />
+      </g>
+
+      {/* Center diagnostic core */}
+      <circle className="cad-ring" cx="80" cy="80" r="16" strokeWidth="1.4" />
+      <circle className="cad-core" cx="80" cy="80" r="4" />
+    </svg>
+  )
+}
+
 export default function About({
   id = 'about',
   eyebrow = revathon3About.eyebrow,
@@ -74,7 +111,6 @@ export default function About({
     const stageEls = stageRefs.current.filter(Boolean)
     if (!stageEls.length || !window.IntersectionObserver) return
 
-    // Track which phase card sits in the focal band of the viewport.
     const activeObserver = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -87,14 +123,13 @@ export default function About({
         }
       },
       {
-        rootMargin: '-28% 0px -44% 0px',
-        threshold: [0.1, 0.35, 0.65],
+        rootMargin: '-28% 0px -42% 0px',
+        threshold: [0.15, 0.45, 0.75],
       },
     )
 
     stageEls.forEach((el) => activeObserver.observe(el))
 
-    // Fallback entry reveal only when native CSS view-timeline + animation-range are unsupported.
     let fallbackObserver
     const supportsScrollDriven =
       typeof CSS !== 'undefined' &&
@@ -123,6 +158,7 @@ export default function About({
     }
   }, [phases.length])
 
+  const activePhase = phases[activeIndex] ?? phases[0]
   const progressRatio =
     phases.length > 1 ? (activeIndex + 1) / phases.length : 1
 
@@ -141,7 +177,7 @@ export default function About({
       <div className="revathon-about__slash" aria-hidden="true" />
 
       <div className="revathon-about__inner">
-        {/* Top Split: Editorial Intro + Reserved Media Frame */}
+        {/* Top Split: Tight Editorial Intro + Reserved Media Frame */}
         <div className="revathon-about__intro">
           <div className="revathon-about__copy">
             <p className="revathon-about__eyebrow">
@@ -190,20 +226,29 @@ export default function About({
           </figure>
         </div>
 
-        {/* Bottom Scroll-Driven Methodology: Sticky Index Rail + Progressive Stages */}
+        {/* Methodology: Desktop Sticky Morphing CAD Stage + Scrollable Compact Phases */}
         <div
           className="revathon-about__cycle"
           style={{ '--ab-progress': progressRatio }}
         >
-          <aside className="revathon-about__rail" aria-label="Methodology progress">
+          <aside className="revathon-about__rail" aria-label="Methodology cycle">
             <div className="revathon-about__rail-head">
               <span className="revathon-about__rail-kicker">Core Cycle</span>
               <h3 className="revathon-about__rail-title">
                 Reverse. <span>Rethink.</span> Rebuild.
               </h3>
-              <p className="revathon-about__rail-note">
-                Scroll through the three stages teams work through during the hackathon.
-              </p>
+            </div>
+
+            <div className="revathon-about__cad-stage" aria-hidden="true">
+              <CycleSchematic
+                mode={activePhase?.mode ?? 'explode'}
+                accent={activePhase?.accent ?? 'red'}
+                size="lg"
+              />
+              <div className="revathon-about__cad-readout">
+                <span>State // {activePhase?.code}</span>
+                <span>{activePhase?.label}</span>
+              </div>
             </div>
 
             <nav className="revathon-about__rail-nav" aria-label="Methodology stages">
@@ -242,6 +287,10 @@ export default function About({
           </aside>
 
           <ol ref={stagesRef} className="revathon-about__stages">
+            <li className="revathon-about__spine" aria-hidden="true">
+              <span className="revathon-about__spine-fill" />
+            </li>
+
             {phases.map((phase, index) => {
               const state =
                 index === activeIndex
@@ -265,27 +314,33 @@ export default function About({
                   <span className="revathon-about__trace-node" aria-hidden="true" />
 
                   <article className="revathon-about__stage">
-                    <header className="revathon-about__stage-head">
-                      <p className="revathon-about__stage-kicker">
-                        <span className="revathon-about__stage-led" aria-hidden="true" />
-                        <span>
-                          Phase {phase.code} // {phase.label}
-                        </span>
-                      </p>
-                      <span className="revathon-about__stage-num" aria-hidden="true">
-                        {phase.code}
-                      </span>
-                    </header>
+                    <span className="revathon-about__watermark" aria-hidden="true">
+                      {phase.code}
+                    </span>
 
-                    <h4 className="revathon-about__stage-title">{phase.headline}</h4>
-                    <p className="revathon-about__stage-desc">{phase.description}</p>
+                    <div className="revathon-about__stage-top">
+                      <div className="revathon-about__stage-titlegroup">
+                        <p className="revathon-about__stage-kicker">
+                          <span className="revathon-about__stage-led" aria-hidden="true" />
+                          <span>Phase {phase.code}</span>
+                        </p>
+                        <h4 className="revathon-about__stage-title">{phase.label}</h4>
+                      </div>
 
-                    <ul className="revathon-about__checkpoints">
-                      {phase.checkpoints.map((item) => (
-                        <li key={item}>
-                          <span className="revathon-about__tick" aria-hidden="true" />
-                          <span>{item}</span>
-                        </li>
+                      <div className="revathon-about__stage-mini-cad">
+                        <CycleSchematic
+                          mode={phase.mode}
+                          accent={phase.accent}
+                          size="sm"
+                        />
+                      </div>
+                    </div>
+
+                    <p className="revathon-about__stage-desc">{phase.summary}</p>
+
+                    <ul className="revathon-about__tags" aria-label={`${phase.label} actions`}>
+                      {phase.tags.map((tag) => (
+                        <li key={tag}>{tag}</li>
                       ))}
                     </ul>
                   </article>

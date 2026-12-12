@@ -6,12 +6,12 @@ export const revathon3About = {
   headingLead: 'About',
   headingAccent: 'REV-A-THON',
   summary:
-    'An offline reverse-engineering hackathon hosted by the IEEE Robotics & Automation Society Student Branch Chapter at College of Engineering Chengannur. Instead of building from a blank slate, teams take apart existing systems, examine how every piece interacts, and engineer a better reconstruction.',
+    'An offline reverse-engineering hackathon by IEEE RAS SBC CEC. Instead of starting from scratch, teams dissect working systems and rebuild them better.',
   domains: [
     { id: 'robotics', label: 'Robotics', accent: 'red' },
     { id: 'electronics', label: 'Electronics', accent: 'blue' },
-    { id: 'embedded', label: 'Embedded Systems', accent: 'green' },
-    { id: 'offline', label: 'Offline Hands-On', accent: 'yellow' },
+    { id: 'embedded', label: 'Embedded', accent: 'green' },
+    { id: 'offline', label: 'Offline', accent: 'yellow' },
   ],
   media: {
     src: null,
@@ -25,42 +25,30 @@ export const revathon3About = {
       code: '01',
       label: 'Reverse',
       accent: 'red',
-      headline: 'Observe and dissect the existing system.',
-      description:
-        'Start with working hardware rather than an empty brief. Trace physical assemblies, identify components, and map how mechanical and electronic subsystems depend on each other.',
-      checkpoints: [
-        'Inspect physical architecture and component layout',
-        'Determine individual subsystem functions and interfaces',
-        'Document real-world behavior before altering anything',
-      ],
+      mode: 'explode',
+      summary:
+        'Dissect working hardware, map every component, and trace how subsystems interact.',
+      tags: ['Dissect', 'Map', 'Trace'],
     },
     {
       id: 'rethink',
       code: '02',
       label: 'Rethink',
       accent: 'blue',
-      headline: 'Question the original logic and constraints.',
-      description:
-        'Once the baseline system is understood, challenge why it was built that way. Spot structural bottlenecks, failure modes, and opportunities for cleaner engineering.',
-      checkpoints: [
-        'Audit limitations in the existing design and control flow',
-        'Compare alternative architectures and trade-offs',
-        'Define targeted improvements grounded in evidence',
-      ],
+      mode: 'realign',
+      summary:
+        'Question the baseline design, spot bottlenecks, and architect a sharper solution.',
+      tags: ['Audit', 'Question', 'Redesign'],
     },
     {
       id: 'rebuild',
       code: '03',
       label: 'Rebuild',
       accent: 'green',
-      headline: 'Reconstruct, refine, and validate.',
-      description:
-        'Turn analysis into a working physical prototype. Reassemble, modify, or upgrade the system and verify that the rebuilt solution performs reliably under test.',
-      checkpoints: [
-        'Reconstruct or modify the system with chosen upgrades',
-        'Integrate hardware, electronics, and embedded logic',
-        'Test and validate measurable performance improvements',
-      ],
+      mode: 'lock',
+      summary:
+        'Reconstruct the system with targeted upgrades and validate performance under test.',
+      tags: ['Build', 'Modify', 'Verify'],
     },
   ],
 }
