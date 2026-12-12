@@ -1,11 +1,9 @@
 import { useState, useEffect } from "react";
+import samuraiHeroImg from "../../assets/revathon3/guidelines/samurai.webp";
 
-// The generated dojo asset image reference
-const DOJO_ASSET_URL = "f272ef-4-v3.jpg";
-
-export default function App() {
+export default function Hero({ embedded = false }) {
   // Phase management: "loading" -> "title" -> "doors_closed" -> "hero"
-  const [phase, setPhase] = useState("loading");
+  const [phase, setPhase] = useState(embedded ? "hero" : "loading");
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [doorsState, setDoorsState] = useState("open_initial"); // open_initial -> closing -> closed -> opening -> offscreen
 
@@ -53,14 +51,16 @@ export default function App() {
     }
   }, [phase]);
 
+  const overlayPosition = embedded ? "absolute" : "fixed";
+
   return (
-    <div className="relative w-full min-h-screen bg-[#06080c] text-slate-100 overflow-x-hidden font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
+    <div className={`relative w-full ${embedded ? "min-h-[82vh]" : "min-h-screen"} bg-[#06080c] text-slate-100 overflow-hidden font-sans selection:bg-cyan-500/30 selection:text-cyan-200`}>
       
       {/* ────────────────────────────────────────────────────────────────
           PHASE 1: ROBOTIC SAMURAI BLUEPRINT DECONSTRUCTION LOADING SCREEN
           ──────────────────────────────────────────────────────────────── */}
       {phase === "loading" && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#05070a] overflow-hidden select-none">
+        <div className={`${overlayPosition} inset-0 z-50 flex flex-col items-center justify-center bg-[#05070a] overflow-hidden select-none`}>
           {/* Blueprint Grid & Technical Overlay */}
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#0c1424_1px,transparent_1px),linear-gradient(to_bottom,#0c1424_1px,transparent_1px)] bg-[size:32px_32px] opacity-40 pointer-events-none" />
           <div className="absolute inset-0 bg-radial-[circle_at_center,transparent_30%,#05070a_95%] pointer-events-none" />
@@ -165,7 +165,7 @@ export default function App() {
           PHASE 2: TITLE INTERSTITIAL (REV-A-THON 3.0 REVEAL)
           ──────────────────────────────────────────────────────────────── */}
       {phase === "title" && (
-        <div className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-[#040609] px-6 select-none animate-fadeIn">
+        <div className={`${overlayPosition} inset-0 z-40 flex flex-col items-center justify-center bg-[#040609] px-6 select-none animate-fadeIn`}>
           {/* Cybernetic geometric framing */}
           <div className="absolute top-12 left-12 w-8 h-8 border-t-2 border-l-2 border-cyan-500/30" />
           <div className="absolute top-12 right-12 w-8 h-8 border-t-2 border-r-2 border-cyan-500/30" />
@@ -198,7 +198,7 @@ export default function App() {
           PHASE 3: TRADITIONAL SLIDING DOORS LAYER
           ──────────────────────────────────────────────────────────────── */}
       {doorsState !== "offscreen" && (doorsState === "closing" || doorsState === "closed" || doorsState === "opening") && (
-        <div className="fixed inset-0 z-50 pointer-events-none flex">
+        <div className={`${overlayPosition} inset-0 z-50 pointer-events-none flex`}>
           {/* Left Door */}
           <div
             className={`w-1/2 h-full bg-[#18120e] border-r-8 border-[#2e1d13] relative flex flex-col justify-between p-6 pointer-events-auto transition-transform duration-[950ms] cubic-bezier(0.25, 1, 0.35, 1) shadow-[10px_0_30px_rgba(0,0,0,0.8)]
@@ -259,40 +259,41 @@ export default function App() {
           PHASE 4: THE DOJO HERO SECTION
           ──────────────────────────────────────────────────────────────── */}
       {phase === "hero" && (
-        <section className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden">
+        <section className={`relative ${embedded ? "min-h-[82vh]" : "min-h-screen"} w-full flex flex-col justify-between overflow-hidden`}>
           
           {/* Background: Dojo Image Asset */}
           <div className="absolute inset-0 z-0">
             <img
-              src={DOJO_ASSET_URL}
-              alt="Traditional Japanese Dojo with Robotic Samurai Armor and Katana"
-              className="w-full h-full object-cover object-center brightness-[0.45] contrast-[1.05]"
+              src={samuraiHeroImg}
+              alt="Robotic Samurai Armor and Katana"
+              className="w-full h-full object-contain object-right brightness-[0.65] contrast-[1.05] pr-4 md:pr-12"
             />
             {/* Ambient Dark Gradient Vignette for Text Contrast */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#06080c] via-[#06080c]/60 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#06080c]/80 via-transparent to-[#06080c]/40" />
-            <div className="absolute top-0 inset-x-0 h-48 bg-gradient-to-b from-[#06080c]/90 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#070708] via-[#06080c]/55 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#06080c]/90 via-[#06080c]/55 to-transparent" />
+            <div className="absolute top-0 inset-x-0 h-32 bg-gradient-to-b from-[#070708]/90 to-transparent" />
           </div>
 
-          {/* Navigation Bar */}
-          <header className="relative z-10 w-full max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-sm tracking-widest text-orange-500 font-bold">REV-A-THON 3.0</span>
-              <span className="text-slate-600 text-xs">|</span>
-              <span className="text-[10px] font-mono text-slate-400 tracking-wider hidden sm:inline">IEEE RAS CEC</span>
-            </div>
-            <nav className="hidden md:flex items-center gap-8 text-xs font-mono tracking-widest text-slate-300">
-              <a href="#about" className="hover:text-cyan-400 transition-colors">ABOUT</a>
-              <a href="#details" className="hover:text-cyan-400 transition-colors">DETAILS</a>
-              <a href="#highlights" className="hover:text-cyan-400 transition-colors">HIGHLIGHTS</a>
-              <a href="#history" className="hover:text-cyan-400 transition-colors">REV 1.0</a>
-            </nav>
-            <div>
-              <button className="px-4 py-1.5 border border-cyan-500/40 rounded font-mono text-[11px] tracking-wider text-cyan-300 bg-cyan-950/20 hover:bg-cyan-500 hover:text-black transition-all cursor-pointer">
-                REGISTER NOW
-              </button>
-            </div>
-          </header>
+          {!embedded && (
+            <header className="relative z-10 w-full max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-sm tracking-widest text-orange-500 font-bold">REV-A-THON 3.0</span>
+                <span className="text-slate-600 text-xs">|</span>
+                <span className="text-[10px] font-mono text-slate-400 tracking-wider hidden sm:inline">IEEE RAS CEC</span>
+              </div>
+              <nav className="hidden md:flex items-center gap-8 text-xs font-mono tracking-widest text-slate-300">
+                <a href="#about" className="hover:text-cyan-400 transition-colors">ABOUT</a>
+                <a href="#timeline" className="hover:text-cyan-400 transition-colors">DETAILS</a>
+                <a href="#highlights" className="hover:text-cyan-400 transition-colors">HIGHLIGHTS</a>
+                <a href="#gallery" className="hover:text-cyan-400 transition-colors">GALLERY</a>
+              </nav>
+              <div>
+                <a href="#register" className="px-4 py-1.5 border border-cyan-500/40 rounded font-mono text-[11px] tracking-wider text-cyan-300 bg-cyan-950/20 hover:bg-cyan-500 hover:text-black transition-all cursor-pointer">
+                  REGISTER NOW
+                </a>
+              </div>
+            </header>
+          )}
 
           {/* Hero Content Overlay (Positioned to complement the armor on left and katana in center) */}
           <div className="relative z-10 w-full max-w-7xl mx-auto px-6 flex flex-col justify-center flex-grow py-12">
@@ -343,23 +344,25 @@ export default function App() {
 
               {/* Action Buttons */}
               <div className="flex flex-wrap gap-4 mt-2">
-                <button className="px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 text-black font-mono text-xs font-bold tracking-widest rounded hover:brightness-110 shadow-[0_0_15px_rgba(34,211,238,0.3)] transition-all cursor-pointer">
+                <a href="#register" className="px-6 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 text-black font-mono text-xs font-bold tracking-widest rounded hover:brightness-110 shadow-[0_0_15px_rgba(34,211,238,0.3)] transition-all cursor-pointer">
                   SECURE YOUR SLOT
-                </button>
-                <button className="px-6 py-3 border border-slate-700 hover:border-cyan-500/50 bg-slate-900/40 text-slate-300 hover:text-white font-mono text-xs tracking-widest rounded transition-all cursor-pointer">
+                </a>
+                <a href="#guidelines" className="px-6 py-3 border border-slate-700 hover:border-cyan-500/50 bg-slate-900/40 text-slate-300 hover:text-white font-mono text-xs tracking-widest rounded transition-all cursor-pointer">
                   EXPLORE GUIDELINES
-                </button>
+                </a>
               </div>
 
             </div>
           </div>
 
           {/* Footer Indicators */}
-          <footer className="relative z-10 w-full max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-900/60 text-[10px] font-mono text-slate-500">
-            <div>
-              © 2026 IEEE RAS SBC CEC. ALL RIGHTS RESERVED.
-            </div>
-            <div className="flex items-center gap-4">
+          <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-900/60 text-[10px] font-mono text-slate-500">
+            {!embedded && (
+              <div>
+                © 2026 IEEE RAS SBC CEC. ALL RIGHTS RESERVED.
+              </div>
+            )}
+            <div className="flex items-center gap-4 ml-auto">
               <span className="flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-ping" />
                 DOJO ASSET ACTIVE // SAMURAI_ARMOR_STAND
@@ -375,7 +378,7 @@ export default function App() {
                 [REPLAY SEQUENCE]
               </button>
             </div>
-          </footer>
+          </div>
 
         </section>
       )}

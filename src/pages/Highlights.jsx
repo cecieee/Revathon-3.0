@@ -1,4 +1,12 @@
 import React, { useEffect } from "react";
+import "./Highlights.css";
+
+const fallbackPhotos = Object.values(
+  import.meta.glob("../assets/revathon2/gallery/*.{jpg,jpeg,png,webp}", {
+    eager: true,
+    import: "default",
+  })
+);
 
 const highlightsRow1 = [
   "/Highlights/DSC03708.webp",
@@ -18,7 +26,7 @@ const highlightsRow2 = [
   "/Highlights/DSC04105.webp",
 ];
 
-const HighlightCard = React.memo(({ image, index }) => {
+const HighlightCard = React.memo(({ image, fallback, index }) => {
   return (
     <div
       className="
@@ -48,6 +56,12 @@ const HighlightCard = React.memo(({ image, index }) => {
         src={image}
         alt={`Event highlight ${index + 1}`}
         decoding="async"
+        onError={(e) => {
+          if (fallback && e.currentTarget.dataset.fallbackApplied !== "1") {
+            e.currentTarget.dataset.fallbackApplied = "1";
+            e.currentTarget.src = fallback;
+          }
+        }}
         className="
           h-full
           w-full
@@ -123,7 +137,7 @@ const Highlights = () => {
   return (
     <section 
     id="highlights"
-    className="w-full overflow-hidden bg-background py-16 sm:py-20">
+    className="highlights-section w-full overflow-hidden py-16 sm:py-20">
 
       {/* Heading */}
       <div className="mb-10 text-center md:mb-14">
@@ -141,6 +155,7 @@ const Highlights = () => {
               <HighlightCard
                 key={`row1-a-${index}`}
                 image={image}
+                fallback={fallbackPhotos[index % fallbackPhotos.length]}
                 index={index}
               />
             ))}
@@ -150,6 +165,7 @@ const Highlights = () => {
               <HighlightCard
                 key={`row1-b-${index}`}
                 image={image}
+                fallback={fallbackPhotos[index % fallbackPhotos.length]}
                 index={index}
               />
             ))}
@@ -163,6 +179,7 @@ const Highlights = () => {
               <HighlightCard
                 key={`row2-a-${index}`}
                 image={image}
+                fallback={fallbackPhotos[(index + 3) % fallbackPhotos.length]}
                 index={index}
               />
             ))}
@@ -172,6 +189,7 @@ const Highlights = () => {
               <HighlightCard
                 key={`row2-b-${index}`}
                 image={image}
+                fallback={fallbackPhotos[(index + 3) % fallbackPhotos.length]}
                 index={index}
               />
             ))}

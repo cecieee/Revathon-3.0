@@ -14,6 +14,7 @@ import {
   MapPin,
   ChevronRight,
 } from "lucide-react";
+import mechsuitFont from "../../assets/revathon3/tickets/Mechsuit.otf";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -49,7 +50,7 @@ const STYLES = `
 
 @font-face {
   font-family: 'Mechsuit';
-  src: url('/fonts/Mechsuit.otf') format('opentype');
+  src: url('${mechsuitFont}') format('opentype');
   font-display: swap;
 }
 

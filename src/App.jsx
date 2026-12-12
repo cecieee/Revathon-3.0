@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import Navbar from './components/Navbar'
 import LoadingScreen from './components/loading/LoadingScreen'
 import ShojiTransition from './components/loading/ShojiTransition'
+import ArchiveHero from './components/archive/Hero'
 import Countdown from './components/current/Countdown'
 import About from './components/current/About'
 import EventDetails from './components/current/EventDetails'
@@ -35,6 +36,7 @@ function App() {
     <>
       <Navbar />
       <div id="home" className="rev-content">
+        <ArchiveHero embedded />
         <Countdown />
         <About />
         <div id="timeline">

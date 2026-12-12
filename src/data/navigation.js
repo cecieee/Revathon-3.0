@@ -35,6 +35,11 @@ export const NAV_ITEMS = [
         label: 'Highlights',
         href: '#highlights',
       },
+      {
+        id: 'gallery',
+        label: 'Gallery',
+        href: '#gallery',
+      },
     ],
   },
   {
