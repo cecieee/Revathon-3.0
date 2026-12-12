@@ -1,6 +1,6 @@
 
 import { useState, useCallback } from "react";
-
+import EventDetails from "./components/current/EventDetails";
 import LoadingScreen from "./components/loading/LoadingScreen";
 import ShojiTransition from "./components/loading/ShojiTransition";
 
@@ -25,6 +25,9 @@ function App() {
     <>
       <main className="min-h-screen bg-[#05090e] text-white">
         {/* REV-A-THON website sections */}
+      </main>
+      <main className="min-h-screen bg-[#05090e] text-white">
+       <EventDetails />
       </main>
 
       {loadingVisible && (
