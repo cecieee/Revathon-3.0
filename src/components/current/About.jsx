@@ -1,95 +1,158 @@
 import { useEffect, useRef, useState } from 'react'
+import {
+  motion,
+  useMotionTemplate,
+  useReducedMotion,
+  useSpring,
+} from 'motion/react'
+import { awakeningArtwork } from '../../assets/revathon3/footer/awakening.js'
 import { revathon3About } from '../../data/revathon3About.js'
 import './About.css'
 
-function SchematicWireframe({ spec }) {
+const TILT_SPRING = { stiffness: 170, damping: 22, mass: 0.7 }
+const PARALLAX_SPRING = { stiffness: 150, damping: 20, mass: 0.65 }
+
+function MascotViewport({ media }) {
+  const reduce = useReducedMotion()
+  const [isPaused, setIsPaused] = useState(false)
+
+  const tiltX = useSpring(0, TILT_SPRING)
+  const tiltY = useSpring(0, TILT_SPRING)
+  const lift = useSpring(1, TILT_SPRING)
+  const bgX = useSpring(0, PARALLAX_SPRING)
+  const bgY = useSpring(0, PARALLAX_SPRING)
+  const fgX = useSpring(0, PARALLAX_SPRING)
+  const fgY = useSpring(0, PARALLAX_SPRING)
+
+  const frameTransform = useMotionTemplate`perspective(1000px) scale(${lift}) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`
+  const bgTransform = useMotionTemplate`translate3d(${bgX}px, ${bgY}px, 0)`
+  const fgTransform = useMotionTemplate`translate3d(${fgX}px, ${fgY}px, 0)`
+
+  const handlePointerMove = (event) => {
+    if (reduce || event.pointerType !== 'mouse') return
+    const rect = event.currentTarget.getBoundingClientRect()
+    if (!rect.width || !rect.height) return
+    const nx = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width)) - 0.5
+    const ny = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height)) - 0.5
+
+    tiltX.set(-ny * 9)
+    tiltY.set(nx * 9)
+    lift.set(1.018)
+    bgX.set(-nx * 14)
+    bgY.set(-ny * 10)
+    fgX.set(nx * 14)
+    fgY.set(ny * 10)
+  }
+
+  const resetParallax = () => {
+    tiltX.set(0)
+    tiltY.set(0)
+    lift.set(1)
+    bgX.set(0)
+    bgY.set(0)
+    fgX.set(0)
+    fgY.set(0)
+  }
+
+  const motionState = reduce || isPaused ? 'paused' : 'running'
+
   return (
-    <div className="revathon-about__placeholder">
-      <svg
-        className="revathon-about__blueprint"
-        viewBox="0 0 360 270"
-        fill="none"
-        aria-hidden="true"
+    <figure className="revathon-about__media" data-motion={motionState}>
+      <div
+        className="revathon-about__media-stage"
+        onPointerEnter={handlePointerMove}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={resetParallax}
+        onPointerCancel={resetParallax}
       >
-        <defs>
-          <pattern
-            id="rev-about-grid"
-            width="24"
-            height="24"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M 24 0 L 0 0 0 24"
-              stroke="rgba(255,255,255,0.05)"
-              strokeWidth="1"
-            />
-          </pattern>
-        </defs>
-        <rect width="360" height="270" fill="url(#rev-about-grid)" />
-        <line x1="180" y1="24" x2="180" y2="246" stroke="rgba(255,255,255,0.08)" strokeDasharray="3 5" />
-        <line x1="36" y1="135" x2="324" y2="135" stroke="rgba(255,255,255,0.08)" strokeDasharray="3 5" />
+        <motion.div
+          className="revathon-about__media-frame"
+          style={reduce ? undefined : { transform: frameTransform }}
+        >
+          <div className="revathon-about__viewport">
+            <motion.div
+              className="revathon-about__backdrop"
+              style={reduce ? undefined : { transform: bgTransform }}
+              aria-hidden="true"
+            >
+              <span className="revathon-about__stars" />
+              <span className="revathon-about__eclipse" />
+              <span className="revathon-about__horizon" />
+            </motion.div>
 
-        <polygon
-          points="180,54 252,95 252,175 180,216 108,175 108,95"
-          stroke="rgba(244,244,245,0.22)"
-          strokeWidth="1.1"
-        />
-        <polygon
-          points="180,78 231,107 231,163 180,192 129,163 129,107"
-          stroke="rgba(191,41,69,0.52)"
-          strokeWidth="1.1"
-        />
-        <circle cx="180" cy="135" r="24" stroke="rgba(244,244,245,0.34)" strokeWidth="1.1" />
-        <circle cx="180" cy="135" r="4" fill="#bf2945" />
+            <span className="revathon-about__scanline" aria-hidden="true" />
 
-        <path d="M90 62 H104 M90 62 V76" stroke="rgba(244,244,245,0.35)" strokeWidth="1.2" />
-        <path d="M270 62 H256 M270 62 V76" stroke="rgba(244,244,245,0.35)" strokeWidth="1.2" />
-        <path d="M90 208 H104 M90 208 V194" stroke="rgba(244,244,245,0.35)" strokeWidth="1.2" />
-        <path d="M270 208 H256 M270 208 V194" stroke="rgba(244,244,245,0.35)" strokeWidth="1.2" />
-      </svg>
-
-      <div className="revathon-about__placeholder-meta">
-        <span className="revathon-about__placeholder-tag">Media Slot Reserved</span>
-        <span className="revathon-about__placeholder-spec">{spec}</span>
+            <motion.div
+              className="revathon-about__mascot-layer"
+              style={reduce ? undefined : { transform: fgTransform }}
+            >
+              <div className="revathon-about__mascot-float">
+                <img
+                  className="revathon-about__mascot-img"
+                  src={media.src}
+                  alt={media.alt}
+                  width={media.width}
+                  height={media.height}
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </div>
+            </motion.div>
+          </div>
+        </motion.div>
       </div>
-    </div>
+
+      <figcaption className="revathon-about__media-hud">
+        <span className="revathon-about__media-tag">{media.tag}</span>
+        <div className="revathon-about__media-controls">
+          <span className="revathon-about__media-spec">{media.spec}</span>
+          {!reduce && (
+            <button
+              type="button"
+              className="revathon-about__motion-toggle"
+              aria-label={isPaused ? 'Play ambient animation' : 'Pause ambient animation'}
+              onClick={() => setIsPaused((prev) => !prev)}
+            >
+              {isPaused ? 'Play' : 'Pause'}
+            </button>
+          )}
+        </div>
+      </figcaption>
+    </figure>
   )
 }
 
-function CycleSchematic({ mode, accent, size = 'lg' }) {
+function SamuraiDeconstruct({ mode, accent, size = 'lg' }) {
+  const { torsoSrc, headSrc, eyesSrc } = awakeningArtwork
+
   return (
-    <svg
-      className={`revathon-about__schematic revathon-about__schematic--${size}`}
+    <div
+      className={`revathon-about__rig revathon-about__rig--${size}`}
       data-mode={mode}
       data-accent={accent}
-      viewBox="0 0 160 160"
-      fill="none"
       aria-hidden="true"
     >
-      {/* Subtle crosshairs */}
-      <line x1="80" y1="14" x2="80" y2="146" stroke="rgba(255,255,255,0.08)" strokeDasharray="2 4" />
-      <line x1="14" y1="80" x2="146" y2="80" stroke="rgba(255,255,255,0.08)" strokeDasharray="2 4" />
-
-      {/* Outer 4 corner brackets that explode, rotate, or lock */}
-      <g className="cad-shell">
-        <path className="cad-q cad-q--tl" d="M38 56 V38 H56" stroke="rgba(244,244,245,0.58)" strokeWidth="1.6" />
-        <path className="cad-q cad-q--tr" d="M104 38 H122 V56" stroke="rgba(244,244,245,0.58)" strokeWidth="1.6" />
-        <path className="cad-q cad-q--br" d="M122 104 V122 H104" stroke="rgba(244,244,245,0.58)" strokeWidth="1.6" />
-        <path className="cad-q cad-q--bl" d="M56 122 H38 V104" stroke="rgba(244,244,245,0.58)" strokeWidth="1.6" />
-      </g>
-
-      {/* Split internal hex halves */}
-      <g className="cad-half cad-half--top">
-        <polyline points="52,76 64,52 96,52 108,76" stroke="rgba(244,244,245,0.32)" strokeWidth="1.3" />
-      </g>
-      <g className="cad-half cad-half--bot">
-        <polyline points="52,84 64,108 96,108 108,84" stroke="rgba(244,244,245,0.32)" strokeWidth="1.3" />
-      </g>
-
-      {/* Center diagnostic core */}
-      <circle className="cad-ring" cx="80" cy="80" r="16" strokeWidth="1.4" />
-      <circle className="cad-core" cx="80" cy="80" r="4" />
-    </svg>
+      <span className="revathon-about__rig-glow" />
+      <img
+        className="revathon-about__rig-torso"
+        src={torsoSrc}
+        alt=""
+        decoding="async"
+        draggable="false"
+      />
+      <div className="revathon-about__rig-head">
+        <img src={headSrc} alt="" decoding="async" draggable="false" />
+        <img
+          className="revathon-about__rig-eyes"
+          src={eyesSrc}
+          alt=""
+          decoding="async"
+          draggable="false"
+        />
+      </div>
+      <span className="revathon-about__rig-axis" />
+    </div>
   )
 }
 
@@ -171,7 +234,6 @@ export default function About({
       <div className="revathon-about__slash" aria-hidden="true" />
 
       <div className="revathon-about__inner">
-        {/* Top Split: Tight Editorial Intro + Reserved Media Frame */}
         <div className="revathon-about__intro">
           <div className="revathon-about__copy">
             <p className="revathon-about__eyebrow">
@@ -199,28 +261,9 @@ export default function About({
             </ul>
           </div>
 
-          <figure className="revathon-about__media">
-            <div className="revathon-about__media-frame">
-              {media?.src ? (
-                <img
-                  src={media.src}
-                  alt={media.alt}
-                  loading="lazy"
-                  decoding="async"
-                />
-              ) : (
-                <SchematicWireframe spec={media?.spec ?? '4:3 Frame'} />
-              )}
-            </div>
-            {media?.caption && (
-              <figcaption className="revathon-about__media-caption">
-                {media.caption}
-              </figcaption>
-            )}
-          </figure>
+          <MascotViewport media={media} />
         </div>
 
-        {/* Methodology: Desktop Sticky Morphing CAD Stage + Scrollable Compact Phases */}
         <div
           className="revathon-about__cycle"
           style={{ '--ab-progress': progressRatio }}
@@ -234,13 +277,13 @@ export default function About({
             </div>
 
             <div className="revathon-about__cad-stage" aria-hidden="true">
-              <CycleSchematic
+              <SamuraiDeconstruct
                 mode={activePhase?.mode ?? 'explode'}
                 accent={activePhase?.accent ?? 'red'}
                 size="lg"
               />
               <div className="revathon-about__cad-readout">
-                <span>State // {activePhase?.code}</span>
+                <span>Phase // {activePhase?.code}</span>
                 <span>{activePhase?.label}</span>
               </div>
             </div>
@@ -288,7 +331,7 @@ export default function About({
                       </div>
 
                       <div className="revathon-about__stage-mini-cad">
-                        <CycleSchematic
+                        <SamuraiDeconstruct
                           mode={phase.mode}
                           accent={phase.accent}
                           size="sm"

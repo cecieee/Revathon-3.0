@@ -60,10 +60,6 @@
   margin-inline: auto;
 }
 
-/* ==========================================================================
-   Top Editorial Split + Reserved Media Frame
-   ========================================================================== */
-
 .revathon-about__intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -186,18 +182,33 @@
   background: var(--ab-diag-yellow);
 }
 
-/* Reserved Media Frame (16:10 compact on mobile, 4:3 on desktop) */
+/* ==========================================================================
+   Cyber-Samurai Eclipse Chamber (Main About Viewport)
+   ========================================================================== */
+
 .revathon-about__media {
   display: grid;
-  gap: 0.5rem;
+  gap: 0.6rem;
   margin: 0;
   min-inline-size: 0;
+}
+
+.revathon-about__media-stage {
+  inline-size: 100%;
+  max-inline-size: 24rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 52rem) {
+  .revathon-about__media-stage {
+    max-inline-size: none;
+  }
 }
 
 .revathon-about__media-frame {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3.6;
   inline-size: 100%;
   padding: 1px;
   box-sizing: border-box;
@@ -210,189 +221,413 @@
     0 100%,
     0 14px
   );
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 @media (min-width: 52rem) {
   .revathon-about__media-frame {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 4 / 3.55;
   }
 }
 
-.revathon-about__media-frame > img {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  clip-path: inherit;
-}
-
-.revathon-about__placeholder {
+.revathon-about__viewport {
   position: relative;
+  overflow: hidden;
   display: grid;
+  place-items: center;
   inline-size: 100%;
   block-size: 100%;
-  background: linear-gradient(155deg, #121015 0%, #09080b 70%);
+  background: linear-gradient(172deg, #100b10 0%, #070609 64%, #050507 100%);
   clip-path: inherit;
 }
 
-.revathon-about__blueprint {
-  display: block;
+.revathon-about__backdrop {
+  position: absolute;
+  inset: -6%;
+  pointer-events: none;
+}
+
+.revathon-about__stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 14% 22%, rgba(244, 244, 245, 0.45) 50%, transparent),
+    radial-gradient(1px 1px at 78% 16%, rgba(244, 244, 245, 0.38) 50%, transparent),
+    radial-gradient(1.2px 1.2px at 32% 38%, rgba(244, 244, 245, 0.3) 50%, transparent),
+    radial-gradient(1px 1px at 86% 44%, rgba(244, 244, 245, 0.42) 50%, transparent),
+    radial-gradient(1px 1px at 22% 68%, rgba(191, 41, 69, 0.55) 50%, transparent),
+    radial-gradient(1.2px 1.2px at 66% 74%, rgba(191, 41, 69, 0.45) 50%, transparent),
+    radial-gradient(1px 1px at 44% 14%, rgba(244, 244, 245, 0.35) 50%, transparent);
+  opacity: 0.72;
+}
+
+.revathon-about__eclipse {
+  position: absolute;
+  inset-block-start: 10%;
+  inset-inline-start: 50%;
+  inline-size: 56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle,
+    rgba(191, 41, 69, 0.28) 0%,
+    rgba(156, 41, 65, 0.14) 52%,
+    rgba(191, 41, 69, 0.38) 65%,
+    transparent 70%
+  );
+  box-shadow: inset 0 0 32px rgba(191, 41, 69, 0.22);
+}
+
+.revathon-about__horizon {
+  position: absolute;
+  inset-inline: 8%;
+  inset-block-end: 4%;
+  block-size: 22%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    rgba(191, 41, 69, 0.22) 0%,
+    rgba(0, 0, 0, 0.65) 56%,
+    transparent 78%
+  );
+}
+
+.revathon-about__scanline {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 24%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(191, 41, 69, 0.1) 78%,
+    rgba(244, 244, 245, 0.16) 99%,
+    transparent
+  );
+  opacity: 0.3;
+  pointer-events: none;
+  transform: translateY(-100%);
+}
+
+.revathon-about__mascot-layer {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: end center;
+  inline-size: 100%;
+  block-size: 100%;
+  padding-block-start: 6%;
+  pointer-events: none;
+}
+
+.revathon-about__mascot-float {
+  display: grid;
+  place-items: end center;
   inline-size: 100%;
   block-size: 100%;
 }
 
-.revathon-about__placeholder-meta {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline: 0;
+.revathon-about__mascot-img {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 86%;
+  block-size: 94%;
+  max-block-size: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.9));
+  mask-image: linear-gradient(#000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(#000 84%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .revathon-about__eclipse {
+    animation: revathon-eclipse-breathe 5.2s ease-in-out infinite;
+  }
+
+  .revathon-about__stars {
+    animation: revathon-stars-drift 9s ease-in-out infinite;
+  }
+
+  .revathon-about__scanline {
+    animation: revathon-scan-sweep 5.8s ease-in-out infinite;
+  }
+
+  .revathon-about__mascot-float {
+    animation: revathon-mascot-hover 4.4s ease-in-out infinite;
+  }
+
+  .revathon-about__media[data-motion="paused"] .revathon-about__eclipse,
+  .revathon-about__media[data-motion="paused"] .revathon-about__stars,
+  .revathon-about__media[data-motion="paused"] .revathon-about__scanline,
+  .revathon-about__media[data-motion="paused"] .revathon-about__mascot-float {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes revathon-eclipse-breathe {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: translateX(-50%) scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.04);
+  }
+}
+
+@keyframes revathon-stars-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes revathon-scan-sweep {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  20% {
+    opacity: 0.3;
+  }
+  80% {
+    opacity: 0.24;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(420%);
+  }
+}
+
+@keyframes revathon-mascot-hover {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.revathon-about__media-hud {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.35rem 0.75rem;
-  padding: 0.55rem 0.8rem;
-  border-block-start: 1px solid rgba(255, 255, 255, 0.07);
-  background: rgba(8, 7, 10, 0.86);
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.revathon-about__placeholder-tag {
-  color: var(--ab-ink);
-}
-
-.revathon-about__placeholder-spec {
-  color: var(--ab-muted);
-}
-
-.revathon-about__media-caption {
-  color: var(--ab-muted);
+  gap: 0.5rem 0.75rem;
+  max-inline-size: 24rem;
+  inline-size: 100%;
+  margin-inline: auto;
   font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  text-align: right;
+}
+
+@media (min-width: 52rem) {
+  .revathon-about__media-hud {
+    max-inline-size: none;
+  }
+}
+
+.revathon-about__media-tag {
+  color: var(--ab-ink);
+}
+
+.revathon-about__media-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.revathon-about__media-spec {
+  color: var(--ab-muted);
+}
+
+.revathon-about__motion-toggle {
+  padding: 0.22rem 0.5rem;
+  border: 1px solid var(--ab-edge);
+  background: #0b0a0e;
+  color: var(--ab-ink);
+  font: inherit;
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 150ms ease-out;
+}
+
+.revathon-about__motion-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.revathon-about__motion-toggle:focus-visible {
+  outline: 2px solid #f4f4f5;
+  outline-offset: 2px;
 }
 
 /* ==========================================================================
-   Morphing CAD Schematic (Used on Desktop Sticky Stage & Mobile Mini Badges)
+   Samurai Hardware Rig (Reverse -> Rethink -> Rebuild Physical Breakdown)
    ========================================================================== */
 
-.revathon-about__schematic {
-  display: block;
+.revathon-about__rig {
+  --rig-collar: 9%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  inline-size: 100%;
+  aspect-ratio: 1;
 }
 
-.revathon-about__schematic--lg {
-  inline-size: 100%;
-  max-inline-size: 11rem;
-  block-size: auto;
+.revathon-about__rig--lg {
+  max-inline-size: 14.5rem;
   margin-inline: auto;
 }
 
-.revathon-about__schematic--sm {
-  inline-size: 3.75rem;
-  block-size: 3.75rem;
+.revathon-about__rig--sm {
+  inline-size: 4.1rem;
 }
 
-.revathon-about__schematic .cad-shell,
-.revathon-about__schematic .cad-q,
-.revathon-about__schematic .cad-half,
-.revathon-about__schematic .cad-ring,
-.revathon-about__schematic .cad-core {
-  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), stroke 260ms ease-out, fill 260ms ease-out;
+.revathon-about__rig-glow {
+  position: absolute;
+  inset: 14%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(191, 41, 69, 0.24), transparent 72%);
+  transition: background 320ms ease-out, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.revathon-about__schematic .cad-shell {
-  transform-origin: 80px 80px;
+.revathon-about__rig-torso,
+.revathon-about__rig-head,
+.revathon-about__rig-head img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  pointer-events: none;
 }
 
-.revathon-about__schematic .cad-ring {
-  stroke: rgba(244, 244, 245, 0.36);
+.revathon-about__rig-torso {
+  translate: 0 calc(-1 * var(--rig-collar));
+  filter: brightness(0.74) saturate(0.88);
+  transition:
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 360ms ease-out;
 }
 
-.revathon-about__schematic .cad-core {
-  fill: var(--ab-crimson);
+.revathon-about__rig-head {
+  transform-origin: 50% 55%;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.revathon-about__schematic[data-accent="red"] .cad-core {
-  fill: var(--ab-diag-red);
+.revathon-about__rig-head > img:first-child {
+  mask-image: linear-gradient(#000 54%, transparent 65%);
+  -webkit-mask-image: linear-gradient(#000 54%, transparent 65%);
+  filter: brightness(0.88) saturate(0.95);
+  transition: filter 360ms ease-out;
 }
 
-.revathon-about__schematic[data-accent="blue"] .cad-core {
-  fill: var(--ab-diag-blue);
+.revathon-about__rig-eyes {
+  opacity: 0.45;
+  filter: drop-shadow(0 0 5px rgba(214, 247, 0, 0.65));
+  transition: opacity 360ms ease-out, filter 360ms ease-out;
 }
 
-.revathon-about__schematic[data-accent="green"] .cad-core {
-  fill: var(--ab-diag-green);
+.revathon-about__rig-axis {
+  position: absolute;
+  inset-block: 10%;
+  inset-inline-start: 50%;
+  inline-size: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent
+  );
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 320ms ease-out;
 }
 
-/* Mode 1: EXPLODE (Reverse — parts pull apart outward) */
-.revathon-about__schematic[data-mode="explode"] .cad-q--tl {
-  transform: translate(-11px, -11px);
+/* 01 REVERSE: Head & Torso physically separate for inspection */
+.revathon-about__rig[data-mode="explode"] .revathon-about__rig-head {
+  transform: translateY(-10%);
 }
 
-.revathon-about__schematic[data-mode="explode"] .cad-q--tr {
-  transform: translate(11px, -11px);
+.revathon-about__rig[data-mode="explode"] .revathon-about__rig-torso {
+  transform: translateY(7%);
 }
 
-.revathon-about__schematic[data-mode="explode"] .cad-q--br {
-  transform: translate(11px, 11px);
+.revathon-about__rig[data-mode="explode"] .revathon-about__rig-axis {
+  opacity: 0.75;
 }
 
-.revathon-about__schematic[data-mode="explode"] .cad-q--bl {
-  transform: translate(-11px, 11px);
+.revathon-about__rig[data-mode="explode"] .revathon-about__rig-eyes {
+  opacity: 0.3;
 }
 
-.revathon-about__schematic[data-mode="explode"] .cad-half--top {
-  transform: translateY(-9px);
+/* 02 RETHINK: Diagnostic tilt + blue calibration halo */
+.revathon-about__rig[data-mode="realign"] .revathon-about__rig-glow {
+  background: radial-gradient(circle, rgba(13, 86, 164, 0.34), transparent 72%);
 }
 
-.revathon-about__schematic[data-mode="explode"] .cad-half--bot {
-  transform: translateY(9px);
+.revathon-about__rig[data-mode="realign"] .revathon-about__rig-head {
+  transform: translateY(-5%) rotate(-4deg);
 }
 
-/* Mode 2: REALIGN (Rethink — casing rotates 45deg to diamond diagnostic alignment) */
-.revathon-about__schematic[data-mode="realign"] .cad-shell {
-  transform: rotate(45deg) scale(0.94);
+.revathon-about__rig[data-mode="realign"] .revathon-about__rig-torso {
+  transform: translateY(3%);
+  filter: brightness(0.58) saturate(0.65);
 }
 
-.revathon-about__schematic[data-mode="realign"] .cad-half--top {
-  transform: translateX(-6px);
+.revathon-about__rig[data-mode="realign"] .revathon-about__rig-axis {
+  opacity: 0.9;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(13, 86, 164, 0.65) 50%,
+    transparent
+  );
 }
 
-.revathon-about__schematic[data-mode="realign"] .cad-half--bot {
-  transform: translateX(6px);
+.revathon-about__rig[data-mode="realign"] .revathon-about__rig-eyes {
+  opacity: 0.72;
 }
 
-.revathon-about__schematic[data-mode="realign"] .cad-ring {
-  stroke: rgba(13, 86, 164, 0.72);
+/* 03 REBUILD: Head snaps locked onto torso, armor & eyes ignite */
+.revathon-about__rig[data-mode="lock"] .revathon-about__rig-glow {
+  background: radial-gradient(circle, rgba(83, 164, 13, 0.28), rgba(191, 41, 69, 0.16) 45%, transparent 74%);
+  transform: scale(1.06);
 }
 
-/* Mode 3: LOCK (Rebuild — brackets and core snap tight inward) */
-.revathon-about__schematic[data-mode="lock"] .cad-q--tl {
-  transform: translate(4px, 4px);
+.revathon-about__rig[data-mode="lock"] .revathon-about__rig-head {
+  transform: translateY(0) rotate(0deg);
 }
 
-.revathon-about__schematic[data-mode="lock"] .cad-q--tr {
-  transform: translate(-4px, 4px);
+.revathon-about__rig[data-mode="lock"] .revathon-about__rig-head > img:first-child {
+  filter: brightness(1) saturate(1.05);
 }
 
-.revathon-about__schematic[data-mode="lock"] .cad-q--br {
-  transform: translate(-4px, -4px);
+.revathon-about__rig[data-mode="lock"] .revathon-about__rig-torso {
+  transform: translateY(0);
+  filter: brightness(0.92) saturate(1.05);
 }
 
-.revathon-about__schematic[data-mode="lock"] .cad-q--bl {
-  transform: translate(4px, -4px);
-}
-
-.revathon-about__schematic[data-mode="lock"] .cad-ring {
-  stroke: rgba(83, 164, 13, 0.78);
+.revathon-about__rig[data-mode="lock"] .revathon-about__rig-eyes {
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(214, 247, 0, 0.85));
 }
 
 /* ==========================================================================
-   Methodology Layout (Mobile Compact Inline Flow -> Desktop Sticky CAD Rail)
+   Methodology Layout (Mobile Inline Flow -> Desktop Sticky Samurai Rig)
    ========================================================================== */
 
 .revathon-about__cycle {
@@ -433,7 +668,6 @@
   color: var(--ab-crimson);
 }
 
-/* Desktop-only sticky CAD viewport */
 .revathon-about__cad-stage {
   display: none;
 }
@@ -452,8 +686,8 @@
 
   .revathon-about__cad-stage {
     display: grid;
-    gap: 0.65rem;
-    padding: 1.25rem 1.1rem 0.95rem;
+    gap: 0.55rem;
+    padding: 0.9rem 1rem 0.9rem;
     border: 1px solid rgba(255, 255, 255, 0.08);
     background: linear-gradient(155deg, #110f14 0%, #08070a 75%);
   }
@@ -477,7 +711,7 @@
 }
 
 /* ==========================================================================
-   Scroll-Driven Compact Stage Cards + Trace Spine
+   Scroll-Driven Stage Cards + Trace Spine
    ========================================================================== */
 
 .revathon-about__stages {
@@ -667,9 +901,9 @@
 
 .revathon-about__stage-mini-cad {
   flex: none;
-  padding: 0.2rem;
+  padding: 0.18rem;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(7, 7, 9, 0.8);
+  background: rgba(7, 7, 9, 0.85);
 }
 
 @media (min-width: 52rem) {
@@ -711,16 +945,10 @@
   color: var(--ab-crimson);
 }
 
-/* On mobile, morph the mini CAD schematic when its stage becomes active on scroll */
-.revathon-about__stage-wrap:not([data-state="active"]) .revathon-about__stage-mini-cad .cad-q,
-.revathon-about__stage-wrap:not([data-state="active"]) .revathon-about__stage-mini-cad .cad-half,
-.revathon-about__stage-wrap:not([data-state="active"]) .revathon-about__stage-mini-cad .cad-shell {
+.revathon-about__stage-wrap:not([data-state="active"]) .revathon-about__stage-mini-cad .revathon-about__rig-head,
+.revathon-about__stage-wrap:not([data-state="active"]) .revathon-about__stage-mini-cad .revathon-about__rig-torso {
   transform: none;
 }
-
-/* ==========================================================================
-   Native CSS Scroll-Driven Reveals + Fallback
-   ========================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
@@ -794,9 +1022,10 @@
     transform: scaleY(var(--ab-progress, 1)) !important;
   }
 
-  .revathon-about__schematic .cad-shell,
-  .revathon-about__schematic .cad-q,
-  .revathon-about__schematic .cad-half {
+  .revathon-about__rig-head,
+  .revathon-about__rig-torso,
+  .revathon-about__rig-eyes,
+  .revathon-about__rig-glow {
     transition: none;
   }
 }
@@ -806,7 +1035,8 @@
   .revathon-about__stage,
   .revathon-about__domain,
   .revathon-about__cad-stage,
-  .revathon-about__stage-mini-cad {
+  .revathon-about__stage-mini-cad,
+  .revathon-about__motion-toggle {
     border: 1px solid CanvasText;
     clip-path: none;
     background: Canvas;

@@ -14,7 +14,6 @@ function App() {
     <>
       <Navbar />
       <div id="home" className="rev-content">
-        {/* Hero section mounts above Countdown */}
         <Countdown />
         <About />
         <div id="register">
