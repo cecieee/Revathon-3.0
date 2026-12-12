@@ -18,7 +18,8 @@
   position: relative;
   isolation: isolate;
   overflow-x: clip;
-  padding: clamp(1.75rem, 5vw, 4.5rem) clamp(0.875rem, 4vw, 3.5rem);
+  padding-block: clamp(1.75rem, 5vw, 4.5rem) clamp(1.25rem, 3vw, 2.5rem);
+  padding-inline: clamp(0.875rem, 4vw, 3.5rem);
   color: var(--cd-ink);
   background:
     linear-gradient(#070708, transparent 18%, transparent 82%, #070708),
