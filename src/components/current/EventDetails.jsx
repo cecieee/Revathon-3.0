@@ -12,7 +12,6 @@ import {
   ExternalLink,
   ChevronDown,
   MapPin,
-  ChevronLeft,
   ChevronRight,
 } from "lucide-react";
 
@@ -1124,7 +1123,6 @@ export default function EventDetails() {
 
   useEffect(() => {
     if (!scheduleExpanded) {
-      setActiveScrollIdx(-1);
       return;
     }
 
@@ -1193,7 +1191,7 @@ export default function EventDetails() {
   };
 
   const handleDayKeyDown = (event, index) => {
-    let nextIndex = index;
+    let nextIndex;
 
     if (event.key === "ArrowRight") {
       nextIndex = (index + 1) % SCHEDULE.length;

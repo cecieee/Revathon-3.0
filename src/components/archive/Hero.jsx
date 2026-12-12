@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 
 // The generated dojo asset image reference
 const DOJO_ASSET_URL = "f272ef-4-v3.jpg";
