@@ -1,0 +1,607 @@
+@font-face {
+  font-family: "Revathon Mechsuit";
+  src: url("../../assets/revathon3/tickets/Mechsuit.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.revathon-about {
+  --ab-diag-red: #a40d0d;
+  --ab-diag-blue: #0d56a4;
+  --ab-diag-green: #53a40d;
+  --ab-diag-yellow: #d6f700;
+  --ab-crimson: #bf2945;
+  --ab-ink: #f8f6f5;
+  --ab-body: #d3cfd2;
+  --ab-muted: #a69ea3;
+  --ab-edge: #2b2730;
+  --ab-surface: #0b0a0d;
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding: clamp(2.5rem, 6vw, 5.25rem) clamp(0.95rem, 4.5vw, 3.5rem);
+  color: var(--ab-ink);
+  background:
+    linear-gradient(#070708, transparent 16%, transparent 84%, #070708),
+    radial-gradient(ellipse at 50% 42%, #19090e 0%, #0b0709 42%, #070708 75%);
+  text-align: left;
+}
+
+.revathon-about::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+  opacity: 0.14;
+  pointer-events: none;
+  content: "";
+}
+
+.revathon-about__slash {
+  max-inline-size: 74rem;
+  block-size: 1px;
+  margin-inline: auto;
+  margin-block-end: clamp(2rem, 4.5vw, 3.5rem);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(156, 41, 65, 0.72) 48%,
+    rgba(66, 24, 35, 0.5) 76%,
+    transparent
+  );
+}
+
+.revathon-about__inner {
+  container-type: inline-size;
+  display: grid;
+  gap: clamp(2.25rem, 5vw, 4rem);
+  max-inline-size: 66rem;
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Top Editorial Split + Reserved Media Frame
+   ========================================================================== */
+
+.revathon-about__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 2.75rem);
+  align-items: center;
+}
+
+@media (min-width: 52rem) {
+  .revathon-about__intro {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+}
+
+@supports (container-type: inline-size) {
+  @container (min-width: 48rem) {
+    .revathon-about__intro {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(2rem, 4cqi, 3.5rem);
+    }
+  }
+}
+
+.revathon-about__copy {
+  display: grid;
+  gap: clamp(0.85rem, 2vw, 1.25rem);
+  min-inline-size: 0;
+}
+
+.revathon-about__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  color: var(--ab-muted);
+  font-family: var(--font-mono);
+  font-size: clamp(0.6875rem, 0.62rem + 0.25vw, 0.8125rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.revathon-about__dot {
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: var(--ab-crimson);
+}
+
+.revathon-about__heading {
+  margin: 0;
+  color: var(--ab-ink);
+  font: 400 clamp(1.15rem, 0.9rem + 2.05vw, 2.35rem) / 1.3 "Revathon Mechsuit", system-ui, sans-serif;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+.revathon-about__heading span {
+  color: var(--ab-crimson);
+  white-space: nowrap;
+}
+
+.revathon-about__summary {
+  margin: 0;
+  max-inline-size: 56ch;
+  color: var(--ab-body);
+  font-family: var(--font-ui);
+  font-size: clamp(0.95rem, 0.9rem + 0.28vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.68;
+}
+
+.revathon-about__domains {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.45rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.revathon-about__domain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.62rem;
+  border: 1px solid var(--ab-edge);
+  background: #0b0a0e;
+  color: var(--ab-ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.revathon-about__domain-led {
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: var(--ab-diag-red);
+}
+
+.revathon-about__domain[data-accent="red"] .revathon-about__domain-led {
+  background: var(--ab-diag-red);
+}
+
+.revathon-about__domain[data-accent="blue"] .revathon-about__domain-led {
+  background: var(--ab-diag-blue);
+}
+
+.revathon-about__domain[data-accent="green"] .revathon-about__domain-led {
+  background: var(--ab-diag-green);
+}
+
+.revathon-about__domain[data-accent="yellow"] .revathon-about__domain-led {
+  background: var(--ab-diag-yellow);
+}
+
+/* Reserved Media Frame */
+.revathon-about__media {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.revathon-about__media-frame {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 4 / 3;
+  inline-size: 100%;
+  padding: 1px;
+  box-sizing: border-box;
+  background: var(--ab-edge);
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+.revathon-about__media-frame > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  clip-path: inherit;
+}
+
+.revathon-about__placeholder {
+  position: relative;
+  display: grid;
+  inline-size: 100%;
+  block-size: 100%;
+  background: linear-gradient(155deg, #121015 0%, #09080b 70%);
+  clip-path: inherit;
+}
+
+.revathon-about__blueprint {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.revathon-about__placeholder-meta {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(8, 7, 10, 0.84);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.revathon-about__placeholder-tag {
+  color: var(--ab-ink);
+}
+
+.revathon-about__placeholder-spec {
+  color: var(--ab-muted);
+}
+
+.revathon-about__media-caption {
+  color: var(--ab-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+/* ==========================================================================
+   Interactive 3-Phase Methodology (Reverse -> Rethink -> Rebuild)
+   ========================================================================== */
+
+.revathon-about__methodology {
+  display: grid;
+  gap: 1.1rem;
+  min-inline-size: 0;
+}
+
+.revathon-about__tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-block-end: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.revathon-about__tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.revathon-about__tab {
+  position: relative;
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem clamp(0.65rem, 2.5vw, 1.5rem);
+  border: 0;
+  background: transparent;
+  color: var(--ab-muted);
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 0.66rem + 0.35vw, 0.92rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms ease-out;
+}
+
+.revathon-about__tab:hover {
+  color: var(--ab-ink);
+}
+
+.revathon-about__tab:focus-visible {
+  outline: 2px solid #f4f4f5;
+  outline-offset: -3px;
+}
+
+.revathon-about__tab-code {
+  color: rgba(244, 244, 245, 0.34);
+  font-size: 0.72em;
+}
+
+/* Selection indicator relies on shape (2px underline border), never color alone */
+.revathon-about__tab[aria-selected="true"] {
+  color: var(--ab-ink);
+}
+
+.revathon-about__tab[aria-selected="true"] .revathon-about__tab-code {
+  color: var(--ab-crimson);
+}
+
+.revathon-about__tab[aria-selected="true"]::after {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  border-block-end: 2px solid var(--ab-crimson);
+  content: "";
+}
+
+/* All panels share one grid cell so inactive panels add zero gap */
+.revathon-about__panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.revathon-about__tabpanel {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+}
+
+.revathon-about__tabpanel:focus-visible {
+  outline: 2px solid #f4f4f5;
+  outline-offset: 4px;
+}
+
+/* Padding/border/surface live strictly on .revathon-about__stage inside the tabpanel */
+.revathon-about__stage {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  padding: clamp(1.25rem, 3.5vw, 2.25rem);
+  background: var(--ab-edge);
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+}
+
+.revathon-about__stage::before {
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  background: linear-gradient(155deg, #121015 0%, #09080b 70%);
+  clip-path: inherit;
+  content: "";
+}
+
+@media (min-width: 48rem) {
+  .revathon-about__stage {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    align-items: center;
+  }
+}
+
+@supports (container-type: inline-size) {
+  @container (min-width: 44rem) {
+    .revathon-about__stage {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      align-items: center;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .revathon-about__tabpanel:not([hidden]) .revathon-about__stage {
+    animation: revathon-stage-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes revathon-stage-enter {
+  from {
+    opacity: 0.45;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.revathon-about__stage-copy {
+  display: grid;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+
+.revathon-about__stage-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--ab-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.revathon-about__stage-led {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--ab-diag-red);
+}
+
+.revathon-about__stage[data-accent="red"] .revathon-about__stage-led {
+  background: var(--ab-diag-red);
+}
+
+.revathon-about__stage[data-accent="blue"] .revathon-about__stage-led {
+  background: var(--ab-diag-blue);
+}
+
+.revathon-about__stage[data-accent="green"] .revathon-about__stage-led {
+  background: var(--ab-diag-green);
+}
+
+.revathon-about__stage-title {
+  margin: 0;
+  color: var(--ab-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 0.95rem + 0.8vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+
+.revathon-about__stage-desc {
+  margin: 0;
+  max-inline-size: 56ch;
+  color: var(--ab-body);
+  font-family: var(--font-ui);
+  font-size: clamp(0.92rem, 0.88rem + 0.2vw, 1.02rem);
+  line-height: 1.62;
+}
+
+.revathon-about__checkpoints {
+  display: grid;
+  gap: 0.48rem;
+  margin: 0.35rem 0 0;
+  padding: 0.85rem 0 0;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.08);
+  list-style: none;
+}
+
+.revathon-about__checkpoints li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  color: var(--ab-body);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.revathon-about__tick {
+  flex: none;
+  inline-size: 6px;
+  block-size: 1px;
+  background: var(--ab-crimson);
+  transform: translateY(-0.22em);
+}
+
+/* Right-side Cycle Schematic Diagram */
+.revathon-about__diagram {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(7, 7, 9, 0.72);
+}
+
+.revathon-about__diagram-label {
+  color: var(--ab-muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.revathon-about__nodes {
+  position: relative;
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.revathon-about__node {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(16, 14, 19, 0.55);
+  color: var(--ab-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.revathon-about__node[data-state="active"] {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(24, 20, 27, 0.9);
+  color: var(--ab-ink);
+}
+
+.revathon-about__node-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: rgba(244, 244, 245, 0.22);
+}
+
+.revathon-about__node[data-state="active"][data-accent="red"] .revathon-about__node-dot {
+  background: var(--ab-diag-red);
+  box-shadow: 0 0 8px var(--ab-diag-red);
+}
+
+.revathon-about__node[data-state="active"][data-accent="blue"] .revathon-about__node-dot {
+  background: var(--ab-diag-blue);
+  box-shadow: 0 0 8px var(--ab-diag-blue);
+}
+
+.revathon-about__node[data-state="active"][data-accent="green"] .revathon-about__node-dot {
+  background: var(--ab-diag-green);
+  box-shadow: 0 0 8px var(--ab-diag-green);
+}
+
+.revathon-about__node[data-state="passed"] .revathon-about__node-dot {
+  background: rgba(244, 244, 245, 0.55);
+}
+
+.revathon-about__node-code {
+  color: rgba(244, 244, 245, 0.35);
+}
+
+.revathon-about__node[data-state="active"] .revathon-about__node-code {
+  color: var(--ab-crimson);
+}
+
+@media (forced-colors: active) {
+  .revathon-about__media-frame,
+  .revathon-about__stage,
+  .revathon-about__domain,
+  .revathon-about__diagram,
+  .revathon-about__node {
+    border: 1px solid CanvasText;
+    clip-path: none;
+    background: Canvas;
+  }
+
+  .revathon-about__stage::before {
+    display: none;
+  }
+}
