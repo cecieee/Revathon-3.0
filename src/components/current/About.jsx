@@ -14,7 +14,6 @@ const PARALLAX_SPRING = { stiffness: 150, damping: 20, mass: 0.65 }
 
 function MascotViewport({ media }) {
   const reduce = useReducedMotion()
-  const [isPaused, setIsPaused] = useState(false)
 
   const tiltX = useSpring(0, TILT_SPRING)
   const tiltY = useSpring(0, TILT_SPRING)
@@ -54,10 +53,8 @@ function MascotViewport({ media }) {
     fgY.set(0)
   }
 
-  const motionState = reduce || isPaused ? 'paused' : 'running'
-
   return (
-    <figure className="revathon-about__media" data-motion={motionState}>
+    <figure className="revathon-about__media">
       <div
         className="revathon-about__media-stage"
         onPointerEnter={handlePointerMove}
@@ -105,19 +102,7 @@ function MascotViewport({ media }) {
 
       <figcaption className="revathon-about__media-hud">
         <span className="revathon-about__media-tag">{media.tag}</span>
-        <div className="revathon-about__media-controls">
-          <span className="revathon-about__media-spec">{media.spec}</span>
-          {!reduce && (
-            <button
-              type="button"
-              className="revathon-about__motion-toggle"
-              aria-label={isPaused ? 'Play ambient animation' : 'Pause ambient animation'}
-              onClick={() => setIsPaused((prev) => !prev)}
-            >
-              {isPaused ? 'Play' : 'Pause'}
-            </button>
-          )}
-        </div>
+        <span className="revathon-about__media-spec">{media.spec}</span>
       </figcaption>
     </figure>
   )
@@ -166,33 +151,72 @@ export default function About({
   media = revathon3About.media,
   phases = revathon3About.phases,
 }) {
+  const cycleRef = useRef(null)
+  const railRef = useRef(null)
   const stagesRef = useRef(null)
   const stageRefs = useRef([])
   const [activeIndex, setActiveIndex] = useState(0)
 
   useEffect(() => {
     const stageEls = stageRefs.current.filter(Boolean)
-    if (!stageEls.length || !window.IntersectionObserver) return
+    if (!stageEls.length) return
 
-    const activeObserver = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+    let rafId = 0
 
-        if (visible.length > 0) {
-          const idx = Number(visible[0].target.dataset.phaseIndex)
-          if (!Number.isNaN(idx)) setActiveIndex(idx)
+    const syncActiveStage = () => {
+      rafId = 0
+      const vh = window.innerHeight
+      const isDesktop = window.matchMedia('(min-width: 52rem)').matches
+
+      let focalY = vh * 0.42
+      if (!isDesktop && railRef.current) {
+        const railRect = railRef.current.getBoundingClientRect()
+        const safeTop = Math.max(0, railRect.bottom)
+        focalY = safeTop + Math.max(40, (vh - safeTop) * 0.34)
+      }
+
+      let bestIndex = 0
+      let bestDistance = Number.POSITIVE_INFINITY
+
+      stageEls.forEach((el, idx) => {
+        const rect = el.getBoundingClientRect()
+        const center = rect.top + rect.height / 2
+        const distance =
+          focalY >= rect.top && focalY <= rect.bottom
+            ? 0
+            : Math.abs(center - focalY)
+
+        if (distance < bestDistance) {
+          bestDistance = distance
+          bestIndex = idx
         }
-      },
-      {
-        rootMargin: '-28% 0px -42% 0px',
-        threshold: [0.15, 0.45, 0.75],
-      },
-    )
+      })
 
-    stageEls.forEach((el) => activeObserver.observe(el))
+      setActiveIndex((prev) => (prev === bestIndex ? prev : bestIndex))
 
+      // Keep vertical trace spine synced cleanly from node 01 to node 03.
+      if (stagesRef.current && stageEls.length > 1) {
+        const firstRect = stageEls[0].getBoundingClientRect()
+        const lastRect = stageEls[stageEls.length - 1].getBoundingClientRect()
+        const startY = firstRect.top + 24
+        const endY = lastRect.top + 24
+        const span = Math.max(1, endY - startY)
+        const ratio = Math.min(1, Math.max(0.06, (focalY - startY) / span))
+        stagesRef.current.style.setProperty('--ab-spine', ratio.toFixed(3))
+      }
+    }
+
+    const requestSync = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(syncActiveStage)
+      }
+    }
+
+    syncActiveStage()
+    window.addEventListener('scroll', requestSync, { passive: true })
+    window.addEventListener('resize', requestSync, { passive: true })
+
+    // Desktop-only entry reveal fallback when native view-timeline is unavailable.
     let fallbackObserver
     const supportsScrollDriven =
       typeof CSS !== 'undefined' &&
@@ -216,7 +240,9 @@ export default function About({
     }
 
     return () => {
-      activeObserver.disconnect()
+      if (rafId) window.cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', requestSync)
+      window.removeEventListener('resize', requestSync)
       fallbackObserver?.disconnect()
     }
   }, [phases.length])
@@ -265,10 +291,11 @@ export default function About({
         </div>
 
         <div
+          ref={cycleRef}
           className="revathon-about__cycle"
           style={{ '--ab-progress': progressRatio }}
         >
-          <aside className="revathon-about__rail" aria-label="Methodology cycle">
+          <aside ref={railRef} className="revathon-about__rail" aria-label="Methodology cycle">
             <div className="revathon-about__rail-head">
               <span className="revathon-about__rail-kicker">Core Cycle</span>
               <h3 className="revathon-about__rail-title">
