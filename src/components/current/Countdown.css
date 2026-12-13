@@ -12,18 +12,16 @@
   --cd-diag-green: #53a40d;
   --cd-diag-yellow: #d6f700;
   --cd-crimson: #bf2945;
-  --cd-ink: #f8f6f5;
-  --cd-muted: #c1b8bb;
+  --cd-ink: #ffffff;
+  --cd-muted: #cec5c8;
 
   position: relative;
   isolation: isolate;
   overflow-x: clip;
-  padding-block: clamp(1.75rem, 5vw, 4.5rem) clamp(1.25rem, 3vw, 2.5rem);
+  padding-block: clamp(2.25rem, 5.5vw, 5rem) clamp(2rem, 4.5vw, 3.75rem);
   padding-inline: clamp(0.875rem, 4vw, 3.5rem);
   color: var(--cd-ink);
-  background:
-    linear-gradient(#070708, transparent 18%, transparent 82%, #070708),
-    radial-gradient(ellipse at 50% 46%, #1d0a0f 0%, #0e0709 40%, #070708 74%);
+  background: #070708;
   text-align: center;
 }
 
@@ -38,37 +36,37 @@
 }
 
 .revathon-countdown__inner {
-  max-inline-size: 62rem;
+  max-inline-size: 64rem;
   margin-inline: auto;
 }
 
 .revathon-countdown__header {
   display: grid;
   justify-items: center;
-  gap: clamp(0.4rem, 1.2vw, 0.6rem);
-  margin-block-end: clamp(1.25rem, 3.2vw, 2.35rem);
+  gap: clamp(0.45rem, 1.2vw, 0.7rem);
+  margin-block-end: clamp(1.5rem, 3.6vw, 2.75rem);
 }
 
 .revathon-countdown__eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   margin: 0;
   color: var(--cd-muted);
   font-family: var(--font-mono);
-  font-size: clamp(0.625rem, 0.54rem + 0.35vw, 0.8125rem);
+  font-size: clamp(0.6875rem, 0.58rem + 0.35vw, 0.85rem);
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   line-height: 1.3;
   text-transform: uppercase;
 }
 
 .revathon-countdown__pulse {
-  inline-size: 5px;
-  block-size: 5px;
+  inline-size: 6px;
+  block-size: 6px;
   border-radius: 50%;
   background: var(--cd-crimson);
-  box-shadow: 0 0 8px rgba(191, 41, 69, 0.7);
+  box-shadow: 0 0 10px rgba(191, 41, 69, 0.85);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -83,15 +81,15 @@
     opacity: 1;
   }
   50% {
-    opacity: 0.32;
+    opacity: 0.35;
   }
 }
 
 .revathon-countdown__heading {
   margin: 0;
   color: inherit;
-  font: 400 clamp(0.95rem, 4.7vw, 2.35rem) / 1.15 "Revathon Mechsuit", system-ui, sans-serif;
-  letter-spacing: 0.015em;
+  font: 400 clamp(1.15rem, 4.9vw, 2.85rem) / 1.15 "Revathon Mechsuit", system-ui, sans-serif;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -104,8 +102,8 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.55rem;
-  max-inline-size: 22.5rem;
+  gap: 0.7rem;
+  max-inline-size: 24rem;
   margin-inline: auto;
 }
 
@@ -121,22 +119,22 @@
       minmax(0, 1fr) auto
       minmax(0, 1fr);
     align-items: center;
-    gap: clamp(0.45rem, 1.4vw, 1rem);
+    gap: clamp(0.5rem, 1.5vw, 1.15rem);
     max-inline-size: none;
   }
 
   .revathon-countdown__sep {
     display: grid;
-    gap: 0.55rem;
+    gap: 0.6rem;
     place-items: center;
     padding-inline: clamp(0.05rem, 0.4vw, 0.3rem);
   }
 
   .revathon-countdown__sep span {
-    inline-size: 4px;
-    block-size: 4px;
+    inline-size: 5px;
+    block-size: 5px;
     border-radius: 1px;
-    background: rgba(191, 41, 69, 0.75);
+    background: rgba(191, 41, 69, 0.85);
   }
 }
 
@@ -162,19 +160,19 @@
 }
 
 .revathon-countdown__frame {
-  --cd-edge: #2c2429;
-  --cd-surface: #0b0a0d;
+  --cd-edge: #40343c;
+  --cd-surface: #131015;
   --cd-led: var(--cd-diag-red);
 
   position: relative;
   isolation: isolate;
   display: grid;
   place-items: center;
-  gap: clamp(0.28rem, 2.5cqi, 0.6rem);
+  gap: clamp(0.35rem, 2.8cqi, 0.7rem);
   padding:
-    clamp(0.95rem, 9.5cqi, 1.85rem)
-    clamp(0.5rem, 4.5cqi, 1.2rem)
-    clamp(0.8rem, 7.5cqi, 1.45rem);
+    clamp(1.15rem, 10.5cqi, 2.15rem)
+    clamp(0.55rem, 4.5cqi, 1.25rem)
+    clamp(0.95rem, 8.2cqi, 1.65rem);
   background: var(--cd-edge);
   clip-path: polygon(
     10px 0,
@@ -186,6 +184,7 @@
   );
   transform-style: preserve-3d;
   will-change: transform;
+  transition: background-color 180ms ease-out;
 }
 
 .revathon-countdown__unit[data-accent="red"] .revathon-countdown__frame {
@@ -210,8 +209,8 @@
   z-index: 0;
   background: radial-gradient(
     circle farthest-side at var(--cd-gx, 50%) var(--cd-gy, 50%),
-    rgb(255 255 255 / 0.06),
-    transparent 76%
+    rgb(255 255 255 / 0.1),
+    transparent 74%
   );
   clip-path: inherit;
   opacity: var(--cd-sheen, 0);
@@ -224,28 +223,29 @@
   inset: 1px;
   background: var(--cd-surface);
   clip-path: inherit;
+  transition: background-color 180ms ease-out;
   content: "";
 }
 
 .revathon-countdown__led {
   position: absolute;
-  inset-block-start: 10px;
-  inset-inline-start: 13px;
-  inline-size: 4px;
-  block-size: 4px;
+  inset-block-start: 11px;
+  inset-inline-start: 14px;
+  inline-size: 5px;
+  block-size: 5px;
   border-radius: 50%;
   background: var(--cd-led);
-  opacity: 0.72;
+  opacity: 0.88;
   transition: opacity 150ms ease-out, box-shadow 150ms ease-out;
 }
 
 .revathon-countdown__index {
   position: absolute;
-  inset-block-start: 8px;
-  inset-inline-end: 12px;
-  color: rgba(244, 244, 245, 0.28);
+  inset-block-start: 9px;
+  inset-inline-end: 13px;
+  color: rgba(244, 244, 245, 0.42);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.625rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   line-height: 1;
@@ -260,7 +260,7 @@
   min-inline-size: 2.2ch;
   color: var(--cd-ink);
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 29cqi, 4.35rem);
+  font-size: clamp(2.35rem, 30cqi, 4.75rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums lining-nums;
   line-height: 1;
@@ -302,6 +302,10 @@
   .revathon-countdown__unit[data-flickering="true"] .revathon-countdown__value {
     color: var(--cd-ink);
     animation: revathon-telemetry-flicker 110ms steps(2, end) infinite;
+  }
+
+  .revathon-countdown__unit[data-locked="true"] .revathon-countdown__frame {
+    --cd-edge: #75636e;
   }
 
   .revathon-countdown__unit[data-locked="true"] .revathon-countdown__value {
@@ -349,7 +353,7 @@
 .revathon-countdown__label {
   color: var(--cd-muted);
   font-family: var(--font-mono);
-  font-size: clamp(0.625rem, 5.4cqi, 0.875rem);
+  font-size: clamp(0.65rem, 5.5cqi, 0.9rem);
   font-weight: 600;
   letter-spacing: 0.18em;
   line-height: 1.2;
@@ -357,9 +361,18 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .revathon-countdown__unit:hover .revathon-countdown__frame {
+    --cd-edge: #65525d;
+    --cd-surface: #18141b;
+  }
+
   .revathon-countdown__unit:hover .revathon-countdown__led {
     opacity: 1;
     box-shadow: 0 0 8px var(--cd-led);
+  }
+
+  .revathon-countdown__unit:hover .revathon-countdown__label {
+    color: var(--cd-ink);
   }
 }
 
