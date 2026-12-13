@@ -1,0 +1,37 @@
+.r2-partners {
+  display: grid;
+  gap: 4rem;
+  padding: 4rem 8vw;
+  background: #070708;
+  text-align: center;
+}
+
+.r2-partners h2 {
+  margin: 0 0 2rem;
+  font: 400 clamp(1.6rem, 3.2vw, 2.8rem) / 1.2 'Mechsuit', sans-serif;
+  color: #f8f6f5;
+}
+.r2-partners h2 span { color: #ff4d63; }
+
+.r2-logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.r2-logo {
+  display: grid;
+  place-items: center;
+  min-width: 11rem;
+  padding: 1rem 1.5rem;
+  border: 1px solid #ffffff26;
+  border-radius: 8px;
+  transition: border-color .25s;
+}
+.r2-logo img { height: 3rem; max-width: 16rem; object-fit: contain; }
+
+/* hidden 3.0 colours, seen only on hover */
+.r2-logo:nth-child(1):hover { border-color: #0d56a4; }
+.r2-logo:nth-child(2):hover { border-color: #53a40d; }
+.r2-logo:nth-child(3):hover { border-color: #d6f700; }

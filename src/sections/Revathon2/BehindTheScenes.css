@@ -1,0 +1,39 @@
+.r2-bts {
+  padding: 4rem 8vw 6rem;
+  background: #070708;
+  text-align: center;
+}
+
+.r2-bts h2 {
+  margin: 0 0 3rem;
+  font: 400 clamp(1.6rem, 3.6vw, 3.2rem) / 1.2 'Mechsuit', sans-serif;
+  color: #f8f6f5;
+}
+.r2-bts h2 span { color: #ff4d63; }
+
+.r2-bts-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-auto-rows: clamp(150px, 18vw, 320px);
+  gap: 1rem;
+}
+
+.r2-bts-photo {
+  border: 1px solid #ffffff26;
+  border-radius: 8px;
+  background: #15151a center / cover no-repeat;
+  transition: border-color .25s;
+}
+.r2-bts-photo:nth-child(1) { grid-row: span 2; }
+.r2-bts-photo:nth-child(4) { grid-column: span 2; }
+
+/* hidden 3.0 colours, seen only on hover */
+.r2-bts-photo:nth-child(1):hover { border-color: #0d56a4; }
+.r2-bts-photo:nth-child(2):hover { border-color: #53a40d; }
+.r2-bts-photo:nth-child(3):hover { border-color: #d6f700; }
+.r2-bts-photo:nth-child(4):hover { border-color: #a40d0d; }
+
+@media (max-width: 768px) {
+  .r2-bts-grid { grid-template-columns: 1fr 1fr; }
+  .r2-bts-photo:nth-child(1) { grid-row: auto; grid-column: span 2; }
+}

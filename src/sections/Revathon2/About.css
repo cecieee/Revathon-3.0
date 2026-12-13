@@ -1,0 +1,51 @@
+@font-face {
+  font-family: 'Mechsuit';
+  src: url('/fonts/Mechsuit.otf') format('opentype');
+  font-display: swap;
+}
+
+.r2-about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  min-height: 100vh;
+  padding: 5rem 8vw;
+  background: #070708;
+  color: #f8f6f5;
+}
+
+.r2-about h2 {
+  margin: 0 0 2.5rem;
+  font: 400 clamp(1.6rem, 3.2vw, 2.8rem) / 1.15 'Mechsuit', sans-serif;
+}
+.r2-about h2 span { display: block; color: #ff4d63; }
+
+.r2-about p {
+  max-width: 34rem;
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #c9c6c5;
+}
+.r2-about strong { color: #f8f6f5; }
+
+/* hidden 3.0 colours, seen only on hover */
+.r2-about b { color: #f8f6f5; text-transform: uppercase; transition: color .25s; }
+.r2-about b:nth-of-type(1):hover { color: #0d56a4; }
+.r2-about b:nth-of-type(2):hover { color: #53a40d; }
+.r2-about b:nth-of-type(3):hover { color: #d6f700; }
+
+.r2-about-art {
+  justify-self: center;
+  width: 100%;
+  max-width: 28rem;
+  max-height: 80vh;
+  object-fit: contain;
+  opacity: .85;
+}
+
+@media (max-width: 768px) {
+  .r2-about { grid-template-columns: 1fr; min-height: 0; }
+  .r2-about-art { max-width: 18rem; }
+}

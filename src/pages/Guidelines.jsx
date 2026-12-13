@@ -29,6 +29,36 @@ const SHARDS = [
   [91, 36, 76, 330, 85, 66], [79, 52, 40, 20, 50, 85], [87, 68, 62, 150, 30, 60], [76, 84, 34, 270, 60, 72],
 ]
 
+// Mouse: hover or click. Touch and keyboard: tap / Enter, handled by <details> itself.
+let hoverTimer
+
+// opens after the mouse rests for a moment, so passing over does nothing
+function openOnHover(e) {
+  if (e.pointerType !== 'mouse') return
+  const details = e.currentTarget.parentElement
+  clearTimeout(hoverTimer)
+  if (details.open || details.dataset.clicked) return
+  hoverTimer = setTimeout(() => {
+    details.open = true
+    details.dataset.hoverAt = Date.now()
+  }, 120)
+}
+
+// after the pointer leaves, hover can open this topic again
+function resetHover(e) {
+  clearTimeout(hoverTimer)
+  delete e.currentTarget.parentElement.dataset.clicked
+}
+
+// click opens and closes as usual
+function handleClick(e) {
+  const details = e.currentTarget.parentElement
+  clearTimeout(hoverTimer)
+  details.dataset.clicked = 'yes' // so hover does not reopen what was just closed
+  // a click right after hover opened it should not shut it again
+  if (details.open && Date.now() - details.dataset.hoverAt < 400) e.preventDefault()
+}
+
 export default function Guidelines() {
   return (
     <main className="gd" style={{ '--img': `url(${mansion})` }}>
@@ -47,7 +77,7 @@ export default function Guidelines() {
         <div className="gd-glass">
           {sections.map((s, i) => (
             <details key={s.id} id={s.id} name="guidelines" open={i === 0}>
-              <summary>{s.title}</summary>
+              <summary onPointerMove={openOnHover} onPointerLeave={resetHover} onClick={handleClick}>{s.title}</summary>
               <ul>{s.items.map((t) => <li key={t}>{t}</li>)}</ul>
             </details>
           ))}
