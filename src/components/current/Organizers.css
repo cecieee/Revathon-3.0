@@ -22,9 +22,7 @@
   padding-block: clamp(2rem, 5vw, 4.5rem);
   padding-inline: clamp(0.95rem, 4.5vw, 3.5rem);
   color: var(--org-ink);
-  background:
-    linear-gradient(#070708, transparent 18%, transparent 82%, #070708),
-    radial-gradient(ellipse at 50% 45%, #19090e 0%, #0b0709 42%, #070708 75%);
+  background: #070708;
   text-align: center;
 }
 
@@ -186,9 +184,7 @@
   position: absolute;
   z-index: -1;
   inset: 1px;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(191, 41, 69, 0.08), transparent 65%),
-    var(--org-surface);
+  background: var(--org-surface);
   clip-path: inherit;
   content: "";
 }
@@ -249,6 +245,119 @@
 
 .revathon-organizers__logos [data-logo="ieee-sb-cec"] .revathon-organizers__logo-box img {
   max-block-size: 92%;
+}
+
+.revathon-organizers__promo {
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  margin-block-start: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.revathon-organizers__promo-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.25rem;
+  padding: 1rem 1.35rem;
+  border: 1px solid #2c2429;
+  border-radius: 6px;
+  background: #0b0a0d;
+  color: var(--org-ink);
+  text-align: left;
+  text-decoration: none;
+  transition:
+    border-color 180ms ease-out,
+    background-color 180ms ease-out,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revathon-organizers__promo-main {
+  display: grid;
+  gap: 0.28rem;
+  min-inline-size: 0;
+}
+
+.revathon-organizers__promo-kicker {
+  color: var(--org-muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.revathon-organizers__promo-brand {
+  color: #ffffff;
+  font-family: "Revathon Mechsuit", system-ui, sans-serif;
+  font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.revathon-organizers__promo-copy {
+  color: var(--org-muted);
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.revathon-organizers__promo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #3a3036;
+  border-radius: 4px;
+  background: #141216;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.revathon-organizers__promo-arrow {
+  color: var(--org-crimson);
+  transition: transform 180ms ease-out, color 180ms ease-out;
+}
+
+.revathon-organizers__promo-link:hover {
+  border-color: #55474f;
+  background: #110f13;
+  transform: translateY(-2px);
+}
+
+.revathon-organizers__promo-link:hover .revathon-organizers__promo-cta {
+  border-color: var(--org-crimson);
+  background: var(--org-crimson);
+}
+
+.revathon-organizers__promo-link:hover .revathon-organizers__promo-arrow {
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+.revathon-organizers__promo-link:focus-visible {
+  outline: 2px solid var(--org-ink);
+  outline-offset: 4px;
+}
+
+@media (max-width: 34rem) {
+  .revathon-organizers__promo-link {
+    justify-content: center;
+    text-align: center;
+    padding: 1rem 1.1rem;
+  }
+
+  .revathon-organizers__promo-main {
+    justify-items: center;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {

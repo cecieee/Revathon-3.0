@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import { NAV_CTA, NAV_ITEMS } from '../data/navigation'
 import './Navbar.css'
 
-const HIDDEN_ACCENTS = ['#A40D0D', '#0D56A4', '#D6F700', '#53A40D']
+const HIDDEN_ACCENTS = ['#ef233c', '#2b8cff', '#d6f700', '#5cd618']
 
 function isPopoverVisible(element) {
   if (!element) return false
@@ -453,13 +453,16 @@ export default function Navbar({ onNavigate }) {
       if (!targetEl) {
         menu.style.setProperty('--rev-ind-opacity', '0')
         menu.style.removeProperty('--rev-ind-color')
+        menu.style.removeProperty('--rev-ind-glow')
         return
       }
 
       if (hoveredItem?.dataset.accentColor) {
         menu.style.setProperty('--rev-ind-color', hoveredItem.dataset.accentColor)
+        menu.style.setProperty('--rev-ind-glow', hoveredItem.dataset.accentColor)
       } else {
         menu.style.removeProperty('--rev-ind-color')
+        menu.style.removeProperty('--rev-ind-glow')
       }
 
       const menuRect = menu.getBoundingClientRect()
@@ -632,6 +635,7 @@ export default function Navbar({ onNavigate }) {
                       key={item.id}
                       ref={dropdownLiRef}
                       data-accent-color={accentColor}
+                      style={{ '--rev-item-accent': accentColor }}
                       className="rev-item rev-item-nav rev-nav-dropdown"
                     >
                       <button
@@ -689,6 +693,7 @@ export default function Navbar({ onNavigate }) {
                   <li
                     key={item.id}
                     data-accent-color={accentColor}
+                    style={{ '--rev-item-accent': accentColor }}
                     className="rev-item rev-item-nav"
                   >
                     <a

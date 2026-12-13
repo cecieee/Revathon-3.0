@@ -1,7 +1,6 @@
 import ieee from '../assets/revathon3/organizers/ieee.png'
 import ieeeSbCec from '../assets/revathon3/organizers/ieee-sb-cec.png'
 import ras from '../assets/revathon3/organizers/ras.png'
-import arinjo from '../assets/revathon3/organizers/arinjo.svg'
 import zentroniq from '../assets/revathon3/organizers/zentroniq.png'
 
 
@@ -13,16 +12,6 @@ export const organizerLogos = [
 
 export const previewPartnerLogos = [
   {
-    id: 'arinjo',
-    name: 'Arinjo',
-    src: arinjo,
-    width: 360,
-    height: 96,
-    tag: 'PARTNER',
-    accent: 'red',
-    href: 'https://arinjo.in',
-  },
-  {
     id: 'zentroniq',
     name: 'Zentroniq',
     src: zentroniq,
@@ -33,5 +22,13 @@ export const previewPartnerLogos = [
     href: 'https://zentroniq.in',
   },
 ]
+
+export const partnerPromotion = {
+  id: 'arinjo',
+  label: 'Event Discovery',
+  name: 'Arinjo',
+  copy: 'Discover student events across Kerala',
+  href: 'https://arinjo.in',
+}
 
 export const partnerLogos = previewPartnerLogos
