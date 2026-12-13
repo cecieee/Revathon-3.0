@@ -88,12 +88,6 @@ export default function Memories() {
     window.removeEventListener('resize', resize)
   }
 }, [])
-      frame = requestAnimationFrame(draw)
-    }
-
-    frame = requestAnimationFrame(draw)
-    return () => cancelAnimationFrame(frame)
-  }, [])
 
   return (
     <section
