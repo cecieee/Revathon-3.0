@@ -56,7 +56,7 @@
   display: block;
 }
 
-.revathon-about__period {
+.revathon-about__heading > span:last-child {
   color: var(--about-red);
 }
 
@@ -78,12 +78,27 @@
 
 .revathon-about__mansion {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  inset: 0 auto 0 -17.68%;
+  width: 131.58%;
+  max-width: none;
   height: 100%;
-  object-fit: cover;
-  object-position: 56% 76%;
+  object-fit: fill;
   mask-image: linear-gradient(transparent, #000 25%, #000 82%, transparent);
+}
+
+/* Trace the roof against the source image so it passes in front of the letters. */
+.revathon-about__roof {
+  clip-path: polygon(
+    0 75%, 8% 67%, 9% 68%, 13% 62.5%, 14% 64%, 19% 59%, 20% 61%,
+    25% 54.5%, 26% 57%, 33% 58%, 34% 53%, 30% 49%, 29.5% 46.5%,
+    30.5% 48.8%, 34.5% 50%, 35.3% 48%, 34.3% 43.3%, 35.4% 46.2%,
+    38.5% 47.7%, 43.7% 48%, 44.5% 47.1%, 44.8% 44.5%, 55.7% 44.7%,
+    56% 44.3%, 56.6% 47.6%, 61% 48%, 64.3% 46.7%, 66% 43.3%,
+    65.5% 47.3%, 64.5% 50%, 69% 50%, 71.3% 46.4%, 70.5% 50.7%,
+    65.7% 55%, 65.8% 58%, 72.6% 58%, 75.5% 54.5%, 74.6% 59.1%,
+    79.3% 62%, 81.5% 58.8%, 80.8% 63%, 86% 65%, 88% 62.4%,
+    87% 67.4%, 90% 69%, 92.2% 66.5%, 100% 75%, 100% 80%, 0 80%
+  );
 }
 
 .revathon-about__word {
@@ -248,7 +263,7 @@
   .revathon-about__word {
     inset: 0 4% auto auto;
     width: 85%;
-    height: 62%;
+    height: 65%;
   }
 
   .revathon-about__mascot {
@@ -270,6 +285,27 @@
     min-height: 4.65rem;
     padding: .85rem 0 .55rem;
   }
+}
+
+.revathon-about__cycle-control {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.revathon-about__cycle-control button {
+  padding: 10px 2px;
+  border: 0;
+  color: var(--about-paper);
+  background: transparent;
+  font: 500 .82rem var(--font-ui, sans-serif);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+
+.revathon-about__cycle-control button:focus-visible {
+  outline: 2px solid var(--about-red);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

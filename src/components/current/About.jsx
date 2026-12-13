@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import awakeningScene from '../../assets/revathon3/about/awakening-scene.webp'
 import { revathon3About } from '../../data/revathon3About.js'
 import './About.css'
@@ -14,8 +14,43 @@ export default function About({
   media = revathon3About.media,
   phases = revathon3About.phases,
 }) {
-  const [active, setActive] = useState('rebuild')
+  const sceneRef = useRef(null)
+  const [active, setActive] = useState('reverse')
+  const [inView, setInView] = useState(false)
+  const [visible, setVisible] = useState(true)
+  const [reducedMotion, setReducedMotion] = useState(false)
+  const [paused, setPaused] = useState(false)
+  const [focused, setFocused] = useState(false)
   const selected = phases.some((phase) => phase.id === active) ? active : phases[0]?.id
+
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const syncPreference = () => setReducedMotion(preference.matches)
+    const syncVisibility = () => setVisible(!document.hidden)
+    syncPreference()
+    syncVisibility()
+    preference.addEventListener('change', syncPreference)
+    document.addEventListener('visibilitychange', syncVisibility)
+    const observer = new IntersectionObserver(([entry]) => {
+      setInView(entry.isIntersecting)
+    }, { threshold: .25 })
+    if (sceneRef.current) observer.observe(sceneRef.current)
+
+    return () => {
+      observer.disconnect()
+      preference.removeEventListener('change', syncPreference)
+      document.removeEventListener('visibilitychange', syncVisibility)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (phases.length < 2 || !inView || !visible || reducedMotion || paused || focused) return
+    const timer = window.setTimeout(() => {
+      const current = phases.findIndex((phase) => phase.id === selected)
+      setActive(phases[(current + 1) % phases.length].id)
+    }, 2000)
+    return () => window.clearTimeout(timer)
+  }, [phases, selected, inView, visible, reducedMotion, paused, focused])
 
   return (
     <section id={id} className="revathon-about" aria-labelledby={`${id}-heading`}>
@@ -32,7 +67,7 @@ export default function About({
               Take a working system apart, understand it, and rebuild it better.
             </p>
           </div>
-          <div className="revathon-about__scene" aria-hidden="true">
+          <div className="revathon-about__scene" ref={sceneRef} aria-hidden="true">
             <img className="revathon-about__mansion" src={awakeningScene} alt="" loading="lazy" decoding="async" />
             {phases.map((phase) => (
               <svg
@@ -62,6 +97,13 @@ export default function About({
               </svg>
             ))}
             <img
+              className="revathon-about__mansion revathon-about__roof"
+              src={awakeningScene}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <img
               className="revathon-about__mascot"
               src={media.src}
               alt=""
@@ -73,7 +115,16 @@ export default function About({
           </div>
         </div>
 
-        <ol className="revathon-about__phases" aria-label="Event phases">
+        <ol
+          className="revathon-about__phases"
+          aria-label="Event phases"
+          onFocus={(event) => {
+            if (event.target.matches(':focus-visible')) setFocused(true)
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false)
+          }}
+        >
           {phases.map((phase) => (
             <li key={phase.id}>
               <button
@@ -90,6 +141,13 @@ export default function About({
             </li>
           ))}
         </ol>
+        {phases.length > 1 && !reducedMotion && (
+          <div className="revathon-about__cycle-control">
+            <button type="button" onClick={() => setPaused((value) => !value)}>
+              {paused ? 'Resume cycle' : 'Pause cycle'}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   )
