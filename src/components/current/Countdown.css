@@ -239,3 +239,22 @@
   .dojo-clock__plate { border: 1px solid CanvasText; }
   .dojo-clock__turn { display: none; }
 }
+
+/* Compress the sides instead of cropping off the roof tips on phones. */
+@media (width < 45rem) and (forced-colors: none) {
+  .dojo-clock__stage {
+    --board-left: 7%;
+    --board-width: 86%;
+  }
+
+  .dojo-clock__gate { display: none; }
+
+  .dojo-clock__stage::before {
+    position: absolute;
+    inset: 0;
+    border-image: url("../../assets/revathon3/countdown/dojo-shutter.webp")
+      0 15% fill / 0 6% / 0 stretch;
+    pointer-events: none;
+    content: "";
+  }
+}
