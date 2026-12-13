@@ -7,10 +7,7 @@
 }
 
 .revathon-organizers {
-  --organizer-diag-blue: #0D56A4;
-  --organizer-diag-green: #53A40D;
-  --organizer-diag-yellow: #D6F700;
-  --organizer-diag-red: #A40D0D;
+  container-type: inline-size;
   padding: clamp(2rem, 5vw, 4.25rem) clamp(1rem, 4vw, 3rem);
   color: #f4f2f3;
   background:
@@ -58,49 +55,17 @@
 }
 
 .revathon-organizers__logos li {
-  --frame-edge: #50303a;
   position: relative;
-  isolation: isolate;
   display: grid;
   min-inline-size: 0;
   block-size: clamp(3.2rem, 7vw, 5rem);
   box-sizing: border-box;
   place-items: center;
   padding: clamp(0.38rem, 1.2vw, 1rem);
-  background: linear-gradient(135deg, var(--frame-edge), #39363d 42%, var(--frame-edge));
-  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-}
-
-.revathon-organizers__logos li::before {
-  position: absolute;
-  z-index: -1;
-  inset: 1px;
-  background: linear-gradient(135deg, #19151a, #0c0b0e 62%);
-  clip-path: inherit;
-  content: "";
-}
-
-.revathon-organizers__logos li::after {
-  position: absolute;
-  inset: 4px;
-  border-block-start: 1px solid #51414c50;
-  background:
-    linear-gradient(#67616b 0 0) top right / 10px 1px no-repeat,
-    linear-gradient(#67616b 0 0) bottom left / 10px 1px no-repeat,
-    radial-gradient(circle, var(--organizer-diag-red) 1px, transparent 1.5px) 9px 2px / 4px 4px no-repeat;
-  pointer-events: none;
-  content: "";
 }
 
 .revathon-organizers__logos--partners li {
   block-size: clamp(3.75rem, 8vw, 6rem);
-  background: none;
-  clip-path: none;
-}
-
-.revathon-organizers__logos--partners li::before,
-.revathon-organizers__logos--partners li::after {
-  content: none;
 }
 
 .revathon-organizers__logos img {
@@ -119,18 +84,24 @@
   transform: translateY(-10%) scale(1.06);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .revathon-organizers__logos li:hover {
-    --frame-edge: #ac3652;
+@container (max-width: 23rem) {
+  .revathon-organizers__logos--organizers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-inline-size: 19rem;
   }
 
-  .revathon-organizers__logos li:hover::after {
-    background:
-      linear-gradient(var(--organizer-diag-green) 0 0) top right / 12px 1px no-repeat,
-      linear-gradient(var(--organizer-diag-green) 0 0) top right / 1px 6px no-repeat,
-      linear-gradient(var(--organizer-diag-blue) 0 0) bottom left / 12px 1px no-repeat,
-      radial-gradient(circle, var(--organizer-diag-yellow) 1px, transparent 1.5px) right 4px bottom 2px / 4px 4px no-repeat,
-      radial-gradient(circle, var(--organizer-diag-red) 1px, transparent 1.5px) 9px 2px / 4px 4px no-repeat;
+  .revathon-organizers__logos--organizers li {
+    padding-inline: 0.15rem;
+  }
+
+  .revathon-organizers__logos--partners {
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: 16rem;
+  }
+
+  .revathon-organizers__logos--partners li:nth-child(2) {
+    inline-size: 8rem;
+    justify-self: center;
   }
 }
 

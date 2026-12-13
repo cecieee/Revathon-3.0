@@ -397,11 +397,27 @@
   }
 
   .revathon-footer__details {
+    min-inline-size: 0;
     text-align: center;
+  }
+
+  .revathon-footer__email {
+    min-block-size: 44px;
   }
 
   .revathon-footer__socials {
     justify-content: center;
+  }
+
+  .revathon-footer__contacts li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.55em;
+  }
+
+  .revathon-footer__contacts .revathon-footer__contact-name {
+    margin-inline-end: 0;
   }
 }
 

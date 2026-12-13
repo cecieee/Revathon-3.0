@@ -7,6 +7,7 @@
 }
 
 .revathon-tickets {
+  container-type: inline-size;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -32,7 +33,7 @@
 .revathon-tickets .revathon-tickets__heading {
   margin: 0 0 clamp(1.5rem, 4vw, 3rem);
   color: inherit;
-  font: 400 clamp(1.35rem, 7.5vw, 6.5rem)/1.02 "Revathon Mechsuit", "Arial Black", system-ui, sans-serif;
+  font: 400 min(8.35cqi, 6.5rem)/1.02 "Revathon Mechsuit", "Arial Black", system-ui, sans-serif;
   letter-spacing: 0.015em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -75,63 +76,40 @@
   text-transform: uppercase;
 }
 
-@media (max-width: 38rem) {
+@container (max-width: 40rem) {
   .revathon-tickets__tiers {
     grid-template-columns: minmax(0, 1fr);
-    max-inline-size: 17.5rem;
-    gap: 1.75rem;
+    max-inline-size: 18rem;
+    gap: 2rem;
   }
 }
 
-.revathon-tickets__cta {
-  --ticket-cta-edge: #70404b;
-  --ticket-cta-surface: #0b0809;
-  position: relative;
-  isolation: isolate;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.revathon-tickets .revathon-tickets__cta {
   box-sizing: border-box;
-  inline-size: min(100% - 1rem, clamp(15rem, 32vw, 22rem));
-  max-inline-size: calc(100% - 0.75rem);
+  inline-size: min(100%, clamp(15rem, 32vw, 22rem));
   min-block-size: 62px;
   margin-block-start: 1.75rem;
   padding: 0.6rem clamp(0.55rem, 2.6vw, 1.75rem);
-  border: 0;
-  background: transparent;
-  color: #f8f6f5;
+  border: 1px solid #70404b;
   font: 700 clamp(1rem, 2vw, 1.3rem)/1.2 ui-monospace, monospace;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
 }
 
-.revathon-tickets__cta::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border: 1px solid var(--ticket-cta-edge);
-  background:
-    linear-gradient(currentColor 0 0) top 5px right 5px / 4px 4px no-repeat,
-    linear-gradient(currentColor 0 0) bottom 5px left 5px / 4px 4px no-repeat,
-    var(--ticket-cta-surface);
-  transform: skewX(-14deg);
-  content: "";
-}
-
-.revathon-tickets__cta:disabled {
+.revathon-tickets .revathon-tickets__cta:disabled {
   opacity: 1;
 }
 
 @media (hover: hover) {
-  .revathon-tickets__cta:hover {
-    --ticket-cta-edge: #fff;
-    --ticket-cta-surface: #fff;
+  .revathon-tickets .revathon-tickets__cta:hover {
+    border-color: #fff;
+    background: #fff;
     color: #0b0809;
   }
 }
 
-.revathon-tickets__cta:focus-visible {
-  outline: 2px solid #ffc4cf;
+.revathon-tickets .revathon-tickets__cta:focus-visible {
+  outline-color: #ffc4cf;
   outline-offset: 4px;
 }
