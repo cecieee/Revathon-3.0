@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import './Winners.css'
+import first from '../../assets/revathon2/winners/1st.jpeg'
+import second from '../../assets/revathon2/winners/2nd.jpeg'
+import third from '../../assets/revathon2/winners/3rd.jpeg'
 
 // Order is 2nd, 1st, 3rd so that 1st sits in the middle
 const teams = [
-  { place: '2nd', photo: '2nd.jpg', names: ['Member name', 'Member name'] },
-  { place: '1st', photo: '1st.jpg', names: ['Member name', 'Member name'] },
-  { place: '3rd', photo: '3rd.jpg', names: ['Member name', 'Member name'] },
+  { place: '2nd', photo: second, names: ['KS Kashiandh (CEK)', 'Devaj A K (CEK)','Navaneeth P (CEMP)','Anagha I (CEK)'] },
+  { place: '1st', photo: first, names: ['Arun Aravindakshan (SCTCE)', 'Abijah Marshal Thomas (SCTCE)'] },
+  { place: '3rd', photo: third, names: ['Linta Ann Benny (SJCET)', ' Aleena George (SJCET)',' Bijoy Benny (SJCET)'] },
 ]
-
 export default function Winners() {
   const sectionRef = useRef(null)
   const [shown, setShown] = useState(false)
@@ -29,16 +31,6 @@ export default function Winners() {
 
   return (
     <section className={`r2-winners ${shown ? 'shown' : ''}`}>
-      {/* makes the hover border crackle like electricity */}
-      <svg width="0" height="0" aria-hidden="true">
-        <filter id="r2-zap" x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="3" result="noise">
-            <animate attributeName="seed" from="1" to="30" dur="2s" repeatCount="indefinite" />
-          </feTurbulence>
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" />
-        </filter>
-      </svg>
-
       <h2>
         <span>Winners</span> of Rev-a-thon 2.0
       </h2>
@@ -46,11 +38,9 @@ export default function Winners() {
       <div className="r2-podium" ref={sectionRef}>
         {teams.map((t) => (
           <article className={`r2-team r2-team-${t.place}`} key={t.place} tabIndex="0">
-            <div className="r2-team-zap" />
-            <div className="r2-team-nodes" />
             <div className="r2-team-inner">
               <div className="r2-team-photo">
-                <div style={{ backgroundImage: `url(/assets/revathon2/${t.photo})` }} />
+              <div style={{ backgroundImage: `url("${t.photo}")` }} />
                 <span>{t.place}</span>
               </div>
               <ul>

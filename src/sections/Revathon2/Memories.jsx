@@ -2,14 +2,13 @@ import { useEffect, useRef } from 'react'
 import './Memories.css'
 
 // Add or remove photos here, the scroll length adjusts by itself
-const photos = [
-  'memory1.jpg',
-  'memory2.jpg',
-  'memory3.jpg',
-  'memory4.jpg',
-  'memory5.jpg',
-  'memory6.jpg',
-]
+// picks up every image in the gallery folder, in filename order
+const photos = Object.values(
+  import.meta.glob('../../assets/revathon2/gallery/*.{jpg,jpeg,png,webp}', {
+    eager: true,
+    import: 'default',
+  }),
+)
 const STEP = (24 * Math.PI) / 180 // angle between two photos
 
 export default function Memories() {
@@ -72,7 +71,7 @@ export default function Memories() {
               className="r2-ring-card"
               key={photo}
               ref={(el) => (cards.current[i] = el)}
-              style={{ backgroundImage: `url(/assets/revathon2/${photo})` }}
+              style={{ backgroundImage: `url("${photo}")` }}
               role="img"
               aria-label={`Rev-a-thon 2.0 memory ${i + 1}`}
             />
