@@ -6,9 +6,9 @@ import third from '../../assets/revathon2/winners/3rd.jpeg'
 
 // Order is 2nd, 1st, 3rd so that 1st sits in the middle
 const teams = [
-  { place: '2nd', photo: second, names: ['KS Kashiandh (CEK)', 'Devaj A K (CEK)','Navaneeth P (CEMP)','Anagha I (CEK)'] },
-  { place: '1st', photo: first, names: ['Arun Aravindakshan (SCTCE)', 'Abijah Marshal Thomas (SCTCE)'] },
-  { place: '3rd', photo: third, names: ['Linta Ann Benny (SJCET)', ' Aleena George (SJCET)',' Bijoy Benny (SJCET)'] },
+  { place: '2nd', photo: second, names: ['KS Kashiandh ', 'Devaj A K ','Navaneeth P ','Anagha I '] },
+  { place: '1st', photo: first, names: ['Arun Aravindakshan ', 'Abijah Marshal Thomas '] },
+  { place: '3rd', photo: third, names: ['Linta Ann Benny ', ' Aleena George ',' Bijoy Benny '] },
 ]
 export default function Winners() {
   const sectionRef = useRef(null)
