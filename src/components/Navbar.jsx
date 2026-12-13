@@ -2,6 +2,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import { NAV_CTA, NAV_ITEMS } from '../data/navigation'
 import './Navbar.css'
 
+const HIDDEN_ACCENTS = ['#A40D0D', '#0D56A4', '#D6F700', '#53A40D']
+
 function isPopoverVisible(element) {
   if (!element) return false
   try {
@@ -438,8 +440,9 @@ export default function Navbar({ onNavigate }) {
         return
       }
 
+      const hoveredItem = hoveredItemRef.current
       const activeItem =
-        hoveredItemRef.current ||
+        hoveredItem ||
         menu
           .querySelector(
             '.rev-link:is(.target-current, [aria-current="location"], [aria-current="page"])',
@@ -449,7 +452,14 @@ export default function Navbar({ onNavigate }) {
       const targetEl = activeItem?.querySelector(':scope > .rev-link, :scope > .rev-dropdown-trigger')
       if (!targetEl) {
         menu.style.setProperty('--rev-ind-opacity', '0')
+        menu.style.removeProperty('--rev-ind-color')
         return
+      }
+
+      if (hoveredItem?.dataset.accentColor) {
+        menu.style.setProperty('--rev-ind-color', hoveredItem.dataset.accentColor)
+      } else {
+        menu.style.removeProperty('--rev-ind-color')
       }
 
       const menuRect = menu.getBoundingClientRect()
@@ -586,12 +596,12 @@ export default function Navbar({ onNavigate }) {
               popoverTargetAction="toggle"
               aria-controls="rev-site-menu"
               aria-expanded="false"
+              aria-label="Toggle navigation menu"
             >
               <span className="rev-bars" aria-hidden="true">
                 <span />
                 <span />
               </span>
-              <span>Menu</span>
             </button>
 
             <ul ref={menuRef} id="rev-site-menu" className="rev-site-menu">
@@ -613,12 +623,15 @@ export default function Navbar({ onNavigate }) {
                   </svg>
                 </button>
               </li>
-              {NAV_ITEMS.map((item) => {
+              {NAV_ITEMS.map((item, index) => {
+                const accentColor = HIDDEN_ACCENTS[index % HIDDEN_ACCENTS.length]
+
                 if (item.children) {
                   return (
                     <li
                       key={item.id}
                       ref={dropdownLiRef}
+                      data-accent-color={accentColor}
                       className="rev-item rev-item-nav rev-nav-dropdown"
                     >
                       <button
@@ -673,7 +686,11 @@ export default function Navbar({ onNavigate }) {
                 }
 
                 return (
-                  <li key={item.id} className="rev-item rev-item-nav">
+                  <li
+                    key={item.id}
+                    data-accent-color={accentColor}
+                    className="rev-item rev-item-nav"
+                  >
                     <a
                       href={item.href}
                       className="rev-link"

@@ -1,7 +1,7 @@
 import ieee from '../assets/revathon3/organizers/ieee.png'
 import ieeeSbCec from '../assets/revathon3/organizers/ieee-sb-cec.png'
 import ras from '../assets/revathon3/organizers/ras.png'
-import quadratech from '../assets/revathon3/organizers/quadratech.png'
+import arinjo from '../assets/revathon3/organizers/arinjo.svg'
 import zentroniq from '../assets/revathon3/organizers/zentroniq.png'
 
 
@@ -13,14 +13,14 @@ export const organizerLogos = [
 
 export const previewPartnerLogos = [
   {
-    id: 'quadratech',
-    name: 'Quadratech Innovations and Technologies Private Limited',
-    src: quadratech,
-    width: 2363,
-    height: 459,
-    tag: 'TECHNOLOGY PARTNER',
+    id: 'arinjo',
+    name: 'Arinjo',
+    src: arinjo,
+    width: 360,
+    height: 96,
+    tag: 'PARTNER',
     accent: 'red',
-    href: 'https://www.instagram.com/quadratechinnovations?igsh=MWR6NGt4N3g3dnh4cw==',
+    href: 'https://arinjo.in',
   },
   {
     id: 'zentroniq',
@@ -30,6 +30,7 @@ export const previewPartnerLogos = [
     height: 312,
     tag: 'HARDWARE PARTNER',
     accent: 'green',
+    href: 'https://zentroniq.in',
   },
 ]
 

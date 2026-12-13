@@ -130,11 +130,6 @@
   min-inline-size: 0;
 }
 
-.revathon-organizers__logos--partners li[data-logo="quadratech"] {
-  flex: 1.45 1 18rem;
-  max-inline-size: 27rem;
-}
-
 .revathon-organizers__link {
   display: block;
   color: inherit;
@@ -254,10 +249,6 @@
 
 .revathon-organizers__logos [data-logo="ieee-sb-cec"] .revathon-organizers__logo-box img {
   max-block-size: 92%;
-}
-
-.revathon-organizers__logos [data-logo="quadratech"] .revathon-organizers__logo-box img {
-  transform: translateY(-4%);
 }
 
 @media (hover: hover) and (pointer: fine) {
