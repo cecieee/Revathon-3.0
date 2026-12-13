@@ -44,15 +44,20 @@ function Dolly({ photos, edition, onOpen }) {
           const scrollable = Math.max(t.offsetHeight - window.innerHeight, 1)
           const target = clamp(-rect.top / scrollable, 0, 1)
           current = reduce ? target : current + (target - current) * 0.08
-          const camera = current * last * GAP
+          const p = current * last
+const step = Math.floor(p)
+// first 30% and last 30% of each step: hold still. middle 40%: fly to the next
+const m = clamp((p - step - 0.3) / 0.4, 0, 1)
+const camera = (step + m * m * (3 - 2 * m)) * GAP
           const k = window.innerWidth < 600 ? 0.35 : 1 // less sideways drift on phones
 
           items.current.forEach((el, i) => {
             if (!el) return
             const z = camera - i * GAP // > 0 means it is passing the camera
-            const o = clamp(z > 0 ? 1 - z / 420 : 1 + z / (GAP * 2.2), 0, 1)
-            const [x, y] = OFFSETS[i % OFFSETS.length]
-            el.style.transform = `translate(-50%, -50%) translate3d(${x * k}vw, ${y}vh, ${z}px)`
+            const o = clamp(1 - Math.abs(z) / (GAP * 0.8), 0, 1) // neighbours stay hidden
+const [x, y] = OFFSETS[i % OFFSETS.length]
+const d = Math.min(Math.abs(z) / GAP, 1) // 0 = current photo, so it sits dead centre
+el.style.transform = `translate(-50%, -50%) translate3d(${x * k * d}vw, ${y * d}vh, ${z}px)`
             el.style.opacity = o
             el.style.visibility = o <= 0.01 ? 'hidden' : 'visible'
             // only photos near the camera can be clicked

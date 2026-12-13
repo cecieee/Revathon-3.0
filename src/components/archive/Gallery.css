@@ -108,3 +108,11 @@ html:has(.gl) { overflow-x: clip; }
 @media (max-width: 600px) {
   .gl { --space: 1.5rem; --card-h: min(52vw, 62svh); }
 }
+.gl { --card-h: min(33.33vw, 467px, 62svh); }
+.gl-card { width: min(50vw, 700px, 93svh); }
+.gl-track { height: calc(var(--n) * 90svh); } /* bigger = each photo stays longer */
+
+@media (max-width: 600px) {
+  .gl { --card-h: min(58.67vw, 62svh); }
+  .gl-card { width: min(88vw, 93svh); }
+}
