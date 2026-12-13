@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import './Winners.css'
 import first from '../../assets/revathon2/winners/1st.jpeg'
 import second from '../../assets/revathon2/winners/2nd.jpeg'
@@ -12,25 +12,26 @@ const teams = [
 ]
 export default function Winners() {
   const sectionRef = useRef(null)
-  const [shown, setShown] = useState(false)
 
-  // lift the covers once the cards are on screen
+  // lift each cover when its own card is on screen
   useEffect(() => {
     const watcher = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true)
-          watcher.disconnect()
-        }
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('shown')
+            watcher.unobserve(entry.target)
+          }
+        })
       },
       { threshold: 0.4 },
     )
-    watcher.observe(sectionRef.current)
+    Array.from(sectionRef.current.children).forEach((card) => watcher.observe(card))
     return () => watcher.disconnect()
   }, [])
 
   return (
-    <section className={`r2-winners ${shown ? 'shown' : ''}`}>
+    <section className="r2-winners">
       <h2>
         <span>Winners</span> of Rev-a-thon 2.0
       </h2>

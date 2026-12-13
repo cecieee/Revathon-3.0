@@ -112,8 +112,8 @@
 }
 .r2-team-cover small { letter-spacing: .3em; text-transform: uppercase; color: #8d8a89; }
 .shown .r2-team-cover { translate: 0 -101%; }
-.shown .r2-team-2nd .r2-team-cover { transition-delay: .2s; }
-.shown .r2-team-3rd .r2-team-cover { transition-delay: .4s; }
+.r2-team-2nd.shown .r2-team-cover { transition-delay: .2s; }
+.r2-team-3rd.shown .r2-team-cover { transition-delay: .4s; }
 
 .r2-team:hover .r2-team-photo span,
 .r2-team:focus .r2-team-photo span,
@@ -199,4 +199,19 @@
 
 .r2-team li + li {
   margin-top: .5rem;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 768px) {
+  .r2-winners { padding: 4rem 6vw 5rem; }
+  .r2-winners h2 { margin-bottom: 3rem; }
+  .r2-podium {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    max-width: 22rem;
+    margin-inline: auto;
+    padding-inline: 8px; /* room for the HUD frame */
+  }
+  .r2-team-2nd.shown .r2-team-cover,
+  .r2-team-3rd.shown .r2-team-cover { transition-delay: 0s; }
 }

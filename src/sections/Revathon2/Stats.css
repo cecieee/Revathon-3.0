@@ -84,3 +84,11 @@
 @media (max-width: 768px) {
   .r2-stats { grid-template-columns: repeat(2, 1fr); gap: .875rem; }
 }
+
+/* ---------- phones ---------- */
+@media (max-width: 768px) {
+  .r2-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 3rem 6vw 1rem; }
+  .r2-stat { padding: 1.5rem .4rem 1.25rem; }
+  .r2-stat-value { font-size: clamp(1.6rem, 8.5vw, 2.5rem); }
+  .r2-stat .r2-stat-label { font-size: clamp(.6rem, 2.6vw, .8rem); letter-spacing: .04em; }
+}

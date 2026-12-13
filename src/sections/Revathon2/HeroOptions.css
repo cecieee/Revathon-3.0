@@ -34,3 +34,11 @@
 @media (max-width: 768px) {
   .r2-figure { height: 55vh; }
 }
+
+/* ---------- phones ---------- */
+.r2-figure { touch-action: pan-y; }
+
+@media (max-width: 768px) {
+  .r2-figure { height: min(50svh, 120vw); }
+  .r2-eyes { height: 100svh; min-height: 0; padding-block: 2rem; gap: 1.5rem; }
+}

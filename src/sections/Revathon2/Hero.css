@@ -74,3 +74,17 @@
 @media (prefers-reduced-motion: reduce) {
   .r2-bot img { animation: none; transition: none; }
 }
+
+/* ---------- phones ---------- */
+@media (max-width: 768px) {
+  .r2-hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 2rem;
+    min-height: 100svh;
+    padding: 3rem 6vw;
+  }
+  .r2-hero h1 { font-size: clamp(1.8rem, 10vw, 4rem); }
+  .r2-tagline { font-size: clamp(.85rem, 3.8vw, 1.1rem); }
+  .r2-bot { height: min(52svh, 120vw); }
+}

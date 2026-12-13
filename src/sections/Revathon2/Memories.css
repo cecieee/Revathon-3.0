@@ -59,3 +59,10 @@
 }
 .r2-ring-card.lit { border-color: #a40d0d; }
 .r2-ring-card.lit::after { opacity: 1; }
+
+/* ---------- phones ---------- */
+@media (max-width: 768px) {
+  .r2-memories-view { height: 100svh; }
+  .r2-memories h2 { margin-bottom: 2rem; }
+  .r2-ring { --card: min(72vw, 70svh); }
+}
