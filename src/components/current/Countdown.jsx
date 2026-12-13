@@ -2,7 +2,6 @@ import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import {
   motion,
   useMotionTemplate,
-  useMotionValue,
   useReducedMotion,
   useSpring,
 } from 'motion/react'
@@ -17,9 +16,12 @@ const MS_PER_DAY = 24 * MS_PER_HOUR
 const SCRAMBLE_STEP_MS = 38
 const UNIT_KEYS = ['days', 'hours', 'minutes', 'seconds']
 
-const TILT_SPRING = { stiffness: 180, damping: 20, mass: 0.7 }
-const LIFT_SPRING = { stiffness: 220, damping: 24 }
-const MAX_TILT_DEG = 14
+const TILT_SPRING = { stiffness: 185, damping: 20, mass: 0.7 }
+const LIFT_SPRING = { stiffness: 230, damping: 24 }
+const MAX_TILT_DEG = 12
+
+const DIAL_RADIUS = 54
+const DIAL_CIRCUMFERENCE = 2 * Math.PI * DIAL_RADIUS
 
 function computeTimeRemaining(targetTimestamp, now = Date.now()) {
   const diff = Math.max(0, targetTimestamp - now)
@@ -46,11 +48,11 @@ function randomDigitChar() {
   return String(Math.floor(Math.random() * 10))
 }
 
-function UnitCard({
-  code,
+function DialUnit({
+  kanji,
   label,
   valueText,
-  accent,
+  progress,
   isFlickering,
   isLocked,
   onHoverStart,
@@ -60,13 +62,8 @@ function UnitCard({
   const tiltX = useSpring(0, TILT_SPRING)
   const tiltY = useSpring(0, TILT_SPRING)
   const lift = useSpring(1, LIFT_SPRING)
-  const sheen = useSpring(0, LIFT_SPRING)
-  const gx = useMotionValue(50)
-  const gy = useMotionValue(50)
 
   const transform = useMotionTemplate`perspective(900px) scale(${lift}) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`
-  const gxPct = useMotionTemplate`${gx}%`
-  const gyPct = useMotionTemplate`${gy}%`
 
   const updateTiltFromPointer = (event) => {
     if (reduce || event.pointerType !== 'mouse') return
@@ -76,15 +73,12 @@ function UnitCard({
     const y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height))
     tiltX.set((0.5 - y) * MAX_TILT_DEG)
     tiltY.set((x - 0.5) * MAX_TILT_DEG)
-    gx.set(x * 100)
-    gy.set(y * 100)
   }
 
   const handlePointerEnter = (event) => {
     onHoverStart?.(event)
     if (reduce || event.pointerType !== 'mouse') return
-    lift.set(1.025)
-    sheen.set(1)
+    lift.set(1.04)
     updateTiltFromPointer(event)
   }
 
@@ -96,19 +90,19 @@ function UnitCard({
     tiltX.set(0)
     tiltY.set(0)
     lift.set(1)
-    sheen.set(0)
   }
 
+  const clampedProgress = Math.min(1, Math.max(0.03, progress))
+  const dashOffset = DIAL_CIRCUMFERENCE * (1 - clampedProgress)
   const digits = valueText.split('')
 
   return (
     <button
       type="button"
       className="revathon-countdown__unit"
-      data-accent={accent}
       data-flickering={isFlickering ? 'true' : 'false'}
       data-locked={isLocked ? 'true' : 'false'}
-      aria-label={`${label}: ${valueText}. Activate to resync readout`}
+      aria-label={`${label}: ${valueText}`}
       onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
       onPointerLeave={resetTilt}
@@ -116,52 +110,59 @@ function UnitCard({
       onClick={onActivate}
     >
       <motion.span
-        className="revathon-countdown__frame"
-        style={
-          reduce
-            ? undefined
-            : {
-                transform,
-                '--cd-gx': gxPct,
-                '--cd-gy': gyPct,
-                '--cd-sheen': sheen,
-              }
-        }
+        className="revathon-countdown__dial"
+        style={reduce ? undefined : { transform }}
       >
-        <span className="revathon-countdown__glare" aria-hidden="true" />
-        <span className="revathon-countdown__led" aria-hidden="true" />
-        <span className="revathon-countdown__index" aria-hidden="true">
-          {code}
-        </span>
+        <svg
+          className="revathon-countdown__ring"
+          viewBox="0 0 120 120"
+          aria-hidden="true"
+        >
+          <circle
+            className="revathon-countdown__ring-track"
+            cx="60"
+            cy="60"
+            r={DIAL_RADIUS}
+          />
+          <circle
+            className="revathon-countdown__ring-arc"
+            cx="60"
+            cy="60"
+            r={DIAL_RADIUS}
+            strokeDasharray={DIAL_CIRCUMFERENCE}
+            strokeDashoffset={dashOffset}
+          />
+        </svg>
 
-        <span className="revathon-countdown__value" aria-hidden="true">
-          {digits.map((char, index) => (
-            <span
-              key={isFlickering ? `s-${index}` : `d-${index}-${char}`}
-              className={
-                isFlickering
-                  ? 'revathon-countdown__digit is-scrambling'
-                  : 'revathon-countdown__digit'
-              }
-            >
-              {char}
-            </span>
-          ))}
-        </span>
+        <span className="revathon-countdown__dial-inner">
+          <span className="revathon-countdown__kanji" aria-hidden="true">
+            {kanji}
+          </span>
 
-        <span className="revathon-countdown__label">{label}</span>
+          <span className="revathon-countdown__value" aria-hidden="true">
+            {digits.map((char, index) => (
+              <span
+                key={isFlickering ? `s-${index}` : `d-${index}-${char}`}
+                className={
+                  isFlickering
+                    ? 'revathon-countdown__digit is-scrambling'
+                    : 'revathon-countdown__digit'
+                }
+              >
+                {char}
+              </span>
+            ))}
+          </span>
+
+          <span className="revathon-countdown__label">{label}</span>
+        </span>
       </motion.span>
     </button>
   )
 }
 
 function Separator() {
-  return (
-    <div className="revathon-countdown__sep" aria-hidden="true">
-      <span />
-      <span />
-    </div>
-  )
+  return <span className="revathon-countdown__sep" aria-hidden="true" />
 }
 
 export default function Countdown({
@@ -251,7 +252,7 @@ export default function Countdown({
         lockFlashTimerRef.current = window.setTimeout(() => {
           setLockedUnits([false, false, false, false])
           lockFlashTimerRef.current = 0
-        }, 180)
+        }, 200)
       }
 
       if (!anyActive) {
@@ -294,9 +295,9 @@ export default function Countdown({
 
   const triggerCascade = useCallback(
     (fast = false) => {
-      const step = fast ? 65 : 110
-      const firstDigitLockMs = fast ? 180 : 280
-      const fullLockMs = fast ? 340 : 520
+      const step = fast ? 55 : 100
+      const firstDigitLockMs = fast ? 160 : 260
+      const fullLockMs = fast ? 310 : 490
 
       scheduleUnits(
         [0, 1, 2, 3].map((index) => ({
@@ -316,8 +317,8 @@ export default function Countdown({
         {
           index: unitIndex,
           delayMs: 0,
-          firstDigitLockMs: 220,
-          fullLockMs: 420,
+          firstDigitLockMs: 200,
+          fullLockMs: 390,
         },
       ])
     },
@@ -382,10 +383,34 @@ export default function Countdown({
   }, [stopScramble, triggerCascade])
 
   const units = [
-    { id: 'days', code: '01', label: 'Days', value: timeLeft.days, accent: 'red' },
-    { id: 'hours', code: '02', label: 'Hours', value: timeLeft.hours, accent: 'blue' },
-    { id: 'minutes', code: '03', label: 'Minutes', value: timeLeft.minutes, accent: 'green' },
-    { id: 'seconds', code: '04', label: 'Seconds', value: timeLeft.seconds, accent: 'yellow' },
+    {
+      id: 'days',
+      kanji: '日',
+      label: 'Days',
+      value: timeLeft.days,
+      progress: Math.min(1, timeLeft.days / 100),
+    },
+    {
+      id: 'hours',
+      kanji: '時',
+      label: 'Hours',
+      value: timeLeft.hours,
+      progress: timeLeft.hours / 24,
+    },
+    {
+      id: 'minutes',
+      kanji: '分',
+      label: 'Minutes',
+      value: timeLeft.minutes,
+      progress: timeLeft.minutes / 60,
+    },
+    {
+      id: 'seconds',
+      kanji: '秒',
+      label: 'Seconds',
+      value: timeLeft.seconds,
+      progress: timeLeft.seconds / 60,
+    },
   ]
 
   const accessibleTimeText = timeLeft.isComplete
@@ -423,44 +448,45 @@ export default function Countdown({
     >
       <div className="revathon-countdown__inner">
         <header className="revathon-countdown__header">
-          <p className="revathon-countdown__eyebrow">
-            <span className="revathon-countdown__pulse" aria-hidden="true" />
-            <span>{eyebrow}</span>
-          </p>
+          <p className="revathon-countdown__eyebrow">{eyebrow}</p>
           <h2 id={`${id}-heading`} className="revathon-countdown__heading">
             {headingLead} <span>{headingAccent}</span>
           </h2>
         </header>
 
-        <div
-          className="revathon-countdown__clock"
-          role="group"
-          aria-label="Event countdown timer"
-          onPointerEnter={handleClockPointerEnter}
-        >
-          <span className="sr-only">{accessibleTimeText}</span>
+        {timeLeft.isComplete ? (
+          <p className="revathon-countdown__live">{statusLive}</p>
+        ) : (
+          <div
+            className="revathon-countdown__clock"
+            role="group"
+            aria-label="Event countdown timer"
+            onPointerEnter={handleClockPointerEnter}
+          >
+            <span className="sr-only">{accessibleTimeText}</span>
 
-          {units.map((unit, index) => {
-            const isFlickering = Boolean(scramble?.active[index])
-            const displayText = scramble ? scramble.values[index] : padUnit(unit.value)
+            {units.map((unit, index) => {
+              const isFlickering = Boolean(scramble?.active[index])
+              const displayText = scramble ? scramble.values[index] : padUnit(unit.value)
 
-            return (
-              <Fragment key={unit.id}>
-                <UnitCard
-                  code={unit.code}
-                  label={unit.label}
-                  valueText={displayText}
-                  accent={unit.accent}
-                  isFlickering={isFlickering}
-                  isLocked={lockedUnits[index]}
-                  onHoverStart={(e) => handleUnitHover(index, e)}
-                  onActivate={handleUnitActivate}
-                />
-                {index < units.length - 1 && <Separator />}
-              </Fragment>
-            )
-          })}
-        </div>
+              return (
+                <Fragment key={unit.id}>
+                  <DialUnit
+                    kanji={unit.kanji}
+                    label={unit.label}
+                    valueText={displayText}
+                    progress={unit.progress}
+                    isFlickering={isFlickering}
+                    isLocked={lockedUnits[index]}
+                    onHoverStart={(e) => handleUnitHover(index, e)}
+                    onActivate={handleUnitActivate}
+                  />
+                  {index < units.length - 1 && <Separator />}
+                </Fragment>
+              )
+            })}
+          </div>
+        )}
       </div>
     </section>
   )
