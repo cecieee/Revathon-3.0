@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './Gallery.css'
-import './Cta.css'
+import './cta.css'
 
 // Put photos in assets/revathon1/gallery/ and assets/revathon2/gallery/. They appear automatically.
 const files = import.meta.glob('../../assets/revathon{1,2}/gallery/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', {
