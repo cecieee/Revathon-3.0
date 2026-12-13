@@ -1,491 +1,122 @@
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
-import {
-  motion,
-  useMotionTemplate,
-  useReducedMotion,
-  useSpring,
-} from 'motion/react'
+import { useEffect, useState } from 'react'
+import gate from '../../assets/revathon3/countdown/dojo-shutter.webp'
 import { revathon3Countdown } from '../../data/revathon3Countdown.js'
 import './Countdown.css'
 
-const MS_PER_SECOND = 1000
-const MS_PER_MINUTE = 60 * MS_PER_SECOND
-const MS_PER_HOUR = 60 * MS_PER_MINUTE
-const MS_PER_DAY = 24 * MS_PER_HOUR
+const SECOND = 1000
+const DAY = 86400
 
-const SCRAMBLE_STEP_MS = 38
-const UNIT_KEYS = ['days', 'hours', 'minutes', 'seconds']
+// Tall cut-corner numerals echo the event's Coming Soon artwork.
+const glyphs = [
+  'M16 0H72L88 16V234L72 250H16L0 234V16ZM24 23V227H64V23Z',
+  'M0 33L38 0H62V227H88V250H13V227H38V32L0 61Z',
+  'M16 0H72L88 16V95L24 166V227H88V250H0V156L64 85V23H24V65H0V16Z',
+  'M16 0H72L88 16V103L72 120L88 137V234L72 250H16L0 234V182H24V227H64V137H28V113H64V23H24V66H0V16Z',
+  'M0 0H24V140H64V0H88V250H64V164H16L0 148Z',
+  'M0 0H88V23H24V105H72L88 121V234L72 250H16L0 234V180H24V227H64V128H0Z',
+  'M16 0H72L88 16V69L64 93V23H24V108H72L88 124V234L72 250H16L0 234V16ZM24 132V227H64V132Z',
+  'M0 0H88V25L38 250H13L63 23H0Z',
+  'M16 0H72L88 16V105L71 123L88 140V234L72 250H16L0 234V140L17 123L0 105V16ZM24 23V111H64V23ZM24 136V227H64V136Z',
+  'M16 0H72L88 16V234L72 250H16L0 234V183H24V227H64V142H16L0 126V16ZM24 23V118H64V23Z',
+]
 
-const TILT_SPRING = { stiffness: 185, damping: 20, mass: 0.7 }
-const LIFT_SPRING = { stiffness: 230, damping: 24 }
-const MAX_TILT_DEG = 12
+function useCountdown(target) {
+  const [now, setNow] = useState(() => Date.now())
 
-const DIAL_RADIUS = 54
-const DIAL_CIRCUMFERENCE = 2 * Math.PI * DIAL_RADIUS
+  useEffect(() => {
+    if (!Number.isFinite(target)) return undefined
+    let timer
 
-function computeTimeRemaining(targetTimestamp, now = Date.now()) {
-  const diff = Math.max(0, targetTimestamp - now)
-  const days = Math.floor(diff / MS_PER_DAY)
-  const hours = Math.floor((diff % MS_PER_DAY) / MS_PER_HOUR)
-  const minutes = Math.floor((diff % MS_PER_HOUR) / MS_PER_MINUTE)
-  const seconds = Math.floor((diff % MS_PER_MINUTE) / MS_PER_SECOND)
+    function update() {
+      window.clearTimeout(timer)
+      const current = Date.now()
+      setNow(current)
+      const remaining = target - current
+      if (remaining > 0) {
+        timer = window.setTimeout(update, (remaining % SECOND || SECOND) + 10)
+      }
+    }
 
-  return {
-    totalMs: diff,
-    isComplete: diff === 0,
-    days,
-    hours,
-    minutes,
-    seconds,
-  }
+    timer = window.setTimeout(update, 0)
+    document.addEventListener('visibilitychange', update)
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener('visibilitychange', update)
+    }
+  }, [target])
+
+  return Number.isFinite(target) ? Math.max(0, Math.ceil((target - now) / SECOND)) : null
 }
 
-function padUnit(value) {
-  return String(value).padStart(2, '0')
-}
-
-function randomDigitChar() {
-  return String(Math.floor(Math.random() * 10))
-}
-
-function DialUnit({
-  kanji,
-  label,
-  valueText,
-  progress,
-  isFlickering,
-  isLocked,
-  onHoverStart,
-  onActivate,
-}) {
-  const reduce = useReducedMotion()
-  const tiltX = useSpring(0, TILT_SPRING)
-  const tiltY = useSpring(0, TILT_SPRING)
-  const lift = useSpring(1, LIFT_SPRING)
-
-  const transform = useMotionTemplate`perspective(900px) scale(${lift}) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`
-
-  const updateTiltFromPointer = (event) => {
-    if (reduce || event.pointerType !== 'mouse') return
-    const rect = event.currentTarget.getBoundingClientRect()
-    if (!rect.width || !rect.height) return
-    const x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width))
-    const y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height))
-    tiltX.set((0.5 - y) * MAX_TILT_DEG)
-    tiltY.set((x - 0.5) * MAX_TILT_DEG)
-  }
-
-  const handlePointerEnter = (event) => {
-    onHoverStart?.(event)
-    if (reduce || event.pointerType !== 'mouse') return
-    lift.set(1.04)
-    updateTiltFromPointer(event)
-  }
-
-  const handlePointerMove = (event) => {
-    updateTiltFromPointer(event)
-  }
-
-  const resetTilt = () => {
-    tiltX.set(0)
-    tiltY.set(0)
-    lift.set(1)
-  }
-
-  const clampedProgress = Math.min(1, Math.max(0.03, progress))
-  const dashOffset = DIAL_CIRCUMFERENCE * (1 - clampedProgress)
-  const digits = valueText.split('')
-
+function Figures({ value }) {
+  const digits = String(value).padStart(2, '0')
   return (
-    <button
-      type="button"
-      className="revathon-countdown__unit"
-      data-flickering={isFlickering ? 'true' : 'false'}
-      data-locked={isLocked ? 'true' : 'false'}
-      aria-label={`${label}: ${valueText}`}
-      onPointerEnter={handlePointerEnter}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={resetTilt}
-      onPointerCancel={resetTilt}
-      onClick={onActivate}
-    >
-      <motion.span
-        className="revathon-countdown__dial"
-        style={reduce ? undefined : { transform }}
-      >
-        <svg
-          className="revathon-countdown__ring"
-          viewBox="0 0 120 120"
-          aria-hidden="true"
-        >
-          <circle
-            className="revathon-countdown__ring-track"
-            cx="60"
-            cy="60"
-            r={DIAL_RADIUS}
-          />
-          <circle
-            className="revathon-countdown__ring-arc"
-            cx="60"
-            cy="60"
-            r={DIAL_RADIUS}
-            strokeDasharray={DIAL_CIRCUMFERENCE}
-            strokeDashoffset={dashOffset}
-          />
+    <span className="dojo-clock__figures" data-extended={digits.length > 2 || undefined}>
+      {[...digits].map((digit, index) => (
+        <svg key={index} viewBox="0 0 88 250" aria-hidden="true">
+          <path fill="currentColor" fillRule="evenodd" d={glyphs[digit]} />
         </svg>
-
-        <span className="revathon-countdown__dial-inner">
-          <span className="revathon-countdown__kanji" aria-hidden="true">
-            {kanji}
-          </span>
-
-          <span className="revathon-countdown__value" aria-hidden="true">
-            {digits.map((char, index) => (
-              <span
-                key={isFlickering ? `s-${index}` : `d-${index}-${char}`}
-                className={
-                  isFlickering
-                    ? 'revathon-countdown__digit is-scrambling'
-                    : 'revathon-countdown__digit'
-                }
-              >
-                {char}
-              </span>
-            ))}
-          </span>
-
-          <span className="revathon-countdown__label">{label}</span>
-        </span>
-      </motion.span>
-    </button>
+      ))}
+    </span>
   )
 }
 
-function Separator() {
-  return <span className="revathon-countdown__sep" aria-hidden="true" />
+function Flap({ value }) {
+  const [change, setChange] = useState(() => ({ from: value, to: value, revision: 0 }))
+  if (change.to !== value) {
+    setChange({ from: change.to, to: value, revision: change.revision + 1 })
+  }
+
+  return (
+    <div className="dojo-clock__plate" data-value={value} aria-hidden="true">
+      <Figures value={value} />
+      {change.from !== change.to && (
+        <span key={change.revision} className="dojo-clock__turn">
+          <span className="dojo-clock__leaf dojo-clock__leaf--old-bottom"><Figures value={change.from} /></span>
+          <span className="dojo-clock__leaf dojo-clock__leaf--out"><Figures value={change.from} /></span>
+          <span className="dojo-clock__leaf dojo-clock__leaf--in"><Figures value={value} /></span>
+        </span>
+      )}
+    </div>
+  )
 }
 
 export default function Countdown({
   id = 'countdown',
   targetDate = revathon3Countdown.targetDate,
-  eyebrow = revathon3Countdown.eyebrow,
-  headingLead = revathon3Countdown.headingLead,
-  headingAccent = revathon3Countdown.headingAccent,
+  heading = 'Event starts in',
   statusLive = revathon3Countdown.statusLive,
 }) {
-  const parsedTimestamp = Date.parse(targetDate)
-  const targetTimestamp = Number.isNaN(parsedTimestamp) ? 0 : parsedTimestamp
-
-  const sectionRef = useRef(null)
-  const scrambleTimerRef = useRef(0)
-  const lockFlashTimerRef = useRef(0)
-  const hasEnteredRef = useRef(false)
-  const enterDedupUntilRef = useRef(0)
-  const unitSchedulesRef = useRef([null, null, null, null])
-
-  const [timeLeft, setTimeLeft] = useState(() =>
-    computeTimeRemaining(targetTimestamp),
-  )
-  const [scramble, setScramble] = useState(null)
-  const [lockedUnits, setLockedUnits] = useState([false, false, false, false])
-
-  const stopScramble = useCallback(() => {
-    if (scrambleTimerRef.current) {
-      window.clearInterval(scrambleTimerRef.current)
-      scrambleTimerRef.current = 0
-    }
-    if (lockFlashTimerRef.current) {
-      window.clearTimeout(lockFlashTimerRef.current)
-      lockFlashTimerRef.current = 0
-    }
-    unitSchedulesRef.current = [null, null, null, null]
-    setScramble(null)
-    setLockedUnits([false, false, false, false])
-  }, [])
-
-  const startLoopIfNeeded = useCallback(() => {
-    if (scrambleTimerRef.current) return
-
-    const tick = () => {
-      const now = performance.now()
-      const live = computeTimeRemaining(targetTimestamp)
-      const schedules = unitSchedulesRef.current
-
-      const active = [false, false, false, false]
-      const newlyLocked = [false, false, false, false]
-      let anyActive = false
-
-      const values = UNIT_KEYS.map((key, idx) => {
-        const liveStr = padUnit(live[key])
-        const schedule = schedules[idx]
-        if (!schedule) return liveStr
-
-        const elapsed = now - schedule.startedAt
-        if (elapsed >= schedule.fullLockMs) {
-          schedules[idx] = null
-          newlyLocked[idx] = true
-          return liveStr
-        }
-
-        anyActive = true
-        active[idx] = true
-
-        const digitCount = liveStr.length
-        let composed = ''
-        for (let d = 0; d < digitCount; d += 1) {
-          const digitLockAt =
-            digitCount === 1
-              ? schedule.fullLockMs
-              : schedule.firstDigitLockMs +
-                ((schedule.fullLockMs - schedule.firstDigitLockMs) * d) / (digitCount - 1)
-
-          composed += elapsed >= digitLockAt ? liveStr[d] : randomDigitChar()
-        }
-        return composed
-      })
-
-      if (newlyLocked.some(Boolean)) {
-        setLockedUnits((prev) => prev.map((v, i) => v || newlyLocked[i]))
-        if (lockFlashTimerRef.current) {
-          window.clearTimeout(lockFlashTimerRef.current)
-        }
-        lockFlashTimerRef.current = window.setTimeout(() => {
-          setLockedUnits([false, false, false, false])
-          lockFlashTimerRef.current = 0
-        }, 200)
-      }
-
-      if (!anyActive) {
-        window.clearInterval(scrambleTimerRef.current)
-        scrambleTimerRef.current = 0
-        setScramble(null)
-        setTimeLeft(live)
-        return
-      }
-
-      setScramble({ active, values })
-    }
-
-    tick()
-    scrambleTimerRef.current = window.setInterval(tick, SCRAMBLE_STEP_MS)
-  }, [targetTimestamp])
-
-  const scheduleUnits = useCallback(
-    (entries) => {
-      if (
-        typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ) {
-        return
-      }
-
-      const now = performance.now()
-      entries.forEach(({ index, delayMs = 0, firstDigitLockMs, fullLockMs }) => {
-        unitSchedulesRef.current[index] = {
-          startedAt: now + delayMs,
-          firstDigitLockMs,
-          fullLockMs,
-        }
-      })
-
-      startLoopIfNeeded()
-    },
-    [startLoopIfNeeded],
-  )
-
-  const triggerCascade = useCallback(
-    (fast = false) => {
-      const step = fast ? 55 : 100
-      const firstDigitLockMs = fast ? 160 : 260
-      const fullLockMs = fast ? 310 : 490
-
-      scheduleUnits(
-        [0, 1, 2, 3].map((index) => ({
-          index,
-          delayMs: index * step,
-          firstDigitLockMs,
-          fullLockMs,
-        })),
-      )
-    },
-    [scheduleUnits],
-  )
-
-  const triggerUnitFlicker = useCallback(
-    (unitIndex) => {
-      scheduleUnits([
-        {
-          index: unitIndex,
-          delayMs: 0,
-          firstDigitLockMs: 200,
-          fullLockMs: 390,
-        },
-      ])
-    },
-    [scheduleUnits],
-  )
-
-  useEffect(() => {
-    let timeoutId = 0
-
-    const scheduleNextTick = () => {
-      const now = Date.now()
-      const next = computeTimeRemaining(targetTimestamp, now)
-      setTimeLeft(next)
-
-      if (next.isComplete) return
-
-      const delay = MS_PER_SECOND - (now % MS_PER_SECOND) + 16
-      timeoutId = window.setTimeout(scheduleNextTick, delay)
-    }
-
-    const initialDelay = MS_PER_SECOND - (Date.now() % MS_PER_SECOND) + 16
-    timeoutId = window.setTimeout(scheduleNextTick, initialDelay)
-
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'visible') {
-        window.clearTimeout(timeoutId)
-        scheduleNextTick()
-      }
-    }
-
-    document.addEventListener('visibilitychange', handleVisibilityChange)
-
-    return () => {
-      window.clearTimeout(timeoutId)
-      document.removeEventListener('visibilitychange', handleVisibilityChange)
-    }
-  }, [targetTimestamp])
-
-  useEffect(() => {
-    const node = sectionRef.current
-    if (!node || !window.IntersectionObserver) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.28) {
-          if (!hasEnteredRef.current) {
-            hasEnteredRef.current = true
-            triggerCascade(false)
-          }
-        } else if (!entry.isIntersecting) {
-          hasEnteredRef.current = false
-        }
-      },
-      { threshold: [0, 0.28, 0.55] },
-    )
-
-    observer.observe(node)
-    return () => {
-      observer.disconnect()
-      stopScramble()
-    }
-  }, [stopScramble, triggerCascade])
-
-  const units = [
-    {
-      id: 'days',
-      kanji: '日',
-      label: 'Days',
-      value: timeLeft.days,
-      progress: Math.min(1, timeLeft.days / 100),
-    },
-    {
-      id: 'hours',
-      kanji: '時',
-      label: 'Hours',
-      value: timeLeft.hours,
-      progress: timeLeft.hours / 24,
-    },
-    {
-      id: 'minutes',
-      kanji: '分',
-      label: 'Minutes',
-      value: timeLeft.minutes,
-      progress: timeLeft.minutes / 60,
-    },
-    {
-      id: 'seconds',
-      kanji: '秒',
-      label: 'Seconds',
-      value: timeLeft.seconds,
-      progress: timeLeft.seconds / 60,
-    },
-  ]
-
-  const accessibleTimeText = timeLeft.isComplete
-    ? statusLive
-    : `${timeLeft.days} days, ${timeLeft.hours} hours, ${timeLeft.minutes} minutes, ${timeLeft.seconds} seconds remaining`
-
-  const handleClockPointerEnter = useCallback(
-    (event) => {
-      if (event.pointerType !== 'mouse') return
-      enterDedupUntilRef.current = event.timeStamp + 60
-      triggerCascade(true)
-    },
-    [triggerCascade],
-  )
-
-  const handleUnitHover = useCallback(
-    (index, event) => {
-      if (event.pointerType !== 'mouse') return
-      if (event.timeStamp < enterDedupUntilRef.current) return
-      triggerUnitFlicker(index)
-    },
-    [triggerUnitFlicker],
-  )
-
-  const handleUnitActivate = useCallback(() => {
-    triggerCascade(true)
-  }, [triggerCascade])
+  const left = useCountdown(Date.parse(targetDate))
+  const active = left !== null && left > 0
+  const units = active ? [
+    ['Days', Math.floor(left / DAY)],
+    ['Hours', Math.floor(left / 3600) % 24],
+    ['Minutes', Math.floor(left / 60) % 60],
+    ['Seconds', left % 60],
+  ] : []
 
   return (
-    <section
-      ref={sectionRef}
-      id={id}
-      className="revathon-countdown"
-      aria-labelledby={`${id}-heading`}
-    >
-      <div className="revathon-countdown__inner">
-        <header className="revathon-countdown__header">
-          <p className="revathon-countdown__eyebrow">{eyebrow}</p>
-          <h2 id={`${id}-heading`} className="revathon-countdown__heading">
-            {headingLead} <span>{headingAccent}</span>
-          </h2>
-        </header>
-
-        {timeLeft.isComplete ? (
-          <p className="revathon-countdown__live">{statusLive}</p>
+    <section id={id} className="revathon-countdown dojo-clock" aria-labelledby={`${id}-heading`}>
+      <h2 id={`${id}-heading`} className="dojo-clock__heading">{heading}</h2>
+      <div className="dojo-clock__stage">
+        <img className="dojo-clock__gate" src={gate} alt="" decoding="async" />
+        {active ? (
+          <>
+            <span className="sr-only" role="timer" aria-live="off">
+              {units.map(([label, value]) => `${value} ${label.toLowerCase()}`).join(', ')} remaining
+            </span>
+            <div className="dojo-clock__board" aria-hidden="true">
+              {units.map(([label, value]) => <Flap key={label} value={value} />)}
+            </div>
+            <div className="dojo-clock__labels" aria-hidden="true">
+              {units.map(([label]) => <span key={label}>{label}</span>)}
+            </div>
+          </>
         ) : (
-          <div
-            className="revathon-countdown__clock"
-            role="group"
-            aria-label="Event countdown timer"
-            onPointerEnter={handleClockPointerEnter}
-          >
-            <span className="sr-only">{accessibleTimeText}</span>
-
-            {units.map((unit, index) => {
-              const isFlickering = Boolean(scramble?.active[index])
-              const displayText = scramble ? scramble.values[index] : padUnit(unit.value)
-
-              return (
-                <Fragment key={unit.id}>
-                  <DialUnit
-                    kanji={unit.kanji}
-                    label={unit.label}
-                    valueText={displayText}
-                    progress={unit.progress}
-                    isFlickering={isFlickering}
-                    isLocked={lockedUnits[index]}
-                    onHoverStart={(e) => handleUnitHover(index, e)}
-                    onActivate={handleUnitActivate}
-                  />
-                  {index < units.length - 1 && <Separator />}
-                </Fragment>
-              )
-            })}
-          </div>
+          <p className="dojo-clock__board dojo-clock__live" role="status">
+            {left === 0 ? statusLive : 'Event time to be announced'}
+          </p>
         )}
       </div>
     </section>
