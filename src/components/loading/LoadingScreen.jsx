@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import "./LoadingScreen.css";
+import mechsuitUrl from "../../assets/revathon3/tickets/Mechsuit.otf";
 
 function LoadingScreen({ onComplete }) {
   const rootRef = useRef(null);
@@ -21,24 +22,19 @@ function LoadingScreen({ onComplete }) {
       });
 
       timeline
-        // Reveal REV-A-THON title
         .fromTo(
           ".loading-title",
           {
             autoAlpha: 0,
             y: 30,
-            letterSpacing: "0.3em",
           },
           {
             autoAlpha: 1,
             y: 0,
-            letterSpacing: "0.12em",
             duration: 1.2,
             ease: "power3.out",
           }
         )
-
-        // Reveal subtitle
         .fromTo(
           ".loading-subtitle",
           {
@@ -53,15 +49,12 @@ function LoadingScreen({ onComplete }) {
           },
           "-=0.5"
         )
-
-        // Animate progress
         .to(
           counter,
           {
             value: 100,
             duration: 3,
             ease: "power1.inOut",
-
             onUpdate: () => {
               setProgress(Math.round(counter.value));
             },
@@ -75,8 +68,19 @@ function LoadingScreen({ onComplete }) {
 
   return (
     <div ref={rootRef} className="loading-screen">
-      <div className="loading-content">
+      <style>
+        {`
+          @font-face {
+            font-family: "Revathon Mechsuit";
+            src: url("${mechsuitUrl}") format("opentype");
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+          }
+        `}
+      </style>
 
+      <div className="loading-content">
         <h1 className="loading-title">
           REV-A-THON <span>3.0</span>
         </h1>
@@ -86,7 +90,6 @@ function LoadingScreen({ onComplete }) {
         </p>
 
         <div className="loading-progress">
-
           <div className="loading-progress__track">
             <div
               className="loading-progress__fill"
@@ -98,7 +101,6 @@ function LoadingScreen({ onComplete }) {
             <span>INITIALIZING</span>
             <span>{progress}%</span>
           </div>
-
         </div>
       </div>
     </div>
