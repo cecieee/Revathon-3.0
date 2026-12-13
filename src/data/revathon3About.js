@@ -1,7 +1,7 @@
 import samuraiMascot from '../assets/revathon3/about/samurai-mascot.png'
 
 export const revathon3About = {
-  eyebrow: 'IEEE RAS SBC CEC // Edition 03',
+  eyebrow: 'IEEE RAS SBC CEC',
   headingLead: 'About',
   headingAccent: 'REV-A-THON',
   summary:
@@ -17,7 +17,7 @@ export const revathon3About = {
     width: 334,
     height: 500,
     alt: 'Cyber-samurai robot mascot of REV-A-THON 3.0 holding a katana',
-    tag: 'UNIT // REV-03 RONIN',
+    tag: 'REV-03 RONIN',
     spec: 'CHASSIS TELEMETRY',
   },
   phases: [

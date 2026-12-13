@@ -229,7 +229,6 @@ export default function Countdown({
         anyActive = true
         active[idx] = true
 
-        // Lock digits left-to-right so each unit resolves digit by digit
         const digitCount = liveStr.length
         let composed = ''
         for (let d = 0; d < digitCount; d += 1) {
@@ -422,8 +421,6 @@ export default function Countdown({
       className="revathon-countdown"
       aria-labelledby={`${id}-heading`}
     >
-      <div className="revathon-countdown__slash" aria-hidden="true" />
-
       <div className="revathon-countdown__inner">
         <header className="revathon-countdown__header">
           <p className="revathon-countdown__eyebrow">
@@ -442,7 +439,6 @@ export default function Countdown({
           onPointerEnter={handleClockPointerEnter}
         >
           <span className="sr-only">{accessibleTimeText}</span>
-          <span className="revathon-countdown__reticle" aria-hidden="true" />
 
           {units.map((unit, index) => {
             const isFlickering = Boolean(scramble?.active[index])

@@ -39,20 +39,6 @@
   content: "";
 }
 
-.revathon-about__slash {
-  max-inline-size: 74rem;
-  block-size: 1px;
-  margin-inline: auto;
-  margin-block-end: clamp(1.75rem, 4.2vw, 3.25rem);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(156, 41, 65, 0.72) 48%,
-    rgba(66, 24, 35, 0.5) 76%,
-    transparent
-  );
-}
-
 .revathon-about__inner {
   container-type: inline-size;
   display: grid;
@@ -184,10 +170,6 @@
 .revathon-about__domain[data-accent="yellow"] .revathon-about__domain-led {
   background: var(--ab-diag-yellow);
 }
-
-/* ==========================================================================
-   Cyber-Samurai Eclipse Chamber (Main About Viewport)
-   ========================================================================== */
 
 .revathon-about__media {
   display: grid;
@@ -441,10 +423,6 @@
   color: var(--ab-muted);
 }
 
-/* ==========================================================================
-   Samurai Hardware Rig (Reverse -> Rethink -> Rebuild Physical Breakdown)
-   ========================================================================== */
-
 .revathon-about__rig {
   --rig-collar: 9%;
   position: relative;
@@ -521,7 +499,6 @@
   transition: opacity 320ms ease-out;
 }
 
-/* 01 REVERSE: Head & Torso physically separate for inspection */
 .revathon-about__rig[data-mode="explode"] .revathon-about__rig-head {
   transform: translateY(-10%);
 }
@@ -538,7 +515,6 @@
   opacity: 0.3;
 }
 
-/* 02 RETHINK: Diagnostic tilt + blue calibration halo */
 .revathon-about__rig[data-mode="realign"] .revathon-about__rig-glow {
   background: radial-gradient(circle, rgba(29, 111, 209, 0.44), transparent 72%);
 }
@@ -566,7 +542,6 @@
   opacity: 0.85;
 }
 
-/* 03 REBUILD: Head snaps locked onto torso, armor & eyes ignite */
 .revathon-about__rig[data-mode="lock"] .revathon-about__rig-glow {
   background: radial-gradient(
     circle,
@@ -595,10 +570,6 @@
   filter: drop-shadow(0 0 10px rgba(214, 247, 0, 0.95));
 }
 
-/* ==========================================================================
-   Methodology Layout (Mobile Sticky Samurai Stage -> Desktop Sticky Sidebar)
-   ========================================================================== */
-
 .revathon-about__cycle {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -606,7 +577,6 @@
   align-items: start;
 }
 
-/* On mobile, pin ONE compact Samurai Deconstruction chamber flush below Navbar */
 .revathon-about__rail {
   position: sticky;
   inset-block-start: 4.55rem;
@@ -781,10 +751,6 @@
     font-weight: 500;
   }
 }
-
-/* ==========================================================================
-   Scroll-Driven Stage Cards + Trace Spine
-   ========================================================================== */
 
 .revathon-about__stages {
   position: relative;

@@ -37,21 +37,6 @@
   content: "";
 }
 
-.revathon-countdown__slash {
-  position: relative;
-  max-inline-size: 74rem;
-  block-size: 1px;
-  margin-inline: auto;
-  margin-block-end: clamp(1.25rem, 3.5vw, 2.5rem);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(156, 41, 65, 0.72) 48%,
-    rgba(66, 24, 35, 0.5) 76%,
-    transparent
-  );
-}
-
 .revathon-countdown__inner {
   max-inline-size: 62rem;
   margin-inline: auto;
@@ -115,7 +100,6 @@
   color: var(--cd-crimson);
 }
 
-/* Mobile-first unified 2x2 tactical chronometer cluster */
 .revathon-countdown__clock {
   position: relative;
   display: grid;
@@ -123,21 +107,6 @@
   gap: 0.55rem;
   max-inline-size: 22.5rem;
   margin-inline: auto;
-}
-
-/* Center calibration reticle connecting the 2x2 mobile modules */
-.revathon-countdown__reticle {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  z-index: 2;
-  inline-size: 14px;
-  block-size: 14px;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  background:
-    linear-gradient(rgba(244, 244, 245, 0.38) 0 0) center / 100% 1px no-repeat,
-    linear-gradient(rgba(244, 244, 245, 0.38) 0 0) center / 1px 100% no-repeat;
 }
 
 .revathon-countdown__sep {
@@ -154,10 +123,6 @@
     align-items: center;
     gap: clamp(0.45rem, 1.4vw, 1rem);
     max-inline-size: none;
-  }
-
-  .revathon-countdown__reticle {
-    display: none;
   }
 
   .revathon-countdown__sep {
@@ -259,17 +224,6 @@
   inset: 1px;
   background: var(--cd-surface);
   clip-path: inherit;
-  content: "";
-}
-
-.revathon-countdown__frame::after {
-  position: absolute;
-  inset: 5px;
-  border-block-start: 1px solid rgba(255, 255, 255, 0.06);
-  background:
-    linear-gradient(rgba(160, 150, 165, 0.3) 0 0) top right / 10px 1px no-repeat,
-    linear-gradient(rgba(160, 150, 165, 0.3) 0 0) bottom left / 10px 1px no-repeat;
-  pointer-events: none;
   content: "";
 }
 
@@ -417,9 +371,7 @@
   }
 
   .revathon-countdown__frame::before,
-  .revathon-countdown__frame::after,
-  .revathon-countdown__value::after,
-  .revathon-countdown__reticle {
+  .revathon-countdown__value::after {
     display: none;
   }
 }

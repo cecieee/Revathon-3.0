@@ -194,7 +194,6 @@ export default function About({
 
       setActiveIndex((prev) => (prev === bestIndex ? prev : bestIndex))
 
-      // Keep vertical trace spine synced cleanly from node 01 to node 03.
       if (stagesRef.current && stageEls.length > 1) {
         const firstRect = stageEls[0].getBoundingClientRect()
         const lastRect = stageEls[stageEls.length - 1].getBoundingClientRect()
@@ -216,7 +215,6 @@ export default function About({
     window.addEventListener('scroll', requestSync, { passive: true })
     window.addEventListener('resize', requestSync, { passive: true })
 
-    // Desktop-only entry reveal fallback when native view-timeline is unavailable.
     let fallbackObserver
     const supportsScrollDriven =
       typeof CSS !== 'undefined' &&
@@ -257,8 +255,6 @@ export default function About({
       className="revathon-about"
       aria-labelledby={`${id}-heading`}
     >
-      <div className="revathon-about__slash" aria-hidden="true" />
-
       <div className="revathon-about__inner">
         <div className="revathon-about__intro">
           <div className="revathon-about__copy">
@@ -314,7 +310,7 @@ export default function About({
                   Core Cycle
                 </span>
                 <div className="revathon-about__cad-readout">
-                  <span>Phase // {activePhase?.code}</span>
+                  <span>Phase {activePhase?.code}</span>
                   <span>{activePhase?.label}</span>
                 </div>
                 <div className="revathon-about__cad-bars">

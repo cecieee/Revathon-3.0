@@ -15,20 +15,23 @@ export const NAV_ITEMS = [
     href: '#timeline',
   },
   {
+    id: 'guidelines',
+    label: 'Guidelines',
+    href: '#guidelines',
+  },
+  {
     id: 'editions',
     label: 'Editions',
     children: [
       {
         id: 'rev-1',
         label: 'REV-A-THON 1.0',
-        href: 'https://revathon-black.vercel.app/',
-        external: true,
+        href: '#revathon-1',
       },
       {
         id: 'rev-2',
         label: 'REV-A-THON 2.0',
-        href: 'https://revathon.cecieee.org/',
-        external: true,
+        href: '#revathon-2',
       },
       {
         id: 'highlights',
@@ -41,11 +44,6 @@ export const NAV_ITEMS = [
         href: '#gallery',
       },
     ],
-  },
-  {
-    id: 'guidelines',
-    label: 'Guidelines',
-    href: '#guidelines',
   },
 ]
 

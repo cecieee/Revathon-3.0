@@ -1,7 +1,7 @@
 import './CTA.css'
 
 // Put the real registration link here
-const REGISTER_LINK = '#'
+const REGISTER_LINK = '#register'
 
 export default function CTA() {
   return (
