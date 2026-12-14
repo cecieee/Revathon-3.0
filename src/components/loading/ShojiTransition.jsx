@@ -1,9 +1,14 @@
 
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
+
 import "./Shoji.css";
 
-function ShojiTransition({ onDoorsClosed, onComplete }) {
+function ShojiTransition({
+  onDoorsClosed,
+  onDoorsOpening,
+  onComplete,
+}) {
   const rootRef = useRef(null);
 
   const renderLattice = () => (
@@ -49,7 +54,8 @@ function ShojiTransition({ onDoorsClosed, onComplete }) {
         onComplete: () => onComplete?.(),
       });
 
-      // CLOSE: panels enter from opposite sides.
+      /* CLOSE */
+
       timeline.fromTo(
         left,
         { xPercent: -100 },
@@ -72,13 +78,31 @@ function ShojiTransition({ onDoorsClosed, onComplete }) {
         0
       );
 
-      // Both doors are completely closed.
-      timeline.call(() => onDoorsClosed?.());
+      /* DOORS COMPLETELY CLOSED */
 
-      // Hold the closed doors.
-      timeline.to({}, { duration: 0.9 });
+      timeline.call(() => {
+        onDoorsClosed?.();
+      });
 
-      // OPEN: reveal the website.
+      /* HOLD */
+
+      timeline.to({}, {
+        duration: 0.9,
+      });
+
+      /* OPEN */
+
+      timeline.addLabel("open");
+
+      // Start helmet drawing at the beginning of the opening.
+      timeline.call(
+        () => {
+          onDoorsOpening?.();
+        },
+        [],
+        "open"
+      );
+
       timeline.to(
         left,
         {
@@ -98,13 +122,17 @@ function ShojiTransition({ onDoorsClosed, onComplete }) {
         },
         "open"
       );
+
     }, root);
 
     return () => ctx.revert();
-  }, [onDoorsClosed, onComplete]);
+  }, [onDoorsClosed, onDoorsOpening, onComplete]);
 
   return (
-    <div ref={rootRef} className="shoji-transition">
+    <div
+      ref={rootRef}
+      className="shoji-transition"
+    >
       {["left", "right"].map((side) => (
         <div
           key={side}

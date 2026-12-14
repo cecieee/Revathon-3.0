@@ -15,11 +15,14 @@ import Footer from "./components/Footer";
 import { awakeningArtwork } from "./assets/revathon3/footer/awakening";
 import { revathon3FooterContact } from "./data/revathon3Footer";
 
+import Hero from "./components/current/hero/hero";
+
 import "./App.css";
 
 function App() {
   const [stage, setStage] = useState("loading");
   const [loadingVisible, setLoadingVisible] = useState(true);
+  const [heroStarted, setHeroStarted] = useState(false);
 
   // Loading screen finishes
   const handleLoadingComplete = useCallback(() => {
@@ -31,6 +34,11 @@ function App() {
     setLoadingVisible(false);
   }, []);
 
+  // Shoji doors begin opening
+  const handleDoorsOpening = useCallback(() => {
+    setHeroStarted(true);
+  }, []);
+
   // Shoji transition finishes
   const handleShojiComplete = useCallback(() => {
     setStage("complete");
@@ -39,6 +47,7 @@ function App() {
   return (
     <>
       <main className="min-h-screen bg-[#05090e] text-white">
+        <Hero startAnimation={heroStarted} />
 
         <Navbar />
 
@@ -85,6 +94,7 @@ function App() {
       {stage === "shoji" && (
         <ShojiTransition
           onDoorsClosed={handleDoorsClosed}
+          onDoorsOpening={handleDoorsOpening}
           onComplete={handleShojiComplete}
         />
       )}

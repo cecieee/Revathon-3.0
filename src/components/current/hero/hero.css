@@ -1,0 +1,177 @@
+@font-face {
+  font-family: "Mechsuit";
+  src: url("../../../assets/revathon3/tickets/Mechsuit.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #080706;
+  color: #eee5d3;
+}
+
+/* HELMET */
+
+.hero__visual {
+  position: absolute;
+  z-index: 1;
+
+  width: min(78vw, 850px);
+  max-height: 95%;
+
+  top: 50%;
+  left: calc(50% + 45px);
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+}
+
+/* BRANDING */
+
+.hero__content {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 30px 20px;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* EYEBROW */
+
+.hero__eyebrow {
+  width: 100%;
+  margin: 0 0 22px;
+
+  font-family: "Share Tech Mono", monospace;
+  font-size: clamp(10px, 1vw, 13px);
+  letter-spacing: 0.22em;
+  color: #dc143c;
+
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* TITLE */
+
+.hero__title {
+  display: block;
+  width: 100%;
+  margin: 0;
+
+  font-family: "Mechsuit", sans-serif;
+  font-size: clamp(48px, 8vw, 112px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: #eee5d3;
+
+  text-align: center;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(28px);
+}
+
+/* EDITION */
+
+.hero__edition {
+  display: block;
+  margin-top: 12px;
+
+  font-family: "Mechsuit", sans-serif;
+  font-size: clamp(48px, 8vw, 112px);
+  letter-spacing: 0.16em;
+  color: #dc143c;
+}
+
+/* TAGLINE */
+
+.hero__subtitle {
+  width: 100%;
+  margin: 30px 0 0;
+
+  font-family: "Mechsuit", sans-serif;
+  font-size: clamp(13px, 1.4vw, 18px);
+  letter-spacing: 0.12em;
+  color: rgba(238, 229, 211, 0.8);
+
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+}
+
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .hero__visual {
+    width: min(90vw, 760px);
+  }
+
+  .hero__title {
+    font-size: clamp(44px, 9vw, 82px);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .hero__visual {
+    width: 115vw;
+    max-width: 560px;
+    left: calc(50% + 15px);
+  }
+
+  .hero__content {
+    padding-inline: 16px;
+  }
+
+  .hero__eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+
+  .hero__title {
+    font-size: clamp(40px, 11vw, 68px);
+  }
+
+  .hero__subtitle {
+    font-size: 11px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__eyebrow,
+  .hero__title,
+  .hero__subtitle {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
