@@ -117,6 +117,16 @@
   letter-spacing: 0.12em;
 }
 
+.highlight-card__image img {
+  will-change: transform, opacity, filter;
+  backface-visibility: hidden;
+}
+
+.highlight-card__overlay {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
 /* Tablet */
 
 @media (max-width: 850px) {

@@ -38,7 +38,7 @@ const PANELS = [
   { id: "right", transition: "wipe" },
 ];
 
-const ROTATION_INTERVAL = 2300;
+const ROTATION_INTERVAL = 1800;
 
 function HighlightCard({ panel, index, paused }) {
   const imageRef = useRef(null);
@@ -47,98 +47,133 @@ function HighlightCard({ panel, index, paused }) {
   const [itemIndex, setItemIndex] = useState(index);
   const itemIndexRef = useRef(index);
 
+  useEffect(() => {
+    const image = imageRef.current;
+    const overlay = overlayRef.current;
 
-useEffect(() => {
-  if (paused) return;
+    if (!image || (panel.transition !== "focus" && !overlay)) {
+      return;
+    }
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
-  }
+    let timer;
+    let timeline;
 
-  const image = imageRef.current;
-  const overlay = overlayRef.current;
+    const resetAnimation = () => {
+      timeline?.kill();
 
-  if (!image || (panel.transition !== "focus" && !overlay)) return;
+      if (panel.transition === "shutter") {
+        gsap.set(overlay, {
+          scaleY: 0,
+          transformOrigin: "top",
+        });
+      }
 
-  let timer;
-  let timeline;
+      if (panel.transition === "wipe") {
+        gsap.set(overlay, {
+          scaleX: 0,
+          transformOrigin: "right",
+        });
+      }
 
-  const rotate = () => {
-    const nextIndex = (itemIndexRef.current + 3) % HIGHLIGHTS.length;
-
-    const changeImage = () => {
-      itemIndexRef.current = nextIndex;
-      setItemIndex(nextIndex);
+      if (panel.transition === "focus") {
+        gsap.set(image, {
+          filter: "blur(0px)",
+          scale: 1.02,
+          opacity: 1,
+        });
+      }
     };
 
-    timeline = gsap.timeline({
-      onComplete: () => {
-        timer = window.setTimeout(rotate, ROTATION_INTERVAL);
-      },
-    });
+    // Reset any interrupted animation before doing anything else.
+    resetAnimation();
 
-    if (panel.transition === "shutter") {
-      timeline
-        .to(overlay, {
-          scaleY: 1,
-          transformOrigin: "bottom",
-          duration: 0.45,
-          ease: "power3.in",
-        })
-        .call(changeImage)
-        .set(overlay, { transformOrigin: "top" })
-        .to(overlay, {
-          scaleY: 0,
-          duration: 0.55,
-          ease: "power3.out",
-        });
+    if (
+      paused ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
     }
 
-    if (panel.transition === "focus") {
-      timeline
-        .to(image, {
-          filter: "blur(16px)",
-          scale: 1.08,
-          opacity: 0.2,
-          duration: 0.45,
-          ease: "power2.in",
-        })
-        .call(changeImage)
-        .to(image, {
-          filter: "blur(0px)",
-          scale: 1,
-          opacity: 1,
-          duration: 0.65,
-          ease: "power2.out",
-        });
-    }
+    const rotate = () => {
+      const nextIndex =
+        (itemIndexRef.current + 3) % HIGHLIGHTS.length;
 
-    if (panel.transition === "wipe") {
-      timeline
-        .to(overlay, {
-          scaleX: 1,
-          transformOrigin: "left",
-          duration: 0.45,
-          ease: "power3.in",
-        })
-        .call(changeImage)
-        .set(overlay, { transformOrigin: "right" })
-        .to(overlay, {
-          scaleX: 0,
-          duration: 0.55,
-          ease: "power3.out",
-        });
-    }
-  };
+      const changeImage = () => {
+        itemIndexRef.current = nextIndex;
+        setItemIndex(nextIndex);
+      };
 
-  timer = window.setTimeout(rotate, ROTATION_INTERVAL);
+      timeline = gsap.timeline({
+        onComplete: () => {
+          timer = window.setTimeout(rotate, ROTATION_INTERVAL);
+        },
+      });
 
-  return () => {
-    window.clearTimeout(timer);
-    timeline?.kill();
-  };
-}, [paused, panel.transition]);
+      if (panel.transition === "shutter") {
+        timeline
+          .to(overlay, {
+            scaleY: 1,
+            transformOrigin: "bottom",
+            duration: 0.45,
+            ease: "power3.in",
+          })
+          .call(changeImage)
+          .set(overlay, {
+            transformOrigin: "top",
+          })
+          .to(overlay, {
+            scaleY: 0,
+            duration: 0.55,
+            ease: "power3.out",
+          });
+      }
 
+      if (panel.transition === "focus") {
+        timeline
+          .to(image, {
+            filter: "blur(16px)",
+            scale: 1.08,
+            opacity: 0.2,
+            duration: 0.45,
+            ease: "power2.in",
+          })
+          .call(changeImage)
+          .to(image, {
+            filter: "blur(0px)",
+            scale: 1.02,
+            opacity: 1,
+            duration: 0.65,
+            ease: "power2.out",
+          });
+      }
+
+      if (panel.transition === "wipe") {
+        timeline
+          .to(overlay, {
+            scaleX: 1,
+            transformOrigin: "left",
+            duration: 0.45,
+            ease: "power3.in",
+          })
+          .call(changeImage)
+          .set(overlay, {
+            transformOrigin: "right",
+          })
+          .to(overlay, {
+            scaleX: 0,
+            duration: 0.55,
+            ease: "power3.out",
+          });
+      }
+    };
+
+    timer = window.setTimeout(rotate, ROTATION_INTERVAL);
+
+    return () => {
+      window.clearTimeout(timer);
+      resetAnimation();
+    };
+  }, [paused, panel.transition]);
 
   return (
     <article className={`highlight-card highlight-card--${panel.id}`}>
@@ -147,8 +182,9 @@ useEffect(() => {
           ref={imageRef}
           src={HIGHLIGHTS[itemIndex]}
           alt={`REV-A-THON event highlight ${itemIndex + 1}`}
-          loading={index === 1 ? "eager" : "lazy"}
+          loading="eager"
           decoding="async"
+          draggable="false"
         />
 
         <div
@@ -168,6 +204,14 @@ useEffect(() => {
 
 export default function Highlights() {
   const [paused, setPaused] = useState(false);
+
+  // Preload all gallery images so transitions don't wait for downloads.
+  useEffect(() => {
+    HIGHLIGHTS.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, []);
 
   return (
     <section
