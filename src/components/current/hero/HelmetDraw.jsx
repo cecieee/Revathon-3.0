@@ -70,8 +70,8 @@ export default function HelmetDraw({
       });
 
       gsap.set(artwork, {
-        filter: "blur(14px)",
-        opacity: 0.48,
+        filter: "blur(4px)",
+        opacity: 0.72,
       });
 
       onDrawComplete?.();
@@ -174,8 +174,8 @@ export default function HelmetDraw({
       timeline.to(
         artwork,
         {
-          filter: "blur(14px)",
-          opacity: 0.48,
+          filter: "blur(4px)",
+          opacity: 0.72,
           duration: 2.3,
           ease: "power2.out",
         },
