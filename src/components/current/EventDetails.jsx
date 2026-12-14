@@ -824,18 +824,14 @@ export default function EventDetails() {
                 experience behind REV-A-THON 3.0.
               </p>
 
-              <div className="ed-header-index">
-                SYSTEM OVERVIEW / REV-03
-              </div>
+             
             </div>
           </header>
 
           {/* PROCESS */}
 
           <section className="ed-process">
-            <div className="ed-section-label">
-              01 <span>/</span> THE PROCESS
-            </div>
+            
 
             <div className="ed-process-heading">
               <h3>THREE STEPS. ONE MINDSET.</h3>
@@ -850,9 +846,9 @@ export default function EventDetails() {
 
               <article className="ed-process-step">
                 <div className="ed-process-step-top">
-                  <span className="ed-process-number">
+                  {/* <span className="ed-process-number">
                     STEP / 01
-                  </span>
+                  </span> */}
                   <Activity className="ed-process-arrow" />
                 </div>
 
@@ -870,9 +866,9 @@ export default function EventDetails() {
 
               <article className="ed-process-step">
                 <div className="ed-process-step-top">
-                  <span className="ed-process-number">
+                  {/* <span className="ed-process-number">
                     STEP / 02
-                  </span>
+                  </span> */}
                   <Layers3 className="ed-process-arrow" />
                 </div>
 
@@ -891,9 +887,9 @@ export default function EventDetails() {
 
               <article className="ed-process-step">
                 <div className="ed-process-step-top">
-                  <span className="ed-process-number">
+                  {/* <span className="ed-process-number">
                     STEP / 03
-                  </span>
+                  </span> */}
                   <Wrench className="ed-process-arrow" />
                 </div>
 
@@ -915,9 +911,7 @@ export default function EventDetails() {
           {/* TECHNICAL DOMAINS */}
 
           <section className="ed-domains">
-            <div className="ed-section-label">
-              02 <span>/</span> TECHNICAL ARENA
-            </div>
+            
 
             <h3 className="ed-domains-heading">
               BUILT ON ENGINEERING.

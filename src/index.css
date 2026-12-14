@@ -23,7 +23,26 @@
     color: var(--rev-text);
     font-family: var(--font-ui);
     scroll-padding-top: 5.5rem;
+    scrollbar-width: none;
+    scrollbar-gutter: auto;
+    -ms-overflow-style: none;
   }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+  overflow: auto; /* or scroll */
+  scrollbar-width: none; /* Firefox & modern browsers */
+  -ms-overflow-style: none; /* IE and legacy Edge */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, and Opera */
+}
+
 
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -37,6 +56,8 @@
     background-color: var(--rev-bg);
     color: var(--rev-text);
     overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

@@ -18,28 +18,123 @@
   color: #eee5d3;
 }
 
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero__bg-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.hero__bg-layer--eclipse,
+.hero__eclipse-core {
+  opacity: 0;
+  transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__bg-layer--horizon {
+  transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__bg-layer.is-visible,
+.hero__eclipse-core.is-visible {
+  opacity: 1;
+}
+
+.hero__eclipse-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(46vh, 57.5vw);
+  height: min(46vh, 57.5vw);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #080706 72%, transparent 100%);
+  pointer-events: none;
+}
+
+.hero__bottom-img {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  max-height: 65%;
+  object-fit: cover;
+  object-position: bottom center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to top, #000 50%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 50%, transparent 100%);
+}
+
+/* CLASHING SAMURAIS */
+
+.hero__clash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: clamp(16px, 4vh, 48px);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero__samurai {
+  width: clamp(240px, 52vw, 720px);
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.hero__samurai--left {
+  transform: scaleX(-1);
+  margin-right: clamp(-150px, -14vw, -55px);
+}
+
+.hero__samurai--right {
+  margin-left: clamp(-150px, -14vw, -55px);
+}
+
 /* HELMET */
 
 .hero__visual {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   width: min(78vw, 850px);
   max-height: 95%;
-  top: 50%;
+  top: 42%;
   left: 50%;
   transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
   justify-content: center;
   pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__visual--active {
   opacity: 1;
+  visibility: visible;
 }
 
 /* CONTENT */
 
 .hero__content {
   position: absolute;
-  z-index: 3;
+  z-index: 4;
   inset: 0;
   width: 100%;
   min-height: 100%;
@@ -65,11 +160,13 @@
   gap: clamp(10px, 1.5vw, 22px);
   width: 100%;
   max-width: 1150px;
+  height: clamp(80px, 14vw, 170px);
   margin: 0;
   font-family: "Mechsuit", sans-serif;
   font-weight: normal;
   line-height: 1.15;
   white-space: nowrap;
+  pointer-events: auto;
   opacity: 0;
   visibility: hidden;
   transform: translateY(28px);
@@ -96,17 +193,40 @@
 /* TAGLINE */
 
 .hero__subtitle {
-  width: 100%;
-  margin: 28px 0 0;
-  font-family: "Mechsuit", sans-serif;
-  font-size: clamp(11px, 1.3vw, 17px);
-  line-height: 1.6;
-  letter-spacing: 0.12em;
-  color: rgba(238, 229, 211, 0.85);
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  width: fit-content;
+  max-width: 90vw;
+  margin: 20px auto 0;
+  padding: 0;
+  font-family: var(--font-display, "Orbitron", system-ui, sans-serif);
+  font-size: clamp(12px, 1.3vw, 16px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #eee5d3;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
   text-align: center;
   opacity: 0;
   visibility: hidden;
   transform: translateY(20px);
+}
+
+.hero__subtitle-word {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0;
+}
+
+.hero__subtitle-word:not(:last-child)::after {
+  content: "/";
+  margin-left: 16px;
+  color: #dc2626;
+  font-weight: 400;
 }
 
 /* CTA */
@@ -119,21 +239,21 @@
   justify-content: center;
   gap: 14px;
 
-  min-width: 190px;
-  min-height: 50px;
-  margin-top: 30px;
-  padding: 14px 24px;
+  min-width: 220px;
+  min-height: 52px;
+  margin-top: 28px;
+  padding: 14px 32px;
 
-  background: #dc143c !important;
-  border: 1px solid #dc143c !important;
-  border-radius: 2px;
-  color: #fff !important;
+  background: #eee5d3 !important;
+  border: 2px solid #dc2626 !important;
+  border-radius: 4px;
+  color: #080706 !important;
 
   font-family: "Mechsuit", sans-serif !important;
-  font-size: 14px !important;
+  font-size: 13px !important;
   white-space: nowrap;
   font-weight: normal;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-decoration: none !important;
 
   pointer-events: auto;
@@ -143,7 +263,9 @@
   visibility: hidden;
   transform: translateY(20px);
 
-  box-shadow: 0 0 22px rgba(220, 20, 60, 0.25);
+  box-shadow:
+    4px 4px 0 #dc2626,
+    0 0 28px rgba(220, 38, 38, 0.35);
 
   transition:
     background 220ms ease,

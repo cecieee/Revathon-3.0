@@ -41,7 +41,7 @@ export default function Tickets({ id = 'tickets', tiers = {}, registrationUrl = 
         baseColor="#70404b"
         proximity={120}
       >
-        Register Now
+        Register
       </SpecularButton>
     </section>
   )

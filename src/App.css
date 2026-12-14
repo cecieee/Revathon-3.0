@@ -1,3 +1,7 @@
 .rev-content {
   padding-top: 5rem;
 }
+
+#home.rev-content {
+  padding-top: 0;
+}

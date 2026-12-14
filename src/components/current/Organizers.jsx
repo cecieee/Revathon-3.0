@@ -5,16 +5,13 @@ import {
 } from '../../data/revathon3Organizers.js'
 import './Organizers.css'
 
-function LogoCard({ item, index, showTag }) {
-  const { id, name, src, width, height, href, tag, accent = 'red' } = item
-  const code = String(index + 1).padStart(2, '0')
+function LogoCard({ item }) {
+  const { id, name, src, width, height, href, accent = 'red' } = item
 
   const inner = (
     <span className="revathon-organizers__frame" data-accent={accent}>
       <span className="revathon-organizers__led" aria-hidden="true" />
-      <span className="revathon-organizers__code" aria-hidden="true">
-        {showTag && tag ? tag : code}
-      </span>
+      
       <span className="revathon-organizers__logo-box">
         <img src={src} alt={name} width={width} height={height} decoding="async" />
       </span>
@@ -65,10 +62,7 @@ export default function Organizers({
 
       <div className="revathon-organizers__inner">
         <header className="revathon-organizers__header">
-          <p className="revathon-organizers__eyebrow">
-            <span className="revathon-organizers__pulse" aria-hidden="true" />
-            <span>HOSTED BY // IEEE SB CEC</span>
-          </p>
+          
           <h2 id="organizers-heading" className="revathon-organizers__heading">
             Event <span>Organizers</span>
           </h2>
