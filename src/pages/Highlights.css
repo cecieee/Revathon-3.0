@@ -1,0 +1,167 @@
+
+@font-face {
+  font-family: "Mechsuit";
+  src: url("../assets/revathon3/tickets/Mechsuit.otf") format("opentype");
+  font-display: swap;
+}
+
+.highlights {
+  position: relative;
+  width: 100%;
+  padding: 110px clamp(20px, 7vw, 110px) 45px;
+  overflow: hidden;
+  background: #080706;
+  color: #eee5d3;
+}
+
+.highlights__header {
+  max-width: 1400px;
+  margin: 0 auto 45px;
+  padding-bottom: 10px;
+}
+
+.highlights__eyebrow {
+  font-family: "Mechsuit", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  color: #dc143c;
+}
+
+.highlights__header h2 {
+  margin: 15px 0 0;
+  font-family: "Mechsuit", sans-serif;
+  font-size: clamp(30px, 5vw, 65px);
+  font-weight: normal;
+  line-height: 1.05;
+}
+
+.highlights__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 17px;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.highlight-card {
+  min-width: 0;
+  height: clamp(340px, 43vw, 560px);
+  overflow: hidden;
+  background: #171311;
+}
+
+.highlight-card--center {
+  height: clamp(380px, 47vw, 610px);
+  margin-top: -25px;
+}
+
+.highlight-card__image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.highlight-card__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+}
+
+.highlight-card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #dc143c;
+  pointer-events: none;
+}
+
+.highlight-card__overlay--shutter {
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.highlight-card__overlay--wipe {
+  transform: scaleX(0);
+  transform-origin: right;
+}
+
+.highlight-card__overlay--focus {
+  display: none;
+}
+
+.highlight-card__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.92),
+    rgba(0, 0, 0, 0.12) 65%,
+    rgba(0, 0, 0, 0.08)
+  );
+  pointer-events: none;
+}
+
+.highlight-card__number {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  z-index: 3;
+  color: #fff;
+  font-family: "Mechsuit", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+/* Tablet */
+
+@media (max-width: 850px) {
+  .highlights__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .highlight-card--center {
+    height: 430px;
+    margin-top: 0;
+  }
+
+  .highlight-card--right {
+    grid-column: 1 / -1;
+    height: 360px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 560px) {
+  .highlights {
+    padding: 80px 18px 35px;
+  }
+
+  .highlights__header {
+    margin-bottom: 30px;
+  }
+
+  .highlights__grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .highlight-card,
+  .highlight-card--center,
+  .highlight-card--right {
+    grid-column: auto;
+    height: 420px;
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlight-card__image img {
+    transition: none;
+  }
+}

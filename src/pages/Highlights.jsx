@@ -1,186 +1,197 @@
-import React, { useEffect } from "react";
 
-const highlightsRow1 = [
-  "/Highlights/DSC03708.webp",
-  "/Highlights/review.webp",
-  "/Highlights/ISQUP'25.webp",
-  "/Highlights/DSC03721.webp",
-  "/Highlights/Inaguration.webp",
-  "/Highlights/IMG_2695.webp",
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+
+import img08447 from "../assets/highlights/DSC08447.webp";
+import img08453 from "../assets/highlights/DSC08453.webp";
+import img08474 from "../assets/highlights/DSC08474.webp";
+import img08476 from "../assets/highlights/DSC08476.webp";
+import img08519 from "../assets/highlights/DSC08519.webp";
+import img08527 from "../assets/highlights/DSC08527.webp";
+import img08533 from "../assets/highlights/DSC08533.webp";
+import img08537 from "../assets/highlights/DSC08537.webp";
+import img08642 from "../assets/highlights/DSC08642.webp";
+import img09478 from "../assets/highlights/DSC09478.webp";
+import img09510 from "../assets/highlights/DSC09510.webp";
+import img09524 from "../assets/highlights/DSC09524.webp";
+
+import "./Highlights.css";
+
+const HIGHLIGHTS = [
+  img08447,
+  img08453,
+  img08474,
+  img08476,
+  img08519,
+  img08527,
+  img08533,
+  img08537,
+  img08642,
+  img09478,
+  img09510,
+  img09524,
 ];
 
-const highlightsRow2 = [
-  "/Highlights/IMG_1626.webp",
-  "/Highlights/IMG_2729.webp",
-  "/Highlights/IMG_4069.webp",
-  "/Highlights/DSC03729.webp",
-  "/Highlights/DSC03851.webp",
-  "/Highlights/DSC04105.webp",
+const PANELS = [
+  { id: "left", transition: "shutter" },
+  { id: "center", transition: "focus" },
+  { id: "right", transition: "wipe" },
 ];
 
-const HighlightCard = React.memo(({ image, index }) => {
-  return (
-    <div
-      className="
-        group
-        relative
-        h-[200px]
-        w-[270px]
-        shrink-0
-        overflow-hidden
-        rounded-[6px]
-        border
-        border-[#0CE644]/20
-        transition-all
-        duration-300
-        ease-out
-        hover:-translate-y-1
-        hover:border-[#0CE644]/30
-        hover:shadow-[0_8px_30px_rgba(12,230,68,0.12)]
-        sm:h-[350px]
-        sm:w-[320px]
-        md:h-[350px]
-        md:w-[370px]
-        transform-gpu
-      "
-    >
-      <img
-        src={image}
-        alt={`Event highlight ${index + 1}`}
-        decoding="async"
-        className="
-          h-full
-          w-full
-          object-cover
-          transition-transform
-          duration-500
-          ease-out
-          group-hover:scale-[1.03]
-          transform-gpu
-        "
-      />
+const ROTATION_INTERVAL = 2300;
 
-      {/* Top-left corner */}
-      <span
-        className="
-          pointer-events-none
-          absolute
-          left-0
-          top-0
-          h-5
-          w-5
-          border-l-4
-          border-t-4
-          border-[#0CE644]
-          opacity-0
-          transition-all
-          duration-300
-          group-hover:h-8
-          group-hover:w-8
-          group-hover:opacity-100
-        "
-      />
+function HighlightCard({ panel, index, paused }) {
+  const imageRef = useRef(null);
+  const overlayRef = useRef(null);
 
-      {/* Bottom-right corner */}
-      <span
-        className="
-          pointer-events-none
-          absolute
-          bottom-0
-          right-0
-          h-5
-          w-5
-          border-b-2
-          border-r-2
-          border-[#0CE644]
-          opacity-0
-          transition-all
-          duration-300
-          group-hover:h-8
-          group-hover:w-8
-          group-hover:opacity-100
-        "
-      />
-    </div>
-  );
-});
+  const [itemIndex, setItemIndex] = useState(index);
+  const itemIndexRef = useRef(index);
 
-HighlightCard.displayName = "HighlightCard";
 
-const Highlights = () => {
-  // Pre-decode images quietly in background thread to eliminate scroll stalls
-  useEffect(() => {
-    const allImages = [...highlightsRow1, ...highlightsRow2];
-    allImages.forEach((src) => {
-      const img = new Image();
-      img.src = src;
-      if (img.decode) {
-        img.decode().catch(() => {});
-      }
+useEffect(() => {
+  if (paused) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  const image = imageRef.current;
+  const overlay = overlayRef.current;
+
+  if (!image || (panel.transition !== "focus" && !overlay)) return;
+
+  let timer;
+  let timeline;
+
+  const rotate = () => {
+    const nextIndex = (itemIndexRef.current + 3) % HIGHLIGHTS.length;
+
+    const changeImage = () => {
+      itemIndexRef.current = nextIndex;
+      setItemIndex(nextIndex);
+    };
+
+    timeline = gsap.timeline({
+      onComplete: () => {
+        timer = window.setTimeout(rotate, ROTATION_INTERVAL);
+      },
     });
-  }, []);
+
+    if (panel.transition === "shutter") {
+      timeline
+        .to(overlay, {
+          scaleY: 1,
+          transformOrigin: "bottom",
+          duration: 0.45,
+          ease: "power3.in",
+        })
+        .call(changeImage)
+        .set(overlay, { transformOrigin: "top" })
+        .to(overlay, {
+          scaleY: 0,
+          duration: 0.55,
+          ease: "power3.out",
+        });
+    }
+
+    if (panel.transition === "focus") {
+      timeline
+        .to(image, {
+          filter: "blur(16px)",
+          scale: 1.08,
+          opacity: 0.2,
+          duration: 0.45,
+          ease: "power2.in",
+        })
+        .call(changeImage)
+        .to(image, {
+          filter: "blur(0px)",
+          scale: 1,
+          opacity: 1,
+          duration: 0.65,
+          ease: "power2.out",
+        });
+    }
+
+    if (panel.transition === "wipe") {
+      timeline
+        .to(overlay, {
+          scaleX: 1,
+          transformOrigin: "left",
+          duration: 0.45,
+          ease: "power3.in",
+        })
+        .call(changeImage)
+        .set(overlay, { transformOrigin: "right" })
+        .to(overlay, {
+          scaleX: 0,
+          duration: 0.55,
+          ease: "power3.out",
+        });
+    }
+  };
+
+  timer = window.setTimeout(rotate, ROTATION_INTERVAL);
+
+  return () => {
+    window.clearTimeout(timer);
+    timeline?.kill();
+  };
+}, [paused, panel.transition]);
+
 
   return (
-    <section 
-    id="highlights"
-    className="w-full overflow-hidden bg-background py-16 sm:py-20">
+    <article className={`highlight-card highlight-card--${panel.id}`}>
+      <div className="highlight-card__image">
+        <img
+          ref={imageRef}
+          src={HIGHLIGHTS[itemIndex]}
+          alt={`REV-A-THON event highlight ${itemIndex + 1}`}
+          loading={index === 1 ? "eager" : "lazy"}
+          decoding="async"
+        />
 
-      {/* Heading */}
-      <div className="mb-10 text-center md:mb-14">
-        <h2 className="font-mech text-2xl tracking-wide text-[#0CE644] sm:text-6xl">
-          HIGHLIGHTS <span className="text-white">'25</span>
-        </h2>
+        <div
+          ref={overlayRef}
+          className={`highlight-card__overlay highlight-card__overlay--${panel.transition}`}
+        />
+
+        <div className="highlight-card__shade" />
+
+        <span className="highlight-card__number">
+          0{index + 1}
+        </span>
       </div>
+    </article>
+  );
+}
 
-      <div className="flex flex-col gap-5">
+export default function Highlights() {
+  const [paused, setPaused] = useState(false);
 
-        {/* ROW 1 → */}
-        <div className="highlights-carousel overflow-hidden">
-          <div className="highlights-track highlights-track-forward flex w-max gap-4">
-            {highlightsRow1.map((image, index) => (
-              <HighlightCard
-                key={`row1-a-${index}`}
-                image={image}
-                index={index}
-              />
-            ))}
-
-            {/* Duplicate */}
-            {highlightsRow1.map((image, index) => (
-              <HighlightCard
-                key={`row1-b-${index}`}
-                image={image}
-                index={index}
-              />
-            ))}
-          </div>
+  return (
+    <section
+      className="highlights"
+      id="highlights"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <header className="highlights__header">
+        <div>
+          <h2>HIGHLIGHTS</h2>
         </div>
+      </header>
 
-        {/* ROW 2 ← */}
-        <div className="highlights-carousel overflow-hidden">
-          <div className="highlights-track highlights-track-reverse flex w-max gap-4">
-            {highlightsRow2.map((image, index) => (
-              <HighlightCard
-                key={`row2-a-${index}`}
-                image={image}
-                index={index}
-              />
-            ))}
-
-            {/* Duplicate */}
-            {highlightsRow2.map((image, index) => (
-              <HighlightCard
-                key={`row2-b-${index}`}
-                image={image}
-                index={index}
-              />
-            ))}
-          </div>
-        </div>
-
+      <div className="highlights__grid">
+        {PANELS.map((panel, index) => (
+          <HighlightCard
+            key={panel.id}
+            panel={panel}
+            index={index}
+            paused={paused}
+          />
+        ))}
       </div>
     </section>
   );
-};
-
-export default Highlights;
+}

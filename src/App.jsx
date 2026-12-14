@@ -9,6 +9,7 @@ import Navbar from "./components/Navbar";
 import Countdown from "./components/current/Countdown";
 import Tickets from "./components/current/Tickets";
 import Organizers from "./components/current/Organizers";
+import Highlights from "./pages/Highlights";
 import Guidelines from "./pages/Guidelines";
 import Footer from "./components/Footer";
 
@@ -66,6 +67,8 @@ function App() {
 
           {/* Organizers */}
           <Organizers />
+
+          <Highlights />
 
           {/* Guidelines */}
           <section id="guidelines">
