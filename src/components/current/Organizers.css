@@ -1,0 +1,145 @@
+@font-face {
+  font-family: "Revathon Mechsuit";
+  src: url("../../assets/revathon3/tickets/Mechsuit.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.revathon-organizers {
+  --organizer-diag-blue: #0D56A4;
+  --organizer-diag-green: #53A40D;
+  --organizer-diag-yellow: #D6F700;
+  --organizer-diag-red: #A40D0D;
+  padding: clamp(2rem, 5vw, 4.25rem) clamp(1rem, 4vw, 3rem);
+  color: #f4f2f3;
+  background:
+    linear-gradient(#070708, transparent 15%, transparent 85%, #070708),
+    radial-gradient(ellipse at 50% 45%, #1b0a0e, #070708 72%);
+  text-align: center;
+}
+
+.revathon-organizers h2,
+.revathon-organizers h3 {
+  margin: 0 auto clamp(0.9rem, 2.5vw, 1.6rem);
+  color: inherit;
+  font: 400 clamp(1.25rem, 3.5vw, 2.75rem)/1.12 "Revathon Mechsuit", system-ui, sans-serif;
+  text-transform: uppercase;
+}
+
+.revathon-organizers h3 {
+  font-size: clamp(1rem, 2.75vw, 2.1rem);
+}
+
+.revathon-organizers h3 span {
+  display: block;
+}
+
+.revathon-organizers__partners {
+  margin-block-start: clamp(2rem, 5vw, 4.25rem);
+}
+
+.revathon-organizers__logos {
+  display: grid;
+  gap: clamp(0.45rem, 2vw, 1.4rem);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.revathon-organizers__logos--organizers {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  max-inline-size: 39rem;
+}
+
+.revathon-organizers__logos--partners {
+  grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr);
+  max-inline-size: 42rem;
+}
+
+.revathon-organizers__logos li {
+  --frame-edge: #50303a;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-inline-size: 0;
+  block-size: clamp(3.2rem, 7vw, 5rem);
+  box-sizing: border-box;
+  place-items: center;
+  padding: clamp(0.38rem, 1.2vw, 1rem);
+  background: linear-gradient(135deg, var(--frame-edge), #39363d 42%, var(--frame-edge));
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.revathon-organizers__logos li::before {
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  background: linear-gradient(135deg, #19151a, #0c0b0e 62%);
+  clip-path: inherit;
+  content: "";
+}
+
+.revathon-organizers__logos li::after {
+  position: absolute;
+  inset: 4px;
+  border-block-start: 1px solid #51414c50;
+  background:
+    linear-gradient(#67616b 0 0) top right / 10px 1px no-repeat,
+    linear-gradient(#67616b 0 0) bottom left / 10px 1px no-repeat,
+    radial-gradient(circle, var(--organizer-diag-red) 1px, transparent 1.5px) 9px 2px / 4px 4px no-repeat;
+  pointer-events: none;
+  content: "";
+}
+
+.revathon-organizers__logos--partners li {
+  block-size: clamp(3.75rem, 8vw, 6rem);
+  background: none;
+  clip-path: none;
+}
+
+.revathon-organizers__logos--partners li::before,
+.revathon-organizers__logos--partners li::after {
+  content: none;
+}
+
+.revathon-organizers__logos img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  object-fit: contain;
+}
+
+.revathon-organizers__logos [data-logo="ieee-sb-cec"] img {
+  transform: scale(1.08);
+}
+
+.revathon-organizers__logos [data-logo="quadratech"] img {
+  transform: translateY(-10%) scale(1.06);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .revathon-organizers__logos li:hover {
+    --frame-edge: #ac3652;
+  }
+
+  .revathon-organizers__logos li:hover::after {
+    background:
+      linear-gradient(var(--organizer-diag-green) 0 0) top right / 12px 1px no-repeat,
+      linear-gradient(var(--organizer-diag-green) 0 0) top right / 1px 6px no-repeat,
+      linear-gradient(var(--organizer-diag-blue) 0 0) bottom left / 12px 1px no-repeat,
+      radial-gradient(circle, var(--organizer-diag-yellow) 1px, transparent 1.5px) right 4px bottom 2px / 4px 4px no-repeat,
+      radial-gradient(circle, var(--organizer-diag-red) 1px, transparent 1.5px) 9px 2px / 4px 4px no-repeat;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .revathon-organizers__logos li {
+    transition: translate 180ms ease-out;
+  }
+
+  .revathon-organizers__logos li:hover {
+    translate: 0 -3px;
+  }
+}

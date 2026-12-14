@@ -1,122 +1,108 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+
+import { useState, useCallback } from "react";
+
+import EventDetails from "./components/current/EventDetails";
+import LoadingScreen from "./components/loading/LoadingScreen";
+import ShojiTransition from "./components/loading/ShojiTransition";
+
+import Navbar from "./components/Navbar";
+import Countdown from "./components/current/Countdown";
+import Tickets from "./components/current/Tickets";
+import Organizers from "./components/current/Organizers";
+import Highlights from "./pages/Highlights";
+import Guidelines from "./pages/Guidelines";
+import Footer from "./components/Footer";
+
+import { awakeningArtwork } from "./assets/revathon3/footer/awakening";
+import { revathon3FooterContact } from "./data/revathon3Footer";
+
+import Hero from "./components/current/hero/hero";
+
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [stage, setStage] = useState("loading");
+  const [loadingVisible, setLoadingVisible] = useState(true);
+  const [heroStarted, setHeroStarted] = useState(false);
+
+  // Loading screen finishes
+  const handleLoadingComplete = useCallback(() => {
+    setStage("shoji");
+  }, []);
+
+  // Shoji doors finish closing
+  const handleDoorsClosed = useCallback(() => {
+    setLoadingVisible(false);
+  }, []);
+
+  // Shoji doors begin opening
+  const handleDoorsOpening = useCallback(() => {
+    setHeroStarted(true);
+  }, []);
+
+  // Shoji transition finishes
+  const handleShojiComplete = useCallback(() => {
+    setStage("complete");
+  }, []);
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <main className="min-h-screen bg-[#05090e] text-white">
+        <Hero startAnimation={heroStarted} />
 
-      <div className="ticks"></div>
+        <Navbar />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <div id="home" className="rev-content">
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+          {/* Countdown */}
+          <Countdown />
+
+          {/* Event Details */}
+          <EventDetails />
+
+          {/* Registration */}
+          <div id="register">
+            <Tickets />
+          </div>
+
+          {/* Organizers */}
+          <Organizers />
+
+          <Highlights />
+
+          {/* Guidelines */}
+          <section id="guidelines">
+            <Guidelines />
+          </section>
+
+          {/* Footer */}
+          <Footer
+            brand="REV-A-THON 3.0"
+            tagline="Reverse. Rethink. Rebuild."
+            artwork={awakeningArtwork}
+            {...revathon3FooterContact}
+          />
+
+        </div>
+      </main>
+
+      {/* Loading Screen */}
+      {loadingVisible && (
+        <LoadingScreen
+          onComplete={handleLoadingComplete}
+        />
+      )}
+
+      {/* Shoji Transition */}
+      {stage === "shoji" && (
+        <ShojiTransition
+          onDoorsClosed={handleDoorsClosed}
+          onDoorsOpening={handleDoorsOpening}
+          onComplete={handleShojiComplete}
+        />
+      )}
     </>
-  )
+  );
 }
 
-export default App
+export default App;
