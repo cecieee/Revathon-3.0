@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import LoadingScreen from './components/loading/LoadingScreen'
 import ShojiTransition from './components/loading/ShojiTransition'
-import ArchiveHero from './components/archive/Hero'
+import Hero from './components/current/hero/hero'
 import Countdown from './components/current/Countdown'
 import About from './components/current/About'
 import EventDetails from './components/current/EventDetails'
@@ -30,6 +30,7 @@ function getViewFromHash(hash) {
 function App() {
   const [stage, setStage] = useState('loading')
   const [loadingVisible, setLoadingVisible] = useState(true)
+  const [heroStarted, setHeroStarted] = useState(false)
   const [view, setView] = useState(() =>
     typeof window !== 'undefined' ? getViewFromHash(window.location.hash) : 'home',
   )
@@ -41,6 +42,10 @@ function App() {
 
   const handleDoorsClosed = useCallback(() => {
     setLoadingVisible(false)
+  }, [])
+
+  const handleDoorsOpening = useCallback(() => {
+    setHeroStarted(true)
   }, [])
 
   const handleShojiComplete = useCallback(() => {
@@ -132,7 +137,7 @@ function App() {
 
       {view === 'home' && (
         <div id="home" className="rev-content">
-          <ArchiveHero embedded />
+          <Hero startAnimation={heroStarted} />
           <Countdown />
           <About />
           <div id="timeline">
@@ -164,6 +169,7 @@ function App() {
       {stage === 'shoji' && (
         <ShojiTransition
           onDoorsClosed={handleDoorsClosed}
+          onDoorsOpening={handleDoorsOpening}
           onComplete={handleShojiComplete}
         />
       )}
