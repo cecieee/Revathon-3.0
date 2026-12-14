@@ -4,87 +4,82 @@
   font-display: swap;
 }
 
-/* the gallery stretches to the full window width, so it hides the sideways overflow that causes.
-   (clip, not hidden: clip keeps position: sticky working for the depth stage) */
+/* hides the sideways overflow. clip (not hidden) keeps position: sticky working */
 html:has(.gl) { overflow-x: clip; }
 
 .gl {
   --display: "Revathon Mechsuit", "Arial Black", system-ui, sans-serif;
   --ease: cubic-bezier(.65, 0, .35, 1);
+  --space: 2.25rem;
+  --card-w: min(44vw, 620px, 93svh);
+  --card-h: calc(var(--card-w) / 1.5);
   position: relative; isolation: isolate; box-sizing: border-box;
-  /* full width of the window, even when a parent column is narrower and centered */
   width: 100vw; margin-inline: calc(50% - 50vw);
-  padding: 4rem 0 4rem;
+  padding: 4rem 0;
   overflow-x: clip;
   background: #070708; color: #f8f6f5; text-align: center;
 }
-.gl-head { padding-inline: clamp(1rem, 4vw, 4rem); padding-bottom: 1.5rem; }
-.gl-title { margin: 0; font: 400 clamp(2.2rem, 10vw, 4.5rem)/1 var(--display); text-transform: uppercase; color: #bf2945; }
 
-/* ---------- edition switch: two buttons, no border around them ---------- */
+.gl-head { position: relative; z-index: 1; padding-inline: clamp(1rem, 4vw, 4rem); }
+.gl-title { margin: 0; font: 400 clamp(2.2rem, 10vw, 4.5rem)/1 var(--display); text-transform: uppercase; color: #bf2945; }
 .gl-blades {
-  display: flex; flex-wrap: wrap; justify-content: center;
-  width: fit-content; max-width: 100%; margin: 2.25rem auto 0; gap: .75rem;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem;
+  width: fit-content; max-width: 100%; margin: var(--space) auto 0;
 }
 
-/* ---------- depth gallery: a tall scroll area, with a sticky "camera window" inside ---------- */
+/* ---------- tall scroll area with a sticky "camera window" ---------- */
 .gl-track {
   position: relative;
-  /* more photos = longer scroll */
-  height: calc(var(--n) * 75svh);
+  height: calc(var(--n) * 75svh); /* bigger = slower */
+  margin-top: calc(var(--space) - 53svh + var(--card-h) / 2);
 }
 .gl-stage {
   position: sticky; top: 0; height: 100svh; overflow: hidden;
   perspective: 1500px;
-  /* the camera drifts a little toward the cursor (--mx / --my, -1 to 1) */
   perspective-origin: calc(50% + var(--mx, 0) * 12%) calc(50% + var(--my, 0) * 10%);
   transition: perspective-origin .6s cubic-bezier(.2, .7, .2, 1);
 }
-/* soft red glow far in the distance */
+/* soft red glow (no blur filter, which is slow on phones) */
 .gl-stage::before {
-  content: ""; position: absolute; inset: 20% 10%; pointer-events: none;
-  background: radial-gradient(ellipse at center, rgba(224, 21, 47, .22), transparent 70%);
-  filter: blur(40px);
-  animation: gl-breathe 6s ease-in-out infinite;
+  content: ""; position: absolute; inset: 10% 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(224, 21, 47, .2), transparent 65%);
 }
-@keyframes gl-breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 
-/* every photo: a clean rounded card. on hover, light red corner brackets appear */
+/* ---------- photos ---------- */
 .gl-card {
-  position: absolute; top: 50%; left: 50%; margin: 0; padding: 0; border: 0; cursor: pointer;
-  --ratio: 3 / 2; /* landscape frame: try 16 / 9 for wider, 4 / 3 for taller */
-  width: min(44vw, 620px, calc(62svh * 1.5));
-  background: none; border-radius: 14px;
-  will-change: transform, opacity;
+  position: absolute; top: 50%; left: 50%; width: var(--card-w);
+  margin: 0; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer;
 }
 .gl-card img {
-  display: block; width: 100%; height: auto; aspect-ratio: var(--ratio);
-  object-fit: cover; /* every photo fills the same landscape frame (portrait shots get cropped) */
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
   border-radius: 14px; border: 1px solid rgba(224, 21, 47, .22);
   box-shadow: 0 20px 50px rgba(0, 0, 0, .55);
   transition: border-color .4s var(--ease), box-shadow .4s var(--ease);
 }
-/* the four corner brackets (8 tiny lines drawn with gradients) */
-.gl-card::after {
-  --c: #ff4d63; --len: 22px; --w: 2px;
-  content: ""; position: absolute; inset: -6px; pointer-events: none; border-radius: 18px;
-  opacity: 0; transform: scale(.97);
-  transition: opacity .4s var(--ease), transform .4s var(--ease);
-  background:
-    linear-gradient(var(--c), var(--c)) 0 0 / var(--len) var(--w),
-    linear-gradient(var(--c), var(--c)) 0 0 / var(--w) var(--len),
-    linear-gradient(var(--c), var(--c)) 100% 0 / var(--len) var(--w),
-    linear-gradient(var(--c), var(--c)) 100% 0 / var(--w) var(--len),
-    linear-gradient(var(--c), var(--c)) 0 100% / var(--len) var(--w),
-    linear-gradient(var(--c), var(--c)) 0 100% / var(--w) var(--len),
-    linear-gradient(var(--c), var(--c)) 100% 100% / var(--len) var(--w),
-    linear-gradient(var(--c), var(--c)) 100% 100% / var(--w) var(--len);
-  background-repeat: no-repeat;
-  filter: drop-shadow(0 0 6px rgba(255, 77, 99, .8));
-}
-.gl-card:hover img, .gl-card:focus-visible img { border-color: rgba(255, 77, 99, .55); box-shadow: 0 20px 50px rgba(0, 0, 0, .55), 0 0 24px rgba(224, 21, 47, .25); }
-.gl-card:hover::after, .gl-card:focus-visible::after { opacity: 1; transform: scale(1); }
 .gl-card:focus-visible { outline: none; }
+.gl-card:focus-visible img { border-color: #ff4d63; }
+
+/* red corner brackets on hover, only for devices with a mouse */
+@media (hover: hover) {
+  .gl-card::after {
+    --c: #ff4d63; --len: 22px; --w: 2px;
+    content: ""; position: absolute; inset: -6px; pointer-events: none; border-radius: 18px;
+    opacity: 0; transform: scale(.97);
+    transition: opacity .4s var(--ease), transform .4s var(--ease);
+    background:
+      linear-gradient(var(--c), var(--c)) 0 0 / var(--len) var(--w),
+      linear-gradient(var(--c), var(--c)) 0 0 / var(--w) var(--len),
+      linear-gradient(var(--c), var(--c)) 100% 0 / var(--len) var(--w),
+      linear-gradient(var(--c), var(--c)) 100% 0 / var(--w) var(--len),
+      linear-gradient(var(--c), var(--c)) 0 100% / var(--len) var(--w),
+      linear-gradient(var(--c), var(--c)) 0 100% / var(--w) var(--len),
+      linear-gradient(var(--c), var(--c)) 100% 100% / var(--len) var(--w),
+      linear-gradient(var(--c), var(--c)) 100% 100% / var(--w) var(--len);
+    background-repeat: no-repeat;
+  }
+  .gl-card:hover img { border-color: rgba(255, 77, 99, .55); box-shadow: 0 20px 50px rgba(0, 0, 0, .55), 0 0 24px rgba(224, 21, 47, .25); }
+  .gl-card:hover::after, .gl-card:focus-visible::after { opacity: 1; transform: scale(1); }
+}
 
 /* ---------- full photo dialog ---------- */
 .gl-view { border: 0; padding: 0; background: transparent; max-width: 92vw; text-align: center; }
@@ -92,27 +87,15 @@ html:has(.gl) { overflow-x: clip; }
 .gl-view img { display: block; max-width: 92vw; max-height: 80vh; margin: 0 auto 1rem; animation: gl-in .6s var(--ease); }
 @keyframes gl-in { from { opacity: 0; translate: 0 12px; } }
 
+/* ---------- phone ---------- */
 @media (max-width: 600px) {
-  .gl-card { width: min(78vw, calc(62svh * 1.5)); }
+  .gl { --space: 1.5rem; --card-w: min(88vw, 93svh); }
+  .gl-track {
+    height: calc(var(--n) * 90svh); /* bigger = each photo stays longer */
+    margin-top: calc(var(--space) - 50svh + var(--card-h) / 2);
+  }
 }
-@media (prefers-reduced-motion: reduce) { .gl *, .gl *::after, .gl-view img { animation: none !important; transition: none !important; } }
-/* ---------- even spacing: title, buttons, photos ---------- */
-.gl { --space: 2.25rem; --card-h: min(29.33vw, 413px, 62svh); }
 
-.gl-head { position: relative; z-index: 1; padding-bottom: 0; }
-.gl-blades { margin-top: var(--space); }
-
-/* move the photo area up until the first photo is one space below the buttons */
-.gl-track { margin-top: calc(var(--space) - 53svh + var(--card-h) / 2); }
-
-@media (max-width: 600px) {
-  .gl { --space: 1.5rem; --card-h: min(52vw, 62svh); }
-}
-.gl { --card-h: min(33.33vw, 467px, 62svh); }
-.gl-card { width: min(50vw, 700px, 93svh); }
-.gl-track { height: calc(var(--n) * 90svh); } /* bigger = each photo stays longer */
-
-@media (max-width: 600px) {
-  .gl { --card-h: min(58.67vw, 62svh); }
-  .gl-card { width: min(88vw, 93svh); }
+@media (prefers-reduced-motion: reduce) {
+  .gl *, .gl *::after, .gl-view img { animation: none !important; transition: none !important; }
 }
