@@ -25,13 +25,26 @@
   place-items: center;
   min-width: 11rem;
   padding: 1rem 1.5rem;
-  border: 1px solid #ffffff26;
-  border-radius: 8px;
+  border: 0px solid #ffffff26;
+  border-radius: 0px;
   transition: border-color .25s;
 }
 .r2-logo img { height: 3rem; max-width: 16rem; object-fit: contain; }
 
-/* hidden 3.0 colours, seen only on hover */
-.r2-logo:nth-child(1):hover { border-color: #0d56a4; }
-.r2-logo:nth-child(2):hover { border-color: #53a40d; }
-.r2-logo:nth-child(3):hover { border-color: #d6f700; }
+
+
+/* ---------- phones ---------- */
+@media (max-width: 768px) {
+  .r2-partners { gap: 3rem; padding: 3rem 6vw; }
+  .r2-logos { gap: 1rem; }
+  .r2-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    flex: 0 1 calc(50% - .5rem);
+    min-width: 0;
+    padding: .75rem .25rem;
+  }
+  .r2-logo img { height: 2.5rem; max-width: 100%; min-width: 0; }
+}

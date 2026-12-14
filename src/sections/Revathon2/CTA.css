@@ -18,7 +18,7 @@
 .r2-cta a {
   display: inline-block;
   padding: 1rem 2.5rem;
-  border: 1px solid #ff4d63;
+  border: 0px solid #ff4d63;
   font: 400 1rem 'Mechsuit', sans-serif;
   color: #f8f6f5;
   text-decoration: none;
@@ -26,3 +26,10 @@
 }
 .r2-cta a:hover,
 .r2-cta a:focus-visible { background: #0d56a4; border-color: #0d56a4; color: #070708; }
+
+/* ---------- phones ---------- */
+@media (max-width: 768px) {
+  .r2-cta { padding: 4rem 6vw 5rem; }
+  .r2-cta h2 { font-size: clamp(1.4rem, 7.5vw, 2.5rem); }
+  .r2-cta p { line-height: 1.6; }
+}
