@@ -1,0 +1,13 @@
+.cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .85rem 1.6rem; border: 0; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(180deg, #d4243f, #a40d0d); color: #fff;
+  font: 400 .95rem/1 "Revathon Mechsuit", "Arial Black", system-ui, sans-serif;
+  letter-spacing: .06em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+  transition: transform .2s, box-shadow .2s;
+}
+.cta:hover { transform: translateY(-2px); box-shadow: 0 0 18px rgba(224, 21, 47, .6); }
+.cta:focus-visible { outline: 2px solid #ffc4cf; outline-offset: 3px; }
+.cta[aria-pressed="false"] { background: #2a141a; }  /* tab not selected */
+
+@media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
