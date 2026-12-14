@@ -5,7 +5,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Activity,
   ArrowDownRight,
-  ArrowRight,
   Cpu,
   Layers3,
   MapPin,
