@@ -144,7 +144,6 @@
   --org-led: var(--org-diag-red);
 
   position: relative;
-  isolation: isolate;
   display: grid;
   place-items: center;
   inline-size: 100%;

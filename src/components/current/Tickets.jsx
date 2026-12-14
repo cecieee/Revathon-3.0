@@ -5,6 +5,7 @@ import ieeeBack from '../../assets/revathon3/tickets/ieee150back.webp'
 import nonIeeeFront from '../../assets/revathon3/tickets/nieee200.webp'
 import nonIeeeBack from '../../assets/revathon3/tickets/nieee200back.webp'
 import FlipCard from './tickets/FlipCard.jsx'
+import SpecularButton from './tickets/SpecularButton.jsx'
 import './Tickets.css'
 
 const cards = [
@@ -30,11 +31,18 @@ export default function Tickets({ id = 'tickets', tiers = {}, registrationUrl = 
         ))}
       </ul>
 
-      {registrationUrl ? (
-        <a className="revathon-tickets__cta" href={registrationUrl}>Register Now</a>
-      ) : (
-        <button className="revathon-tickets__cta" type="button" disabled>Register Now</button>
-      )}
+      <SpecularButton
+        className="revathon-tickets__cta"
+        href={registrationUrl}
+        disabled={!registrationUrl}
+        radius={8}
+        tint="#160b0f"
+        tintOpacity={0.92}
+        baseColor="#70404b"
+        proximity={120}
+      >
+        Register Now
+      </SpecularButton>
     </section>
   )
 }
