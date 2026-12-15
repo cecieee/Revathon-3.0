@@ -1,3 +1,4 @@
+import Hero from '../sections/Revathon2/Hero'
 import Stats from '../sections/Revathon2/Stats'
 import About from '../sections/Revathon2/About'
 import Memories from '../sections/Revathon2/Memories'
@@ -8,6 +9,7 @@ import CTA from '../sections/Revathon2/CTA'
 export default function Revathon2() {
   return (
     <>
+      <Hero/>
       <Stats />
       <About />
       <Memories />
