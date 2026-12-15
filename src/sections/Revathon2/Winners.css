@@ -1,0 +1,217 @@
+.r2-winners {
+  padding: 5rem 8vw 6rem;
+  background: #070708;
+  color: #f8f6f5;
+  text-align: center;
+}
+
+.r2-winners h2 {
+  margin: 0 0 4rem;
+  font: 400 clamp(1.6rem, 3.6vw, 3.2rem) / 1.2 'Mechsuit', sans-serif;
+  color: #f8f6f5;
+}
+.r2-winners h2 span { color: #a40d0d; }
+
+.r2-podium {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: 2.5vw;
+}
+
+/* --c is the hidden colour, shown on hover / focus */
+.r2-team { --c: #0d56a4; position: relative; transition: translate .3s; }
+.r2-team-1st { --c: #a40d0d; margin-bottom: 4rem; }
+.r2-team-3rd { --c: #53a40d; }
+.r2-team:hover, .r2-team:focus { translate: 0 -8px; outline: none; }
+
+/* card, inner border and outer border */
+.r2-team-inner {
+  position: relative;
+  overflow: hidden;
+  background: #121216;
+  border: 2px solid #ffffff1f;
+  outline: 2px solid #ffffff66;
+  outline-offset: 10px;
+  transition: border-color .3s, box-shadow .3s, outline-color .3s;
+}
+.r2-team:hover .r2-team-inner,
+.r2-team:focus .r2-team-inner {
+  border-color: color-mix(in srgb, var(--c) 45%, transparent);
+  outline-color: var(--c);
+  box-shadow: 0 0 24px -6px var(--c);
+}
+
+/* photo */
+.r2-team-photo { position: relative; aspect-ratio: 4 / 4.2; overflow: hidden; }
+.r2-team-1st .r2-team-photo { aspect-ratio: 4 / 4.8; }
+.r2-team-photo div {
+  position: absolute;
+  inset: 0;
+  background: #1b1b21 center / cover no-repeat;
+  transition: scale .5s;
+}
+.r2-team:hover .r2-team-photo div { scale: 1.08; }
+.r2-team-photo span {
+  position: absolute;
+  bottom: .75rem;
+  left: 0;
+  right: 0;
+  font: 400 1.8rem 'Mechsuit', sans-serif;
+  color: #f8f6f5;
+  text-shadow: 0 0 6px #000, 0 2px 8px #000;
+  transition: color .3s;
+}
+
+/* names */
+.r2-team ul {
+  position: relative;
+  margin: 0;
+  padding: 1rem .5rem 3.5rem;
+  min-height: 8rem;
+  list-style: none;
+  font: 400 .9rem / 2 'Mechsuit', sans-serif;
+}
+
+/* rev meter under the names */
+.r2-team ul::before,
+.r2-team ul::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 1.25rem;
+  height: 12px;
+  transform: skewX(-25deg);
+}
+.r2-team ul::before {
+  background: repeating-linear-gradient(90deg, #ffffff1f 0 10px, transparent 10px 16px);
+}
+.r2-team ul::after {
+  background: repeating-linear-gradient(90deg, var(--c) 0 10px, transparent 10px 16px);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .7s steps(16);
+}
+.r2-team:hover ul::after,
+.r2-team:focus ul::after { clip-path: inset(0); }
+
+/* cover that slides away to reveal the team */
+.r2-team-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #121216;
+  transition: translate 1.4s cubic-bezier(.76, 0, .24, 1);
+}
+.r2-team-cover b {
+  font: 400 4.5rem 'Mechsuit', sans-serif;
+  color: #f8f6f5;
+  transition: color .3s;
+}
+.r2-team-cover small { letter-spacing: .3em; text-transform: uppercase; color: #8d8a89; }
+.shown .r2-team-cover { translate: 0 -101%; }
+.r2-team-2nd.shown .r2-team-cover { transition-delay: .2s; }
+.r2-team-3rd.shown .r2-team-cover { transition-delay: .4s; }
+
+.r2-team:hover .r2-team-photo span,
+.r2-team:focus .r2-team-photo span,
+.r2-team:hover .r2-team-cover b,
+.r2-team:focus .r2-team-cover b { color: var(--c); }
+
+/* spark running around the border on hover */
+@property --a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.r2-team::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px; /* spark thickness */
+  background: conic-gradient(from var(--a), transparent 0 70%, var(--c) 90%, #fff 97%, transparent);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+.r2-team:hover::after,
+.r2-team:focus::after {
+  opacity: 1;
+  animation: r2-spark 2s linear infinite;
+}
+
+@keyframes r2-spark {
+  to { --a: 360deg; }
+}
+
+@media (max-width: 768px) {
+  .r2-podium { grid-template-columns: 1fr; gap: 3rem; }
+  .r2-team-1st { order: -1; margin-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r2-winners * { transition: none !important; }
+  .r2-team::after { display: none; }
+}
+/* HUD frame */
+.r2-team .r2-team-inner { outline: none; }
+.r2-podium { gap: max(2.5vw, 40px); }
+
+.r2-team::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  pointer-events: none;
+  background:var(--c);
+  transition: background-color .3s;
+  clip-path: polygon(evenodd,
+    /* outer edge */
+    26px 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%,
+    0 100%, 0 26px, 26px 0,
+    /* inner edge: top bar */
+    27px 2px, 12% 2px, calc(12% + 7px) 7px, calc(45% - 7px) 7px, 45% 2px,
+    /* right bar */
+    calc(100% - 2px) 2px, calc(100% - 2px) 35%,
+    calc(100% - 6px) calc(35% + 6px), calc(100% - 6px) calc(65% - 6px),
+    calc(100% - 2px) 65%,
+    /* bottom bar */
+    calc(100% - 2px) calc(100% - 27px), calc(100% - 27px) calc(100% - 2px),
+    88% calc(100% - 2px), calc(88% - 7px) calc(100% - 7px),
+    calc(55% + 7px) calc(100% - 7px), 55% calc(100% - 2px),
+    /* left bar */
+    2px calc(100% - 2px), 2px 65%, 6px calc(65% - 6px),
+    6px calc(35% + 6px), 2px 35%, 2px 27px, 27px 2px
+  );
+}
+
+.r2-team:hover::before,
+.r2-team:focus::before { background-color: var(--c); }
+
+/* names spacing */
+.r2-team li {
+  letter-spacing: 0.1em; /* Tailwind tracking-widest */
+}
+
+.r2-team li + li {
+  margin-top: .5rem;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 768px) {
+  .r2-winners { padding: 4rem 6vw 5rem; }
+  .r2-winners h2 { margin-bottom: 3rem; }
+  .r2-podium {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    max-width: 22rem;
+    margin-inline: auto;
+    padding-inline: 8px; /* room for the HUD frame */
+  }
+  .r2-team-2nd.shown .r2-team-cover,
+  .r2-team-3rd.shown .r2-team-cover { transition-delay: 0s; }
+}
