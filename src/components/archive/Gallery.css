@@ -21,7 +21,7 @@ html:has(.gl) { overflow-x: clip; }
 }
 
 .gl-head { position: relative; z-index: 1; padding-inline: clamp(1rem, 4vw, 4rem); }
-.gl-title { margin: 0; font: 400 clamp(2.2rem, 10vw, 4.5rem)/1 var(--display); text-transform: uppercase; color: #bf2945; }
+.gl-title { margin: 0; font: 400 clamp(2.2rem, 10vw, 4.5rem)/1 var(--display); text-transform: uppercase; color: #fff; }
 .gl-blades {
   display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem;
   width: fit-content; max-width: 100%; margin: var(--space) auto 0;
@@ -31,6 +31,19 @@ html:has(.gl) { overflow-x: clip; }
   border-radius: 0;
   clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
 }
+/* selected tab: white */
+.gl-blades .cta[aria-pressed="true"] {
+  background: #fff;
+  color: #070708;
+}
+/* not selected: dark, white text */
+.gl-blades .cta[aria-pressed="false"] {
+  background: #1a1a1d;
+  color: #fff;
+}
+.gl-blades .cta:hover { filter: none; }
+.gl-blades .cta[aria-pressed="true"]:hover { background: #e9e6e7; }
+.gl-blades .cta[aria-pressed="false"]:hover { background: #2a2a2e; }
 /* clip-path outer glow-um outline-um murikkum, athukond ivide vere style */
 .gl-blades .cta:hover { filter: brightness(1.25); }
 .gl-blades .cta:focus-visible { outline-offset: -5px; }

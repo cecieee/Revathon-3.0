@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 import './Winners.css'
-import first from '../../assets/revathon2/winners/1st.jpeg'
-import second from '../../assets/revathon2/winners/2nd.jpeg'
-import third from '../../assets/revathon2/winners/3rd.jpeg'
+import first from '../../assets/revathon2/winners/1st.webp'
+import second from '../../assets/revathon2/winners/2nd.webp'
+import third from '../../assets/revathon2/winners/3rd.webp'
 
 // Order is 2nd, 1st, 3rd so that 1st sits in the middle
 const teams = [
