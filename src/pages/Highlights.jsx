@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import "./Highlights.css";
 
 const fallbackPhotos = Object.values(
-  import.meta.glob("../assets/revathon2/gallery/*.{jpg,jpeg,png,webp}", {
+  import.meta.glob("../assets/revathon3/highlights/*.{jpg,jpeg,png,webp}", {
     eager: true,
     import: "default",
   })
