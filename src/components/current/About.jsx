@@ -9,6 +9,26 @@ const captions = {
   rebuild: 'Rebuild it and test the result.',
 }
 
+function PhaseTitle({ label, active, reducedMotion }) {
+  const letters = [...label]
+  const [uppercaseCount, setUppercaseCount] = useState(0)
+
+  useEffect(() => {
+    if (!active || reducedMotion) return undefined
+    const timers = letters.map((_, index) =>
+      window.setTimeout(() => setUppercaseCount(index + 1), index * 80))
+    return () => timers.forEach((timer) => window.clearTimeout(timer))
+  }, [active, label, reducedMotion])
+
+  const visibleUppercaseCount = active && reducedMotion ? letters.length : uppercaseCount
+  return (
+    <strong aria-label={label}>
+      {letters.map((letter, index) =>
+        index < visibleUppercaseCount ? letter.toUpperCase() : letter).join('')}
+    </strong>
+  )
+}
+
 export default function About({
   id = 'about',
   media = revathon3About.media,
@@ -57,10 +77,10 @@ export default function About({
       <div className="revathon-about__inner">
         <div className="revathon-about__feature">
           <div className="revathon-about__copy">
-            <p className="revathon-about__eyebrow">About Rev-A-Thon 3.0</p>
+            <p className="revathon-about__eyebrow">About REV-A-THON 3.0</p>
             <h2 id={`${id}-heading`} className="revathon-about__heading">
-              <span>Take it apart.</span>{' '}
-              <span>Build it better<span className="revathon-about__period">.</span></span>
+              <span>Take it <span className='text-[#dc2626]'>apart</span></span>{' '}
+              <span className='text-[#dc2626]'><span className='text-white'>Build it</span> better<span className="revathon-about__period">.</span></span>
             </h2>
             <p className="revathon-about__summary">
               An offline reverse-engineering hackathon by IEEE RAS SBC CEC.
@@ -134,7 +154,12 @@ export default function About({
               >
                 <span className="revathon-about__code" aria-hidden="true">{phase.code}</span>
                 <span>
-                  <strong>{phase.label}</strong>
+                  <PhaseTitle
+                    key={`${phase.id}-${phase.id === selected}`}
+                    label={phase.label}
+                    active={phase.id === selected}
+                    reducedMotion={reducedMotion}
+                  />
                   <span className="revathon-about__caption">{captions[phase.id] ?? phase.summary}</span>
                 </span>
               </button>

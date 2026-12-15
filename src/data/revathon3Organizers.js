@@ -2,8 +2,6 @@ import ieee from '../assets/revathon3/organizers/ieee.webp'
 import ieeeSbCec from '../assets/revathon3/organizers/ieee-sb-cec.webp'
 import ras from '../assets/revathon3/organizers/ras.webp'
 import zentroniq from '../assets/revathon3/organizers/zentroniq.webp'
-import arinjo from '../assets/revathon3/organizers/arinjo-logo.webp'
-
 
 export const organizerLogos = [
   { id: 'ieee', name: 'IEEE', src: ieee, width: 224, height: 66, accent: 'blue' },
@@ -22,14 +20,14 @@ export const previewPartnerLogos = [
     accent: 'green',
     href: 'https://zentroniq.in',
   },
-  {
-    id: 'arinjo',
-    name: 'Arinjo',
-    src: arinjo,
-    width: 2172,
-    height: 724,
-    href: 'https://arinjo.in',
-  },
 ]
+
+export const arinjoPromotion = {
+  name: 'Arinjo',
+  label: 'Do check out',
+  copy: 'Discover student fests, hackathons, workshops and competitions happening across all 14 districts of Kerala with Arinjo. Never miss an opportunity — explore events, track deadlines and stay updated, all in one place.',
+  buttonLabel: 'Visit Arinjo',
+  href: 'https://arinjo.in/',
+}
 
 export const partnerLogos = previewPartnerLogos

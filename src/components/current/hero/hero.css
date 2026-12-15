@@ -322,26 +322,36 @@
     left: 50%;
   }
 
-    .hero__title {
-    gap: 10px;
+  .hero__title {
+    height: clamp(60px, 18vw, 96px);
   }
 
   .hero__content {
-    padding: 100px;
+    padding: clamp(5rem, 14vh, 7rem) 1rem 2rem;
   }
 
   .hero__subtitle {
-    margin-top: 22px;
-    font-size: clamp(10px, 3vw, 12px);
+    width: 100%;
+    max-width: 100%;
+    gap: 0.4rem 0.7rem;
+    margin-top: 16px;
+    font-size: clamp(0.65rem, 2.8vw, 0.78rem);
+    letter-spacing: 0.12em;
+  }
+
+  .hero__subtitle-word:not(:last-child)::after {
+    margin-left: 0.65rem;
   }
 
   .hero__cta {
     min-width: 0;
+    max-width: calc(100vw - 2rem);
     min-height: 44px;
-    margin-top: 22px;
-     padding: 12px 20px;
-    gap: 10px;
-    font-size: 12px !important;
+    margin-top: 18px;
+    padding: 10px 16px;
+    gap: 8px;
+    font-size: clamp(10px, 3.2vw, 12px) !important;
+    letter-spacing: 0.1em;
   }
 }
 

@@ -43,6 +43,8 @@
   text-wrap: balance;
 }
 
+.dojo-clock__heading-accent { color: var(--rev-crimson); }
+
 .dojo-clock__stage {
   --gate-width: 131%;
   --gate-left: -15.5%;

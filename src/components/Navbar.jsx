@@ -609,7 +609,7 @@ export default function Navbar({ onNavigate }) {
 
             <ul ref={menuRef} id="rev-site-menu" className="rev-site-menu">
               <li className="rev-drawer-head">
-                <span className="rev-drawer-kicker">MENU // 3.0</span>
+                <span className="rev-drawer-kicker">MENU</span>
                 <button
                   type="button"
                   className="rev-drawer-close"

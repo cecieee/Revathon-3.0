@@ -3,6 +3,7 @@
   --about-paper: #e1d8cf;
   --about-red: #f05d60;
   --about-rule: #604638;
+  --about-phase-duration: 2000ms;
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -31,7 +32,8 @@
 .revathon-about__eyebrow {
   margin: 0 0 1rem;
   color: var(--about-ink);
-  font-weight: 600;
+  font-weight: 400;
+  font-family: var(--font-display, sans-serif);
   font-size: clamp(.8rem, 1.5vw, 1.18rem);
   letter-spacing: .085em;
   text-transform: uppercase;
@@ -171,15 +173,20 @@
 .revathon-about__phases button::after {
   position: absolute;
   inset: -.5px auto auto 0;
-  width: 0;
+  width: 100%;
   height: 1px;
   background: var(--about-red);
   content: "";
-  transition: width 250ms ease;
+  transform: scaleX(0);
+  transform-origin: left;
 }
 
 .revathon-about__phases button[aria-pressed="true"]::after {
-  width: 2.1rem;
+  animation: revathon-about-phase-progress var(--about-phase-duration) linear both;
+}
+
+@keyframes revathon-about-phase-progress {
+  to { transform: scaleX(1); }
 }
 
 .revathon-about__phases button:focus-visible {
@@ -189,7 +196,7 @@
 
 .revathon-about__code {
   color: #d29c80;
-  font: 600 clamp(1rem, 1.9vw, 1.55rem)/1 var(--font-mono, monospace);
+  font: 600 clamp(1rem, 1.9vw, 1.55rem)/1 var(--font-display, sans-serif);
 }
 
 .revathon-about__phases button[aria-pressed="true"] .revathon-about__code {
@@ -311,4 +318,8 @@
 @media (prefers-reduced-motion: reduce) {
   .revathon-about__word,
   .revathon-about__phases button::after { transition: none; }
+  .revathon-about__phases button[aria-pressed="true"]::after {
+    animation: none;
+    transform: scaleX(1);
+  }
 }

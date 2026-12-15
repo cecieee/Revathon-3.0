@@ -84,7 +84,7 @@ function Flap({ value }) {
 export default function Countdown({
   id = 'countdown',
   targetDate = revathon3Countdown.targetDate,
-  heading = 'Event starts in',
+  heading = <>Event <span className="dojo-clock__heading-accent">starts</span> in</>,
   statusLive = revathon3Countdown.statusLive,
 }) {
   const left = useCountdown(Date.parse(targetDate))
