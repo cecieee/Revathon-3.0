@@ -26,6 +26,14 @@ html:has(.gl) { overflow-x: clip; }
   display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem;
   width: fit-content; max-width: 100%; margin: var(--space) auto 0;
 }
+.gl-blades .cta {
+  padding-inline: 2rem;
+  border-radius: 0;
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+/* clip-path outer glow-um outline-um murikkum, athukond ivide vere style */
+.gl-blades .cta:hover { filter: brightness(1.25); }
+.gl-blades .cta:focus-visible { outline-offset: -5px; }
 
 /* ---------- tall scroll area with a sticky "camera window" ---------- */
 .gl-track {
