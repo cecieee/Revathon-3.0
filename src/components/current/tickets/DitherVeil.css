@@ -1,0 +1,41 @@
+﻿.dither-veil {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.dither-veil:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.dither-veil:focus-visible {
+  outline: 2px solid #ffc4cf;
+  outline-offset: 5px;
+}
+
+.dither-veil img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dither-veil canvas {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+}
+
+.dither-veil[data-ready="true"] img {
+  visibility: hidden;
+}
+
+.dither-veil[data-ready="true"] canvas {
+  display: block;
+}

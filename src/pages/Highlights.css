@@ -1,0 +1,52 @@
+@font-face {
+  font-family: "Revathon Mechsuit";
+  src: url("../assets/revathon3/tickets/Mechsuit.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.font-mech {
+  font-family: "Revathon Mechsuit", system-ui, sans-serif;
+}
+
+.highlights-section {
+  background-color: #070708;
+}
+
+.highlights-carousel:hover .highlights-track {
+  animation-play-state: paused;
+}
+
+@keyframes highlights-marquee-forward {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 0.5rem));
+  }
+}
+
+@keyframes highlights-marquee-reverse {
+  from {
+    transform: translateX(calc(-50% - 0.5rem));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.highlights-track-forward {
+  animation: highlights-marquee-forward 32s linear infinite;
+}
+
+.highlights-track-reverse {
+  animation: highlights-marquee-reverse 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlights-track-forward,
+  .highlights-track-reverse {
+    animation: none;
+  }
+}

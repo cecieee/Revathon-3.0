@@ -1,0 +1,23 @@
+
+.helmet-draw {
+  width: 100%;
+  max-width: 660px;
+  margin-inline: auto;
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+/* Artwork wrapper */
+.helmet-draw__art {
+  width: 100%;
+  position: relative;
+}
+
+/* SVG illumination */
+.helmet-draw__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}

@@ -1,0 +1,363 @@
+
+@font-face {
+  font-family: "Mechsuit";
+  src: url("../../../assets/revathon3/tickets/Mechsuit.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #080706;
+  color: #eee5d3;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero__bg-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.hero__bg-layer--eclipse,
+.hero__eclipse-core {
+  opacity: 0;
+  transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__bg-layer--horizon {
+  transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__bg-layer.is-visible,
+.hero__eclipse-core.is-visible {
+  opacity: 1;
+}
+
+.hero__eclipse-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(46vh, 57.5vw);
+  height: min(46vh, 57.5vw);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #080706 72%, transparent 100%);
+  pointer-events: none;
+}
+
+.hero__bottom-img {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  max-height: 65%;
+  object-fit: cover;
+  object-position: bottom center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to top, #000 50%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 50%, transparent 100%);
+}
+
+/* CLASHING SAMURAIS */
+
+.hero__clash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: clamp(16px, 4vh, 48px);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero__samurai {
+  width: clamp(240px, 52vw, 720px);
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.hero__samurai--left {
+  transform: scaleX(-1);
+  margin-right: clamp(-150px, -14vw, -55px);
+}
+
+.hero__samurai--right {
+  margin-left: clamp(-150px, -14vw, -55px);
+}
+
+/* HELMET */
+
+.hero__visual {
+  position: absolute;
+  z-index: 2;
+  width: min(78vw, 850px);
+  max-height: 95%;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__visual--active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* CONTENT */
+
+.hero__content {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+   padding-top: 170px;
+   padding-inline: clamp(16px, 5vw, 48px);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* TITLE */
+
+.hero__title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: clamp(10px, 1.5vw, 22px);
+  width: 100%;
+  max-width: 1150px;
+  height: clamp(80px, 14vw, 170px);
+  margin: 0;
+  font-family: "Mechsuit", sans-serif;
+  font-weight: normal;
+  line-height: 1.15;
+  white-space: nowrap;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(28px);
+}
+
+.hero__title-main {
+  display: inline-block;
+  font-family: "Mechsuit", sans-serif;
+  font-size: clamp(14px, 5.6vw, 58px);
+  letter-spacing: -0.035em;
+  color: #eee5d3;
+}
+
+.hero__edition {
+  display: inline-block;
+  margin: 0;
+  font-family: "Mechsuit", sans-serif;
+  font-size: clamp(13px, 5.1vw, 52px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #dc143c;
+}
+
+/* TAGLINE */
+
+.hero__subtitle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  width: fit-content;
+  max-width: 90vw;
+  margin: 20px auto 0;
+  padding: 0;
+  font-family: var(--font-display, "Orbitron", system-ui, sans-serif);
+  font-size: clamp(12px, 1.3vw, 16px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #eee5d3;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+}
+
+.hero__subtitle-word {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0;
+}
+
+.hero__subtitle-word:not(:last-child)::after {
+  content: "/";
+  margin-left: 16px;
+  color: #dc2626;
+  font-weight: 400;
+}
+
+/* CTA */
+
+.hero__cta {
+  position: relative;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  min-width: 220px;
+  min-height: 52px;
+  margin-top: 28px;
+  padding: 14px 32px;
+
+  background: #eee5d3 !important;
+  border: 2px solid #dc2626 !important;
+  border-radius: 4px;
+  color: #080706 !important;
+
+  font-family: "Mechsuit", sans-serif !important;
+  font-size: 13px !important;
+  white-space: nowrap;
+  font-weight: normal;
+  letter-spacing: 0.14em;
+  text-decoration: none !important;
+
+  pointer-events: auto;
+  cursor: pointer;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+
+  box-shadow:
+    4px 4px 0 #dc2626,
+    0 0 28px rgba(220, 38, 38, 0.35);
+
+  transition:
+    background 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 180ms ease,
+    color 220ms ease;
+}
+
+.hero__cta-arrow {
+  display: inline-block;
+  font-size: 20px;
+  transition: transform 220ms ease;
+}
+
+.hero__cta:hover {
+  background: #ff234e !important;
+  border-color: #ff4969 !important;
+  color: #fff !important;
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 18px rgba(220, 20, 60, 0.5),
+    0 0 42px rgba(220, 20, 60, 0.25);
+}
+
+.hero__cta:hover .hero__cta-arrow {
+  transform: translate(4px, -4px);
+}
+
+.hero__cta:active {
+  transform: translateY(1px) scale(0.95);
+  background: #a90e2e !important;
+}
+
+.hero__cta:focus-visible {
+  outline: 2px solid #eee5d3;
+  outline-offset: 5px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .hero__visual {
+    width: min(90vw, 760px);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .hero__visual {
+    width: 115vw;
+    max-width: 560px;
+    left: 50%;
+  }
+
+    .hero__title {
+    gap: 10px;
+  }
+
+  .hero__content {
+    padding: 100px;
+  }
+
+  .hero__subtitle {
+    margin-top: 22px;
+    font-size: clamp(10px, 3vw, 12px);
+  }
+
+  .hero__cta {
+    min-width: 0;
+    min-height: 44px;
+    margin-top: 22px;
+     padding: 12px 20px;
+    gap: 10px;
+    font-size: 12px !important;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__title,
+  .hero__subtitle,
+  .hero__cta {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .hero__cta,
+  .hero__cta-arrow {
+    transition: none;
+  }
+}

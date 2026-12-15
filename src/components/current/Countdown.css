@@ -1,0 +1,260 @@
+@font-face {
+  font-family: "Revathon Mechsuit";
+  src: url("../../assets/revathon3/tickets/Mechsuit.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.dojo-clock {
+  --dojo-paper: #f3e8d2;
+  --dojo-panel: #161411;
+  --dojo-background: #070708;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(2.7rem, 6.5vw, 6rem) clamp(2.35rem, 6vw, 5.5rem);
+  background:
+    radial-gradient(ellipse at 50% 53%, #22120d42, transparent 67%),
+    var(--dojo-background);
+  color: var(--dojo-paper);
+}
+
+.dojo-clock::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='177' height='177'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  opacity: .15;
+  mask-image: radial-gradient(ellipse, black, transparent 78%);
+  pointer-events: none;
+  content: "";
+}
+
+.dojo-clock__heading {
+  position: relative;
+  max-inline-size: calc(100% - 2rem);
+  margin: 0 auto clamp(.6rem, 2vw, 1.45rem);
+  font: 400 clamp(1rem, 4.5vw, 2.6rem)/1.24 "Revathon Mechsuit", var(--font-display, sans-serif);
+  letter-spacing: .02em;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: .06em -.065em 0 #b5a35932;
+  text-wrap: balance;
+}
+
+.dojo-clock__stage {
+  --gate-width: 131%;
+  --gate-left: -15.5%;
+  --board-left: 5.1%;
+  --board-width: 89.8%;
+  --board-top: 32.5%;
+  --board-height: 38%;
+  --labels-top: 77.3%;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 1.35;
+  inline-size: min(calc(100% - 1.65rem), 41rem);
+  margin-inline: auto;
+  overflow: clip;
+}
+
+.dojo-clock__gate {
+  position: absolute;
+  inset: 0 auto auto var(--gate-left);
+  display: block;
+  inline-size: var(--gate-width);
+  max-inline-size: none;
+  block-size: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.dojo-clock__board,
+.dojo-clock__labels {
+  position: absolute;
+  inset-inline-start: var(--board-left);
+  inline-size: var(--board-width);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.dojo-clock__board {
+  --panel-radius: clamp(2px, 1.1cqw, 12px);
+  --plate-ink: #171511;
+  --plate-top: linear-gradient(#22201a, #141310 90%, #120e0b);
+  --plate-bottom: linear-gradient(#171410, #211d16 25%, #14130f);
+  inset-block-start: var(--board-top);
+  block-size: var(--board-height);
+  padding: clamp(2px, .4cqw, 6px);
+  gap: clamp(1px, .35cqw, 4px);
+  border: 1px solid #60432c69;
+  background: #080605;
+  box-shadow: 0 0 0 1px #100a07, inset 0 0 1rem #000;
+}
+
+.dojo-clock__board:not(.dojo-clock__live)::after {
+  position: absolute;
+  z-index: 5;
+  inset: calc(50% - .65px) 0 auto;
+  block-size: clamp(1px, .16cqw, 2px);
+  background: linear-gradient(90deg, #2c1712, #ba503b 22%, #9e392c 72%, #371910);
+  box-shadow: 0 0 .36rem #d444275b, 0 1px 1px #000;
+  pointer-events: none;
+  content: "";
+}
+
+.dojo-clock__plate {
+  position: relative;
+  min-inline-size: 0;
+  border: 1px solid #8b6a4c37;
+  border-radius: var(--panel-radius);
+  background: var(--plate-top) top / 100% 50% no-repeat,
+              var(--plate-bottom) bottom / 100% 50% no-repeat,
+              var(--plate-ink);
+  box-shadow: inset 0 0 .7rem #0006;
+  perspective: 400px;
+}
+
+.dojo-clock__plate::after {
+  position: absolute;
+  z-index: 6;
+  inset: 47% 0 auto;
+  block-size: 6%;
+  background:
+    linear-gradient(#b09478, #392e24 42%, #584937 53%, #251a11) left / clamp(1px, .55cqw, 6px) 100% no-repeat,
+    linear-gradient(#b09478, #392e24 42%, #584937 53%, #251a11) right / clamp(1px, .55cqw, 6px) 100% no-repeat;
+  pointer-events: none;
+  content: "";
+}
+
+.dojo-clock__figures {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5%;
+  filter: drop-shadow(0 .07em .11em #000);
+}
+
+.dojo-clock__figures svg {
+  inline-size: 31%;
+  max-block-size: 81%;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  overflow: visible;
+}
+
+.dojo-clock__figures[data-extended] svg { inline-size: 22%; }
+
+.dojo-clock__turn {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dojo-clock__leaf {
+  position: absolute;
+  inset-inline: 0;
+  block-size: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.dojo-clock__leaf .dojo-clock__figures { block-size: 200%; }
+
+.dojo-clock__leaf--out {
+  z-index: 2;
+  inset-block-start: 0;
+  border-radius: var(--panel-radius) var(--panel-radius) 0 0;
+  background: var(--plate-top);
+  transform-origin: 50% 100%;
+  animation: dojo-flap-out 165ms cubic-bezier(.55,.11,.92,.57) both;
+}
+
+.dojo-clock__leaf--in,
+.dojo-clock__leaf--old-bottom {
+  inset-block-end: 0;
+  border-radius: 0 0 var(--panel-radius) var(--panel-radius);
+  background: var(--plate-bottom);
+}
+.dojo-clock__leaf--in .dojo-clock__figures,
+.dojo-clock__leaf--old-bottom .dojo-clock__figures { inset: auto 0 0; }
+
+.dojo-clock__leaf--in {
+  z-index: 3;
+  transform-origin: 50% 0%;
+  animation: dojo-flap-in 190ms cubic-bezier(.16,.53,.31,1) 165ms both;
+}
+.dojo-clock__leaf--old-bottom {
+  animation: dojo-flap-hide 0s 165ms both;
+}
+
+@keyframes dojo-flap-out { to { transform: rotateX(-90deg); visibility: hidden; } }
+@keyframes dojo-flap-in { from { transform: rotateX(90deg); } to { transform: rotateX(0); } }
+@keyframes dojo-flap-hide { to { visibility: hidden; } }
+
+.dojo-clock__labels {
+  inset-block-start: var(--labels-top);
+  color: var(--dojo-paper);
+  padding-inline: clamp(2px, .4cqw, 6px);
+  gap: clamp(1px, .35cqw, 4px);
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px #000;
+  font: 700 clamp(.58rem, 2.65cqw, 1.16rem)/1.15 var(--font-ui, system-ui, sans-serif);
+  letter-spacing: .075em;
+}
+
+.dojo-clock__live {
+  place-items: center;
+  grid-template-columns: 1fr;
+  margin: 0;
+  text-align: center;
+  padding-inline: 8%;
+  font: 600 clamp(.9rem, 4.5cqw, 2.2rem)/1.2 var(--font-ui, system-ui, sans-serif);
+}
+
+@media (min-width: 45rem) {
+  .dojo-clock__stage {
+    --gate-width: 100%;
+    --gate-left: 0%;
+    --board-left: 15.7%;
+    --board-width: 68.6%;
+    aspect-ratio: 1.8;
+    inline-size: min(92vw, 66rem);
+  }
+  .dojo-clock__labels { font-size: clamp(.73rem, 1.95cqw, 1.28rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dojo-clock__turn { display: none; }
+}
+
+@media (forced-colors: active) {
+  .dojo-clock__gate { display: none; }
+  .dojo-clock__board, .dojo-clock__labels { color: CanvasText; background: Canvas; }
+  .dojo-clock__plate { border: 1px solid CanvasText; }
+  .dojo-clock__turn { display: none; }
+}
+
+/* Compress the sides instead of cropping off the roof tips on phones. */
+@media (width < 45rem) and (forced-colors: none) {
+  .dojo-clock__stage {
+    --board-left: 7%;
+    --board-width: 86%;
+  }
+
+  .dojo-clock__gate { display: none; }
+
+  .dojo-clock__stage::before {
+    position: absolute;
+    inset: 0;
+    border-image: url("../../assets/revathon3/countdown/dojo-shutter.webp")
+      0 15% fill / 0 6% / 0 stretch;
+    pointer-events: none;
+    content: "";
+  }
+}
