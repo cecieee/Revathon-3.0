@@ -7,7 +7,7 @@ import {
   useShouldReduceMotion,
 } from '@animate-ui/react/utils/motion';
 import { usePageVisible } from '@animate-ui/react/utils/use-page-visible';
-import { cn } from 'cn';
+import { cn } from "../../../lib/utils";
 
 const StarsInViewContext = React.createContext(true);
 

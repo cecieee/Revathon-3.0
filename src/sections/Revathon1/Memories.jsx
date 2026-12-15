@@ -97,7 +97,7 @@ export default function Memories() {
     >
       <div className="r2-memories-view">
         <h2>
-          <span>Memories</span> from Rev-a-thon 2.0
+          <span>Memories</span> from Rev-a-thon 1.0
         </h2>
 
         <div className="r2-ring">

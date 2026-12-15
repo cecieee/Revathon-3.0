@@ -1,5 +1,5 @@
 
-import { StarsBackground } from "@/components/animate-ui/backgrounds/stars";
+import { StarsBackground } from "../../components/animate-ui/backgrounds/stars";
 import "./ArchiveHero.css";
 import Robot3D from "./Robot/Robot3D";
 
