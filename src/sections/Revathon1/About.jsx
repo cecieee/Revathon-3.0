@@ -1,4 +1,5 @@
 import './About.css'
+import aboutImage from '../../assets/revathon1/About-rev1.png'
 
 export default function About() {
   return (
@@ -27,8 +28,8 @@ export default function About() {
 
       <img
         className="r2-about-art"
-        src="/assets/revathon2/about-parts.png"
-        alt="Exploded view of a machine's parts"
+        src={aboutImage}
+        alt="Revathon 1.0 about section artwork"
       />
     </section>
   )
