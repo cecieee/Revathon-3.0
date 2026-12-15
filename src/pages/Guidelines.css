@@ -217,3 +217,26 @@ body:has(.gd) { background: #070708; }
 @media (min-width: 601px) {
   .gd summary { font-size: clamp(.75rem, .45rem + .7vw, 1rem); }     /* topics, laptop */
 }
+/* ===== DROPDOWN LAG + PHONE WIDTH ===== */
+/* no height animation; only the text fades in */
+@media (prefers-reduced-motion: no-preference) {
+  .gd details::details-content { transition: none; }
+  .gd details[open] ul { animation: gd-reveal .22s ease-out; }
+}
+@keyframes gd-reveal { from { opacity: 0; transform: translateY(-6px); } }
+
+/* phone: bars take 92% of the screen */
+@media (max-width: 600px) {
+  .gd .gd-stage { width: 92vw; max-width: 92vw; min-width: 0; margin-inline: auto; }
+  .gd ul { padding-inline: 1.1rem; line-height: 1.55; }
+}
+/* ===== PHONE: arrow inset + title fit ===== */
+@media (max-width: 600px) {
+  .gd .gd-title { font-size: 8.3vw; }
+
+  .gd summary {
+    padding-left: 1.25rem;
+    padding-right: 1.75rem; /* pulls the arrow away from the slanted edge */
+    font-size: clamp(.55rem, 2.65vw, .85rem);
+  }
+}

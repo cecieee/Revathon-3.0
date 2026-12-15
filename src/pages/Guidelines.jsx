@@ -32,28 +32,33 @@ const SHARDS = [
 // Mouse: hover or click. Touch and keyboard: tap / Enter, handled by <details> itself.
 let hoverTimer
 
-// opens after the mouse rests for a moment, so passing over does nothing
+function stopHoverTimer() {
+  clearTimeout(hoverTimer)
+  hoverTimer = null
+}
+
 function openOnHover(e) {
   if (e.pointerType !== 'mouse') return
   const details = e.currentTarget.parentElement
-  clearTimeout(hoverTimer)
-  if (details.open || details.dataset.clicked) return
+  // don't restart the timer on every mouse movement
+  if (details.open || details.dataset.clicked || hoverTimer) return
   hoverTimer = setTimeout(() => {
+    hoverTimer = null
     details.open = true
     details.dataset.hoverAt = Date.now()
-  }, 120)
+  }, 60)
 }
 
 // after the pointer leaves, hover can open this topic again
 function resetHover(e) {
-  clearTimeout(hoverTimer)
+  stopHoverTimer()
   delete e.currentTarget.parentElement.dataset.clicked
 }
 
 // click opens and closes as usual
 function handleClick(e) {
   const details = e.currentTarget.parentElement
-  clearTimeout(hoverTimer)
+  stopHoverTimer()
   details.dataset.clicked = 'yes' // so hover does not reopen what was just closed
   // a click right after hover opened it should not shut it again
   if (details.open && Date.now() - details.dataset.hoverAt < 400) e.preventDefault()
