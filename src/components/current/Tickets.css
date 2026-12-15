@@ -12,22 +12,10 @@
   isolation: isolate;
   overflow: hidden;
   padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 5vw, 4rem);
-  background:
-    linear-gradient(#070708, transparent 15%, transparent 85%, #070708),
-    radial-gradient(ellipse at 50% 45%, #210b10 0%, #10080a 36%, #070708 72%);
+  background: #070708;
   color: #f8f6f5;
   text-align: center;
   font: 1rem/1.5 system-ui, sans-serif;
-}
-
-.revathon-tickets::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
-  opacity: 0.15;
-  pointer-events: none;
-  content: "";
 }
 
 .revathon-tickets .revathon-tickets__heading {

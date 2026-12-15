@@ -1,17 +1,14 @@
 import {
   organizerLogos,
-  partnerPromotion,
   previewPartnerLogos,
 } from '../../data/revathon3Organizers.js'
 import './Organizers.css'
 
 function LogoCard({ item }) {
-  const { id, name, src, width, height, href, accent = 'red' } = item
+  const { id, name, src, width, height, href } = item
 
   const inner = (
-    <span className="revathon-organizers__frame" data-accent={accent}>
-      <span className="revathon-organizers__led" aria-hidden="true" />
-      
+    <span className="revathon-organizers__frame">
       <span className="revathon-organizers__logo-box">
         <img src={src} alt={name} width={width} height={height} decoding="async" />
       </span>
@@ -50,7 +47,7 @@ function LogoRow({ logos, variant, showTag = false }) {
 export default function Organizers({
   organizers = organizerLogos,
   partners = previewPartnerLogos,
-  promotion = partnerPromotion,
+  promotion,
 }) {
   return (
     <section
@@ -81,7 +78,7 @@ export default function Organizers({
                 id="organizers-partners-heading"
                 className="revathon-organizers__heading revathon-organizers__heading--sub"
               >
-                Technical <span>Partner</span>
+                Technical <span>Partners</span>
               </h3>
             </header>
             <LogoRow logos={partners} variant="partners" showTag />
@@ -100,7 +97,15 @@ export default function Organizers({
                       {promotion.label}
                     </span>
                     <span className="revathon-organizers__promo-brand">
-                      {promotion.name}
+                      {promotion.logo ? (
+                        <img
+                          src={promotion.logo.src}
+                          width={promotion.logo.width}
+                          height={promotion.logo.height}
+                          alt={promotion.name}
+                          decoding="async"
+                        />
+                      ) : promotion.name}
                     </span>
                     <span className="revathon-organizers__promo-copy">
                       {promotion.copy}
