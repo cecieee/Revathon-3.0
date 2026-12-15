@@ -1,9 +1,10 @@
-// Temporary: shows only the gallery while you finalise the design.
-import Gallery from './components/archive/Gallery'
+
+import Guidelines from './pages/Guidelines'
 
 export default function App() {
-  return <Gallery />
+  return <Guidelines />
 }
+
 /*
 import Guidelines from './pages/Guidelines'
 
