@@ -161,6 +161,10 @@
   .loading-content {
     padding-inline: 24px;
   }
+
+  .loading-progress {
+    width: min(180px, 56vw);
+  }
 }
 
 /* Small mobile screens */

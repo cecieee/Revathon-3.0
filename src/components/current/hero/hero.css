@@ -152,6 +152,7 @@
 /* TITLE */
 
 .hero__title {
+  position: relative;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -170,6 +171,25 @@
   opacity: 0;
   visibility: hidden;
   transform: translateY(28px);
+}
+
+.hero__title-text {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hero__title-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
 }
 
 .hero__title-main {
@@ -324,6 +344,10 @@
 
   .hero__title {
     height: clamp(60px, 18vw, 96px);
+  }
+
+  .hero__title .tech-text {
+    transform: scale(1.1);
   }
 
   .hero__content {

@@ -181,23 +181,28 @@ export default function Hero({ startAnimation = false }) {
       {/* EVENT BRANDING */}
       <div className="hero__content">
         <h1 ref={titleRef} className="hero__title">
-          <TechText
-            text="REV-A-THON 3.0"
-            fontFamily='"Mechsuit", sans-serif'
-            fontWeight={400}
-            fontSize={120}
-            letterSpacing={0.02}
-            color="#eee5d3"
-            accentColor={["#ef4444", "#3b82f6", "#eab308", "#22c55e"]}
-            reveal="letter"
-            dashLength={4}
-            dashGap={2}
-            specks={15}
-            intro="none"
-            lineStyle="solid"
-            clickKick
-            guides={false}
-          />
+          <span className="hero__title-text">
+            REV-A-THON 3.0 — Reverse Engineering Hackathon in Kerala
+          </span>
+          <span className="hero__title-canvas" aria-hidden="true">
+            <TechText
+              text="REV-A-THON 3.0"
+              fontFamily='"Mechsuit", sans-serif'
+              fontWeight={400}
+              fontSize={120}
+              letterSpacing={0.02}
+              color="#eee5d3"
+              accentColor={["#ef4444", "#3b82f6", "#eab308", "#22c55e"]}
+              reveal="letter"
+              dashLength={4}
+              dashGap={2}
+              specks={15}
+              intro="none"
+              lineStyle="solid"
+              clickKick
+              guides={false}
+            />
+          </span>
         </h1>
 
         <p ref={subtitleRef} className="hero__subtitle">
