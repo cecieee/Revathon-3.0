@@ -1,4 +1,4 @@
-import { ArchiveHero } from '../sections/ArchiveHero/ArchiveHero';
+import { ArchiveHero1 } from '../sections/ArchiveHero/ArchiveHero1';
 import Stats from '../sections/Revathon1/Stats'
 import About from '../sections/Revathon1/About'
 import Memories from '../sections/Revathon1/Memories'
@@ -9,7 +9,7 @@ import CTA from '../sections/Revathon1/CTA'
 export default function Revathon1() {
   return (
     <>
-      <ArchiveHero/>
+      <ArchiveHero1/>
       <Stats />
       <About />
       <Memories />

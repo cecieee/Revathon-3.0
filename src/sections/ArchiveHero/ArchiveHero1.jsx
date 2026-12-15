@@ -3,7 +3,7 @@ import { StarsBackground } from "../../components/animate-ui/backgrounds/stars";
 import "./ArchiveHero.css";
 import Robot3D from "./Robot/Robot3D";
 
-export function ArchiveHero() {
+export function ArchiveHero1() {
   const handleExplore = (e) => {
     e.preventDefault();
     document
@@ -28,7 +28,7 @@ export function ArchiveHero() {
       {/* Foreground content */}
       <div className="archive-hero__content">
         <div className="archive-hero__edition">
-          <h2>REV-A-THON 2.0</h2>
+          <h2>REV-A-THON 1.0</h2>
           <a href="#r2-about" onClick={handleExplore} className="archive-hero__explore">
             EXPLORE
             <span aria-hidden="true">

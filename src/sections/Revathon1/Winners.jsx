@@ -33,7 +33,7 @@ export default function Winners() {
   return (
     <section className="r2-winners">
       <h2>
-        <span>Winners</span> of Rev-a-thon 2.0
+        <span>Winners</span> of Rev-a-thon 1.0
       </h2>
 
       <div className="r2-podium" ref={sectionRef}>
