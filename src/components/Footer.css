@@ -424,6 +424,12 @@
   .revathon-footer__contacts .revathon-footer__contact-name {
     margin-inline-end: 0;
   }
+
+  .revathon-footer__outline {
+    align-self: center;
+    margin-block-end: 0;
+    -webkit-text-stroke-color: rgba(191, 92, 111, 0.24);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

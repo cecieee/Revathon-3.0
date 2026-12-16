@@ -1,4 +1,5 @@
 import {
+  arinjoPromotion,
   organizerLogos,
   previewPartnerLogos,
 } from '../../data/revathon3Organizers.js'
@@ -47,7 +48,7 @@ function LogoRow({ logos, variant, showTag = false }) {
 export default function Organizers({
   organizers = organizerLogos,
   partners = previewPartnerLogos,
-  promotion,
+  promotion = arinjoPromotion,
 }) {
   return (
     <section
@@ -82,45 +83,31 @@ export default function Organizers({
               </h3>
             </header>
             <LogoRow logos={partners} variant="partners" showTag />
-
-            {promotion && (
-              <div className="revathon-organizers__promo">
-                <a
-                  className="revathon-organizers__promo-link"
-                  href={promotion.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${promotion.name}: ${promotion.copy} (opens in a new tab)`}
-                >
-                  <span className="revathon-organizers__promo-main">
-                    <span className="revathon-organizers__promo-kicker">
-                      {promotion.label}
-                    </span>
-                    <span className="revathon-organizers__promo-brand">
-                      {promotion.logo ? (
-                        <img
-                          src={promotion.logo.src}
-                          width={promotion.logo.width}
-                          height={promotion.logo.height}
-                          alt={promotion.name}
-                          decoding="async"
-                        />
-                      ) : promotion.name}
-                    </span>
-                    <span className="revathon-organizers__promo-copy">
-                      {promotion.copy}
-                    </span>
-                  </span>
-                  <span className="revathon-organizers__promo-cta">
-                    <span>arinjo.in</span>
-                    <span className="revathon-organizers__promo-arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </span>
-                </a>
-              </div>
-            )}
           </section>
+        )}
+
+        {promotion && (
+          <aside className="revathon-organizers__promo" aria-labelledby="arinjo-promo-heading">
+            <div className="revathon-organizers__promo-main">
+              <h4 id="arinjo-promo-heading" className="revathon-organizers__promo-kicker">
+                {promotion.label}{' '}
+                <span className="revathon-organizers__promo-brand">{promotion.name}</span>
+              </h4>
+              <p className="revathon-organizers__promo-copy">{promotion.copy}</p>
+            </div>
+            <a
+              className="revathon-organizers__promo-cta"
+              href={promotion.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${promotion.buttonLabel}: ${promotion.name} (opens in a new tab)`}
+            >
+              <span>{promotion.buttonLabel}</span>
+              <span className="revathon-organizers__promo-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </aside>
         )}
       </div>
     </section>

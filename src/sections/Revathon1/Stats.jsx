@@ -3,7 +3,7 @@ import './Stats.css'
 // Replace the two dashes with 2.0's real numbers
 const stats = [
   { value: '200', suffix: '+', label: 'Participants' },
-  { value: '60', suffix: '+', label: 'Teams' },
+  { value: '20', suffix: '+', label: 'Teams' },
   { value: '24', label: 'Hours' },
   { prefix: '₹', value: '50', suffix: 'K', label: 'Prizes' },
 ]

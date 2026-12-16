@@ -291,7 +291,7 @@
 
 .rev-header:not(.is-wide) .rev-site-menu[popover] {
   opacity: 0;
-  translate: 100% 0;
+  translate: 0 100%;
   transition:
     display 0.32s,
     overlay 0.32s,
@@ -317,7 +317,7 @@
 @starting-style {
   .rev-header:not(.is-wide) .rev-site-menu:is(:popover-open, .\:popover-open) {
     opacity: 0;
-    translate: 100% 0;
+    translate: 0 100%;
   }
 }
 
@@ -530,6 +530,200 @@
   letter-spacing: 0.18em;
   color: rgba(244, 244, 245, 0.42);
   text-align: center;
+}
+
+/* Minimal bottom-sheet mobile navigation */
+.rev-header:not(.is-wide) .rev-bar-inner {
+  min-block-size: 0;
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.rev-header:not(.is-wide) {
+  --rev-mobile-edge: clamp(0.5rem, 2.5dvw, 1.25rem);
+  padding-inline: var(--rev-mobile-edge);
+  padding-block-start: 0;
+}
+
+.rev-header:not(.is-wide) .rev-bar::before {
+  inset-inline: calc(-1 * var(--rev-mobile-edge));
+  inset-block-start: 0;
+  inset-block-end: -1.25rem;
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px) saturate(145%);
+}
+
+.rev-header:not(.is-wide) .rev-menu-btn {
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  border-color: rgba(255, 255, 255, 0.16);
+  border-radius: 2px;
+  background: #0b0b10;
+}
+
+.rev-header:not(.is-wide) .rev-menu-btn[aria-expanded="true"] {
+  border-color: rgba(220, 38, 38, 0.7);
+  background: #0b0b10;
+}
+
+.rev-header:not(.is-wide) .rev-site-menu {
+  inset-block: auto 0;
+  inset-inline: 0;
+  inline-size: 100dvw;
+  max-inline-size: 100dvw;
+  block-size: auto;
+  max-block-size: 82dvh;
+  padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  border: 0;
+  border-block-start: 1px solid rgba(220, 38, 38, 0.28);
+  border-radius: 10px 10px 0 0;
+  background: #08080c;
+  box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.46);
+  translate: 0 100%;
+}
+
+.rev-header:not(.is-wide) .rev-site-menu::backdrop {
+  background: rgba(3, 3, 6, 0.56);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.rev-header:not(.is-wide) .rev-drawer-head {
+  padding: 0.25rem 0 0.85rem;
+  border-block-end-color: rgba(255, 255, 255, 0.08);
+  background: transparent;
+}
+
+.rev-header:not(.is-wide) .rev-drawer-kicker {
+  color: rgba(244, 244, 245, 0.72);
+  font-family: var(--font-ui, sans-serif);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+}
+
+.rev-header:not(.is-wide) .rev-drawer-close {
+  border-radius: 2px;
+  border-color: rgba(255, 255, 255, 0.12);
+  background: transparent;
+}
+
+.rev-header:not(.is-wide) .rev-drawer-head + .rev-item-nav {
+  margin-block-start: 0;
+}
+
+.rev-header:not(.is-wide) .rev-item-nav {
+  border-block-end-color: rgba(255, 255, 255, 0.06);
+  --rev-item-accent: var(--rev-crimson) !important;
+}
+
+.rev-header:not(.is-wide) .rev-link,
+.rev-header:not(.is-wide) .rev-dropdown-trigger {
+  min-block-size: 3.15rem;
+  padding: 0.7rem 0.25rem;
+  font-family: var(--font-ui, system-ui, sans-serif);
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.rev-header:not(.is-wide) .rev-item-nav > :is(.rev-link, .rev-dropdown-trigger)::before {
+  display: none;
+}
+
+.rev-header:not(.is-wide) .rev-link:is(.target-current, [aria-current="location"], [aria-current="page"]) {
+  background: transparent;
+  color: #fff;
+  box-shadow: inset 2px 0 0 var(--rev-crimson);
+}
+
+.rev-header:not(.is-wide) .rev-dropdown-list {
+  margin: 0 0 0.65rem 0.25rem;
+  padding-inline: 0.9rem 0;
+  border-inline-start-color: rgba(220, 38, 38, 0.8);
+}
+
+.rev-header:not(.is-wide) .rev-item-cta {
+  margin-block-start: 0.75rem;
+  padding: 0.75rem 0 0.25rem;
+  border-block-start-color: rgba(255, 255, 255, 0.08);
+  background: transparent;
+}
+
+.rev-header:not(.is-wide) .rev-cta-mobile {
+  min-block-size: 2.9rem;
+  border-radius: 2px;
+  background: transparent;
+  color: #f4f4f5;
+  box-shadow: none;
+  font-family: "Revathon Mechsuit", var(--font-display), system-ui, sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+}
+
+.rev-header:not(.is-wide) .rev-cta-mobile .rev-cta-arrow {
+  color: #ef233c;
+}
+
+.rev-header:not(.is-wide) .rev-cta-mobile:hover {
+  border-color: var(--rev-crimson);
+  background: rgba(220, 38, 38, 0.08);
+  color: #fff;
+  transform: none;
+  box-shadow: none;
+}
+
+.rev-header:not(.is-wide) .rev-link::after,
+.rev-header:not(.is-wide) .rev-dropdown-trigger::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.25rem;
+  inset-block-end: 0.45rem;
+  inline-size: 0;
+  block-size: 1px;
+  margin: 0;
+  background: var(--rev-crimson);
+  transition: inline-size 0.18s ease;
+}
+
+.rev-header:not(.is-wide) .rev-link:hover,
+.rev-header:not(.is-wide) .rev-link:focus-visible,
+.rev-header:not(.is-wide) .rev-dropdown-trigger:hover,
+.rev-header:not(.is-wide) .rev-dropdown-trigger:focus-visible {
+  background: transparent;
+  color: #fff;
+  box-shadow: none;
+}
+
+.rev-header:not(.is-wide) .rev-link:hover::after,
+.rev-header:not(.is-wide) .rev-link:focus-visible::after,
+.rev-header:not(.is-wide) .rev-dropdown-trigger:hover::after,
+.rev-header:not(.is-wide) .rev-dropdown-trigger:focus-visible::after {
+  inline-size: 1.1rem;
+}
+
+.rev-header:not(.is-wide) .rev-link:is(.target-current, [aria-current="location"], [aria-current="page"]) {
+  background: #f4f4f5;
+  color: var(--rev-crimson);
+  box-shadow: none;
+}
+
+.rev-header:not(.is-wide) .rev-dropdown-trigger[aria-expanded="true"] {
+  background: transparent;
+  color: #fff;
+  box-shadow: none;
+}
+
+.rev-header:not(.is-wide) .rev-link:is(.target-current, [aria-current="location"], [aria-current="page"])::after {
+  inline-size: 0;
+}
+
+.rev-header:not(.is-wide) .rev-dropdown-trigger[aria-expanded="true"]::after {
+  inline-size: 2rem;
 }
 
 @supports (interpolate-size: allow-keywords) {
@@ -993,6 +1187,8 @@
   .rev-site-menu::before,
   .rev-link,
   .rev-dropdown-trigger,
+  .rev-header:not(.is-wide) .rev-link::after,
+  .rev-header:not(.is-wide) .rev-dropdown-trigger::after,
   .rev-slot-top,
   .rev-slot-bottom,
   .rev-chevron,

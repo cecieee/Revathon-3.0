@@ -2,8 +2,8 @@ export const revathon3FooterContact = {
   copyright: '© 2027 IEEE Student Branch CEC. All rights reserved.',
   email: 'rassbccec@gmail.com',
   contacts: [
-    { label: 'Ashna Sunil (Chairperson)', value: '+91 9188821690', href: 'tel:+919188821690' },
-    { label: 'Rishikesh J (Vice Chairperson)', value: '+91 94967 70497', href: 'tel:+919496770497' },
+    { label: 'Parvathy Vinayan', value: '+91 70347 42769', href: 'tel:+917034742769' },
+    { label: 'Jotham Koshy Philip', value: '+91 79075 81263', href: 'tel:+917907581263' },
   ],
   socialLinks: [
     { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/ieeerascec/' },
