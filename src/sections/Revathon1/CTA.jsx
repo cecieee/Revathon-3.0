@@ -1,8 +1,7 @@
 
 import "./CTA.css";
 
-// Replace with your actual registration URL
-const REGISTER_LINK = "#";
+const REGISTER_LINK = "https://forms.gle/75iz7AVxSNPN5oJw6";
 
 export default function CTA() {
   return (
@@ -16,7 +15,12 @@ export default function CTA() {
         January 23 and 24, 2027. Join the next round of reverse engineering.
       </p>
 
-      <a href={REGISTER_LINK}>
+      <a
+        href={REGISTER_LINK}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Register now for REV-A-THON 3.0 (opens in a new tab)"
+      >
         REGISTER NOW
         <span aria-hidden="true">→</span>
       </a>

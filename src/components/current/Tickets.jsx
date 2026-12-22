@@ -14,7 +14,11 @@ const cards = [
   { category: 'Non-IEEE Members', price: '₹200', access: 'Open Access', front: nonIeeeBack, back: nonIeeeFront },
 ]
 
-export default function Tickets({ id = 'tickets', tiers = {}, registrationUrl = tiers.ieee?.registrationUrl }) {
+const REGISTRATION_URL = 'https://forms.gle/75iz7AVxSNPN5oJw6'
+
+export default function Tickets({ id = 'tickets', tiers = {}, registrationUrl = tiers.ieee?.registrationUrl ?? REGISTRATION_URL }) {
+  const isRegistrationOpen = Boolean(registrationUrl)
+
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="revathon-tickets">
       <h2 id={`${id}-heading`} className="revathon-tickets__heading">
@@ -34,7 +38,10 @@ export default function Tickets({ id = 'tickets', tiers = {}, registrationUrl = 
       <SpecularButton
         className="revathon-tickets__cta"
         href={registrationUrl}
-        disabled={!registrationUrl}
+        disabled={!isRegistrationOpen}
+        target={isRegistrationOpen ? '_blank' : undefined}
+        rel={isRegistrationOpen ? 'noopener noreferrer' : undefined}
+        aria-label={isRegistrationOpen ? 'Register (opens in a new tab)' : undefined}
         radius={8}
         tint="#160b0f"
         tintOpacity={0.92}
