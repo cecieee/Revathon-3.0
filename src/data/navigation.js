@@ -50,5 +50,6 @@ export const NAV_ITEMS = [
 export const NAV_CTA = {
   id: 'register',
   label: 'Register',
-  href: '#register',
+  href: 'https://forms.gle/75iz7AVxSNPN5oJw6',
+  external: true,
 }

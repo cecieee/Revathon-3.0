@@ -709,6 +709,9 @@ export default function Navbar({ onNavigate }) {
               <li className="rev-item rev-item-cta">
                 <a
                   href={NAV_CTA.href}
+                  target={NAV_CTA.external ? '_blank' : undefined}
+                  rel={NAV_CTA.external ? 'noopener noreferrer' : undefined}
+                  aria-label={NAV_CTA.external ? `${NAV_CTA.label} (opens in a new tab)` : undefined}
                   className="rev-cta rev-cta-mobile"
                   onClick={(event) => handleLinkActivate(event, NAV_CTA)}
                 >
@@ -724,6 +727,9 @@ export default function Navbar({ onNavigate }) {
 
           <a
             href={NAV_CTA.href}
+            target={NAV_CTA.external ? '_blank' : undefined}
+            rel={NAV_CTA.external ? 'noopener noreferrer' : undefined}
+            aria-label={NAV_CTA.external ? `${NAV_CTA.label} (opens in a new tab)` : undefined}
             className="rev-cta rev-cta-desktop"
             onClick={(event) => handleLinkActivate(event, NAV_CTA)}
           >
