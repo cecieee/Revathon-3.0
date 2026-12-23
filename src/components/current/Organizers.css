@@ -173,8 +173,13 @@
   object-fit: contain;
 }
 
-.revathon-organizers__logos [data-logo="ieee-sb-cec"] .revathon-organizers__logo-box img {
-  max-block-size: 92%;
+.revathon-organizers__logos--organizers [data-logo="ieee-sb-cec"] {
+  flex: 2.4 1 24rem;
+  max-inline-size: 30rem;
+}
+
+.revathon-organizers__logos--organizers [data-logo="ieee-sb-cec"] .revathon-organizers__frame {
+  padding-inline: clamp(0.5rem, 1.2vw, 1rem);
 }
 
 .revathon-organizers__promo {

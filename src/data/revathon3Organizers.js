@@ -5,7 +5,7 @@ import zentroniq from '../assets/revathon3/organizers/zentroniq.webp'
 
 export const organizerLogos = [
   { id: 'ieee', name: 'IEEE', src: ieee, width: 224, height: 66, accent: 'blue' },
-  { id: 'ieee-sb-cec', name: 'IEEE Student Branch CEC', src: ieeeSbCec, width: 422, height: 114, accent: 'red' },
+  { id: 'ieee-sb-cec', name: 'IEEE Student Branch CEC', src: ieeeSbCec, width: 1024, height: 135, accent: 'red' },
   { id: 'ras', name: 'IEEE Robotics and Automation Society', src: ras, width: 256, height: 95, accent: 'green' },
 ]
 
